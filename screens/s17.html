@@ -780,7 +780,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 </div>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","default":"tasks","options":["projects","projectsEmpty","settings","signinCloud","signinGeneric","paywall","cloud","editor","exportSheet","exporting","result","restore","tasks"],"section":"Prototype"},"account":{"editor":"enum","default":"in","options":["in","guest"],"section":"Prototype"},"plan":{"editor":"enum","default":"free","options":["free","standard","pro","grace"],"section":"Prototype"},"level":{"editor":"enum","default":"normal","options":["normal","warning","critical","full"],"section":"Prototype"},"device":{"editor":"enum","default":"this","options":["this","new"],"section":"Prototype"},"hold":{"editor":"enum","default":"0","options":["0","1"],"section":"Prototype"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","default":"tasks","options":["projects","projectsEmpty","settings","signinCloud","signinGeneric","paywall","cloud","editor","exportSheet","exporting","result","restore","tasks"],"section":"Prototype"},"account":{"editor":"enum","default":"in","options":["in","guest"],"section":"Prototype"},"plan":{"editor":"enum","default":"free","options":["free","standard","pro","grace"],"section":"Prototype"},"level":{"editor":"enum","default":"normal","options":["empty","normal","warning","critical","full"],"section":"Prototype"},"device":{"editor":"enum","default":"this","options":["this","new"],"section":"Prototype"},"hold":{"editor":"enum","default":"0","options":["0","1"],"section":"Prototype"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -793,7 +793,7 @@ class Component extends DCLogic {
     if (!this._D) {
       this._D = {
         PLAN: { free: { n: 'Free', mb: 512 }, standard: { n: 'Standard', mb: 10240 }, pro: { n: 'PRO', mb: 102400 }, grace: { n: 'Standard', mb: 10240 } },
-        LV: { normal: 0.73, warning: 0.86, critical: 0.96, full: 1 },
+        LV: { empty: 0, normal: 0.73, warning: 0.86, critical: 0.96, full: 1 },
         GRACE: '2027/01/07', EST: 24,
         G: { ok: 'M9.6 15.2l1.9 1.9 3.4-3.7', up: 'M12 18v-5m0 0l-2 2m2-2l2 2', down: 'M12 13v5m0 0l-2-2m2 2l2-2', warn: 'M12 13v2.6M12 17.7v.1', x: 'M10.2 13.2l3.6 3.6M13.8 13.2l-3.6 3.6', none: '' },
         IMG: { pwhero: './assets/pwhero.png', probg: './assets/probg.png', baby: './assets/baby.png', couple: './assets/couple.png', family: './assets/family.png', hero: './assets/hero.jpg', warm: './assets/warm.jpg', forest: './assets/forest.jpg', dusk: './assets/dusk.jpg', result: './assets/result.jpg', media: './assets/media.png', btns: './assets/btns.svg', sicon: './assets/sicon.svg', edfig: './assets/edfig.png', sea: './assets/sea.jpg', editor: './assets/editor.jpg' },
@@ -823,7 +823,7 @@ class Component extends DCLogic {
     return { tot, used, left: Math.max(0, tot - used), ratio, lv, signed, grace, canUp: signed && !grace && lv !== 'full' };
   }
   pj(id) { return this.D.P.find((p) => p.id === id); }
-  list() { return this.state.device === 'new' ? this.D.P.filter((p) => this.D.NEWDEV.indexOf(p.id) >= 0) : this.D.P.filter((p) => !(p.cloud === 'missing' && !this.state.restored[p.id])); }
+  list() { return this.state.device === 'new' ? this.D.P.filter((p) => this.D.NEWDEV.indexOf(p.id) >= 0 && this.state.restored[p.id]) : this.D.P.filter((p) => !(p.cloud === 'missing' && !this.state.restored[p.id])); }
 
   status(p, c) {
     const S = this.state, D = this.D;
@@ -838,6 +838,7 @@ class Component extends DCLogic {
       if (c.grace) { if (k === 'synced') k = 'readonly'; else if (k === 'uploading' || k === 'failed') k = 'paused'; }
       else if (c.lv === 'full' && (k === 'uploading' || k === 'failed')) k = 'nospace';
     }
+    if (c.signed && S.device !== 'new' && c.used === 0) k = 'local';
     const ai = p.type !== 'Video Edit';
     const prog = k === 'uploading' ? (p.prog || 8) : 0;
     const T = {
@@ -1055,7 +1056,7 @@ class Component extends DCLogic {
     const list = this.list();
     const subs = [['project', 'Project'], ['ai', 'AI Agent'], ['video', 'Video'], ['image', 'Image']].map((a) => ({ t: a[1], cls: S.tab === a[0] ? 'on' : '', tap: tp('sub', a[0]) }));
     const emptyMap = { ai: ['No AI Agent projects yet', 'Chat with AI Agent to make videos and photos. They’ll be saved here.'], video: ['No video projects yet', 'Videos you create will be saved here.'], image: ['No image projects yet', 'Images you create will be saved here.'] };
-    const em = emptyMap[S.tab] || emptyMap.ai;
+    const em = S.tab === 'project' ? ['No projects on this device yet', 'Restore your projects from the cloud, or start a new one.'] : (emptyMap[S.tab] || emptyMap.ai);
     let u;
     if (c.grace) u = { cls: 'grace', glyph: D.G.warn, n: fmt(c.used) + ' / ' + fmt(c.tot), barCls: 'warning', msg: 'Your plan ended. Cloud space is read-only until ' + D.GRACE + '.', link: 'Renew', tap: tp('go', 'cloud'), linkTap: tp('paywall-cloud') };
     else {
@@ -1068,10 +1069,10 @@ class Component extends DCLogic {
     const vp = {
       subs: subs, u: u,
       promoGuest: !c.signed, promoNew: c.signed && newPending, showUsage: c.signed && !newPending,
-      isProject: S.tab === 'project', isEmpty: S.tab !== 'project', empty: { t: em[0], p: em[1] },
-      hero: this.rowVm(list[0], c), rows: list.slice(1).map((p) => this.rowVm(p, c)),
+      isProject: S.tab === 'project' && list.length > 0, isEmpty: S.tab !== 'project' || list.length === 0, empty: { t: em[0], p: em[1] },
+      hero: list.length ? this.rowVm(list[0], c) : { img: '', title: '', dur: '', size: '', date: '', noText: true, st: { badge: false, hasText: false, tone: '' }, open: tp('toast', ''), menu: tp('toast', '') }, rows: list.slice(1).map((p) => this.rowVm(p, c)),
       signinTap: tp('signin', 'cloud'), restoreAllTap: tp('restore-all'), newTap: tp('newproj'),
-      fab: isProj && S.tab === 'project'
+      fab: isProj && S.tab === 'project' && list.length > 0
     };
 
     /* settings */
