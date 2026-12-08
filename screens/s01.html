@@ -502,6 +502,14 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .mini .tip{width:18px;height:18px;font-size:11px;line-height:16px}
 .ph .mini b span{font-size:inherit;font-weight:inherit;color:#1a1b22}
 
+.ph .mini .mm{display:flex;align-items:center;gap:6px}
+.ph .mini .mm .tag{font-style:normal;font-size:11px;line-height:16px;padding:0 6px;background:#d8eefa;color:#16618a;border-radius:4px;flex:none}
+.ph .mini .mm .tag span{font-size:inherit;color:inherit}
+.ph .cs .h3{font-size:16px;font-weight:700;margin:20px 0 10px;color:#1a1b22}
+.ph .stack i b{font-size:12px}
+.ph .stack i em{font-size:11.5px}
+.ph .cs .pcells .cell .c-main b,.ph .cs .pcells .cell .c-main b span{font-size:16px}
+
 </style>
 </helmet>
 <div class="ph" style="width:390px;height:844px;position:relative;overflow:hidden;background:#fff;color:#212127;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',system-ui,'PingFang TC','Noto Sans TC',sans-serif">
@@ -658,7 +666,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <div class="h3">In your cloud</div>
 <div class="ctabs"><sc-for hint-placeholder-count="3" list="{{ vc.ctabs }}" as="t"><button class="ctab {{ t.cls }}" onClick="{{ t.tap }}">{{ t.label }}</button></sc-for></div>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.mediaNote }}"><p class="cnote">{{ vc.mediaNote }}</p></sc-if>
-<div class="card plain"><sc-for hint-placeholder-count="3" list="{{ vc.inCloud }}" as="m"><div class="mini"><div class="thumb"><img src="{{ m.img }}" alt=""></div><div><b>{{ m.title }}</b><span>{{ m.sub }}</span></div><em>{{ m.size }}</em><button class="rmv" onClick="{{ m.tap }}">Remove</button><i class="tip" tabindex="0" title="Removing a project from the cloud keeps it saved on this device.">i<u class="tipbox">Removing a project from the cloud keeps it saved on this device.</u></i></div></sc-for><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.noneInCloud }}"><div class="mini"><span>Nothing in the cloud yet</span></div></sc-if></div>
+<div class="card plain"><sc-for hint-placeholder-count="3" list="{{ vc.inCloud }}" as="m"><div class="mini"><div class="thumb"><img src="{{ m.img }}" alt=""></div><div><b>{{ m.title }}</b><span class="mm"><sc-if hint-placeholder-val="{{ false }}" value="{{ m.type }}"><i class="tag">{{ m.type }}</i></sc-if>{{ m.sub }}</span></div><em>{{ m.size }}</em><button class="rmv" onClick="{{ m.tap }}">Remove</button><i class="tip" tabindex="0" title="Removing a project from the cloud keeps it saved on this device.">i<u class="tipbox">Removing a project from the cloud keeps it saved on this device.</u></i></div></sc-for><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.noneInCloud }}"><div class="mini"><span>Nothing in the cloud yet</span></div></sc-if></div>
 <div class="h3">Settings</div>
 <div class="card plain pcells">
 <button class="cell" onClick="{{ vc.tasksTap }}"><div class="c-main"><b>Cloud tasks</b></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -1096,9 +1104,9 @@ class Component extends DCLogic {
     const cmsg = c.grace ? 'Your plan ended. Cloud space is read-only until ' + D.GRACE + '. You can still download. Renew to upload again.' : { normal: fmt(c.left) + ' left', warning: fmt(c.left) + ' left. Free up space or upgrade soon.', critical: 'Only ' + fmt(c.left) + ' left. New projects may not upload.', full: 'Full. New projects stay on this device and AI projects keep their expiry date.' }[l];
     const parts = [['AI projects', 0.58, '#c9ecf8', '#0b4a63'], ['Edit projects', 0.27, '#dcd8fb', '#3b3496'], ['Media files', 0.15, '#fbe6bf', '#7a4b00']];
     const stOk = list.filter((p) => ['synced', 'readonly'].indexOf(this.status(p, c).k) >= 0);
-    const mrow = (p) => ({ img: D.IMG[p.img], title: p.title, sub: p.type + ' · ' + p.dur, size: fmt(p.mb), tap: tp('menu-remove', p.id) });
+    const mrow = (p) => ({ img: D.IMG[p.img], title: p.title, type: p.type, sub: p.dur, size: fmt(p.mb), tap: tp('menu-remove', p.id) });
     const mw = [['IMG_2041.jpg', 'Photo', 'sea', 0.34], ['VID_0318.mp4', 'Video · 0:12', 'dusk', 0.30], ['IMG_2057.jpg', 'Photo', 'forest', 0.20], ['VID_0402.mp4', 'Video · 0:08', 'warm', 0.16]];
-    const media = c.used > 0 ? mw.map((m) => ({ img: D.IMG[m[2]], title: m[0], sub: m[1], size: fmt(c.used * 0.15 * m[3]), tap: tp('toast', 'Removed from cloud') })) : [];
+    const media = c.used > 0 ? mw.map((m) => ({ img: D.IMG[m[2]], title: m[0], type: '', sub: m[1], size: fmt(c.used * 0.15 * m[3]), tap: tp('toast', 'Removed from cloud') })) : [];
     const ct = S.ctab || 'ai';
     const byTab = { ai: stOk.filter((p) => p.type.indexOf('AI') === 0).map(mrow), edit: stOk.filter((p) => p.type.indexOf('AI') !== 0).map(mrow), media: media };
     const inCloud = byTab[ct];
