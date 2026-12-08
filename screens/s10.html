@@ -1243,7 +1243,7 @@ class Component extends DCLogic {
       else if (st.k === 'local' && c.grace) rows.push(row('Upload to cloud', '', 'up-blocked'));
       else if (st.k === 'local' && c.lv === 'full') rows.push(row('Upload to cloud', '', 'up-blocked'));
       else if (st.k === 'local' && c.canUp) rows.push(row('Upload to cloud', '', 'menu-upload'));
-      else if (st.k === 'synced') rows.push(row('Remove from cloud', ai ? 'Keeps it on this device. It will expire on ' + p.exp + '.' : 'Keeps it on this device only.', 'menu-remove'));
+      else if (st.k === 'synced') rows.push(row('Remove from cloud', '', 'menu-remove'));
       rows.push(row('Rename', '', 'menu-toast'), row('Delete', '', 'menu-toast', 'crit'));
       vo.menu = { title: p.title.length > 30 ? p.title.slice(0, 30) + '…' : p.title, rows: rows };
     }
