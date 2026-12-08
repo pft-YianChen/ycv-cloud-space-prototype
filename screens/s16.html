@@ -571,6 +571,12 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .cs .tgl{width:40px;height:24px;border-radius:12px}
 .ph .cs .tgl::after{width:20px;height:20px}
 .ph .cs .tgl.on::after{transform:translateX(16px)}
+.ph .tbadge.acc svg{animation:spin .9s linear infinite}
+
+.snack{position:absolute;left:16px;right:16px;bottom:96px;z-index:40;background:rgba(40,42,48,.96);color:#fff;border-radius:12px;padding:0 8px 0 16px;height:48px;display:flex;align-items:center;gap:6px;animation:fade .15s}
+.snack span{flex:1;font-size:14px;color:#fff}
+.snack .sn-v{height:32px;padding:0 10px;font-size:14px;font-weight:600;color:#5fd3f5;background:none;border:0}
+.snack .sn-x{width:32px;height:32px;font-size:14px;color:#fff;background:none;border:0;opacity:.85}
 
 </style>
 </helmet>
@@ -829,7 +835,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 </div>
 </sc-if>
 
-<sc-if hint-placeholder-val="{{ false }}" value="{{ v.hasToast }}"><div class="toast">{{ v.toastText }}</div></sc-if>
+<sc-if hint-placeholder-val="{{ false }}" value="{{ v.hasSnack }}"><div class="snack"><span>{{ v.snackText }}</span><button class="sn-v" onClick="{{ v.snackViewTap }}">View</button><button class="sn-x" onClick="{{ v.snackXTap }}" aria-label="Dismiss">✕</button></div></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ v.hasToast }}"><div class="toast">{{ v.toastText }}</div></sc-if>
 </div>
 
 </x-dc>
@@ -886,8 +892,8 @@ class Component extends DCLogic {
     else {
       if (k === 'missing' && S.restored[p.id]) k = 'synced';
       if (S.removed[p.id]) k = 'local';
-      if (k === 'failed' && S.retried[p.id]) k = 'uploading';
-      if (k === 'local' && S.queued[p.id]) k = 'uploading';
+      if (k === 'failed' && S.retried[p.id]) k = (S.upDone && S.upDone[p.id]) ? 'synced' : 'uploading';
+      if (k === 'local' && S.queued[p.id]) k = (S.upDone && S.upDone[p.id]) ? 'synced' : 'uploading';
       if (c.grace) { if (k === 'synced') k = 'readonly'; else if (k === 'uploading' || k === 'failed') k = 'paused'; }
       else if (c.lv === 'full' && (k === 'uploading' || k === 'failed')) k = 'nospace';
     }
@@ -921,7 +927,7 @@ class Component extends DCLogic {
     ['plan', 'level', 'account', 'device', 'start'].forEach((k) => { if (n[k] !== o[k]) ch.push(k); });
     if (ch.length) { this._pp = n; this.applyKeys(ch); }
   }
-  componentWillUnmount() { clearInterval(this._rti); this.clearTimers(); clearTimeout(this._tt); }
+  componentWillUnmount() { clearInterval(this._rti); this.clearTimers(); clearTimeout(this._tt); clearTimeout(this._s1); clearTimeout(this._s2); }
   startPatch(v) {
     const m = {
       projects: [{ id: 'projects' }], projectsEmpty: [{ id: 'projects' }], settings: [{ id: 'settings' }], cloud: [{ id: 'cloud' }],
@@ -958,6 +964,18 @@ class Component extends DCLogic {
   reset(id, p) { this.clearTimers(); this.setState({ stack: [Object.assign({ id: id }, p || {})], ov: null }); this.enter(id); }
   popTop() { const s = this.state.stack; return s.length > 1 ? s.slice(0, -1) : [{ id: 'projects' }]; }
   toast(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: null }), 2200); }
+  snack() {
+    const S = this.state, n = Object.keys(S.queued || {}).filter((k) => S.queued[k] && !(S.upDone && S.upDone[k])).length + Object.keys(S.retried || {}).filter((k) => S.retried[k] && !(S.upDone && S.upDone[k])).length;
+    clearTimeout(this._s1); clearTimeout(this._s2);
+    this.setState({ snack: { k: 'up', n: Math.max(1, n) } });
+    this._s1 = setTimeout(() => {
+      const d = Object.assign({}, this.state.upDone || {});
+      Object.keys(this.state.queued || {}).forEach((k) => { if (this.state.queued[k]) d[k] = true; });
+      Object.keys(this.state.retried || {}).forEach((k) => { if (this.state.retried[k]) d[k] = true; });
+      this.setState({ upDone: d, snack: { k: 'done', n: Math.max(1, n) } });
+      this._s2 = setTimeout(() => this.setState({ snack: null }), 3000);
+    }, 4500);
+  }
   upKind() { const S = this.state, c = this.calc(); if (!S.exportCloud) return 'off'; if (!c.signed) return 'guest'; if (c.grace) return 'grace'; if (c.lv === 'full') return 'full'; return 'uploading'; }
   enter(id) {
     this.clearTimers();
@@ -1026,6 +1044,8 @@ class Component extends DCLogic {
     switch (key) {
       case 'go': return this.go(arg);
       case 'back': return this.back();
+      case 'snack-view': clearTimeout(this._s2); this.setState({ snack: null }); return this.go('tasks');
+      case 'snack-x': clearTimeout(this._s2); return this.setState({ snack: null });
       case 'close': return this.setState({ ov: null });
       case 'tktab': return this.setState({ tkTab: arg });
       case 'ctab': return this.setState({ ctab: arg });
@@ -1062,7 +1082,7 @@ class Component extends DCLogic {
         if (st.k === 'nospace') return this.dlg('Cloud space is full', 'This project was not uploaded. Free up space or upgrade to back it up.', [{ t: 'Upgrade', p: 1, key: 'paywall-cloud' }, { t: 'Free up space', key: 'free-up' }]);
         return this.go('editor');
       }
-      case 'retry': { const r = Object.assign({}, S.retried); r[arg] = true; this.setState({ retried: r }); return this.toast('Retrying upload'); }
+      case 'retry': { const r = Object.assign({}, S.retried); r[arg] = true; this.setState({ retried: r }); return this.snack(); }
       case 'restore-all': return this.go('restore');
       case 'rsel-all': { const o = {}; this.D.NEWDEV.forEach((id) => { o[id] = arg === 'all'; }); return this.setState({ rsel: o }); }
       case 'rsel': return this.setState({ rsel: Object.assign({}, S.rsel, { [arg]: S.rsel[arg] === false }) });
@@ -1070,7 +1090,7 @@ class Component extends DCLogic {
       case 'proj-menu': return this.setState({ ov: { k: 'menu', id: arg } });
       case 'menu-signin': return this.go('signin', { ctx: 'cloud' });
       case 'menu-toast': this.setState({ ov: null }); return this.toast('Not part of this prototype');
-      case 'menu-upload': { const q = Object.assign({}, S.queued), r = Object.assign({}, S.removed); q[arg] = true; r[arg] = false; this.setState({ queued: q, removed: r, ov: null }); return this.toast('Added to upload tasks'); }
+      case 'menu-upload': { const q = Object.assign({}, S.queued), r = Object.assign({}, S.removed); q[arg] = true; r[arg] = false; this.setState({ queued: q, removed: r, ov: null }); return this.snack(); }
       case 'menu-remove': { const p = this.pj(arg); return this.dlg('Remove from cloud?', 'It stays on this device only' + (p.type !== 'Video Edit' ? ' and expires on ' + p.exp : '') + '. You can upload it again any time.', [{ t: 'Remove from cloud', p: 1, key: 'do-remove', arg: arg }, { t: 'Cancel', key: 'close' }]); }
       case 'do-remove': { const r = Object.assign({}, S.removed); r[arg] = true; this.setState({ removed: r, ov: null }); return this.toast('Removed from cloud'); }
       case 'free-up': this.go('cloud'); setTimeout(() => { try { const sc = document.querySelector('.cs'), h = document.querySelector('[data-cl]'); if (!sc || !h) return; const r = sc.getBoundingClientRect(), k = sc.offsetHeight ? r.height / sc.offsetHeight : 1; sc.scrollTo({ top: sc.scrollTop + (h.getBoundingClientRect().top - r.top) / k - 12, behavior: 'smooth' }); } catch (e) {} }, 120); return null;
@@ -1272,7 +1292,7 @@ const vt = { backTap: tp('back'), up: tkt === 'up', tabs: [['up', 'Upload'], ['d
       restore: id === 'restore', tasks: id === 'tasks', projects: id === 'projects', settings: id === 'settings', signin: id === 'signin', paywall: id === 'paywall', cloud: id === 'cloud', editor: id === 'editor', exporting: id === 'exporting', result: id === 'result',
       tabbar: id === 'projects' || id === 'settings', tbProj: id === 'projects' ? 'on' : '', tbProjOn: id === 'projects', tbProjOff: id !== 'projects', tbSet: id === 'settings' ? 'on' : '', tbSetOn: id === 'settings', tbSetOff: id !== 'settings',
       tabTap: tp('toast', 'Not part of this prototype'), tabProjTap: tp('tab', 'projects'), tabSetTap: tp('tab', 'settings'),
-      hasToast: !!S.toast, toastText: S.toast || ''
+      hasToast: !!S.toast, toastText: S.toast || '', hasSnack: !!S.snack && id === 'projects', snackText: S.snack ? (S.snack.k === 'up' ? 'Uploading ' + S.snack.n + (S.snack.n === 1 ? ' item…' : ' items…') : 'Upload complete') : '', snackViewTap: tp('snack-view'), snackXTap: tp('snack-x')
     };
     return { vt: vt, vz: vz, v: v, vp: vp, vs: vs, vi: vi, vw: vw, vc: vc, ve: ve, vx: vx, vr: vr, vo: vo };
   }
