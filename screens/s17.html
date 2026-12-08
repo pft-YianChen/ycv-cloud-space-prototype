@@ -509,6 +509,14 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .stack i b{font-size:12px}
 .ph .stack i em{font-size:11.5px}
 .ph .cs .pcells .cell .c-main b,.ph .cs .pcells .cell .c-main b span{font-size:16px}
+.ph .rz-sum{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ph .rz-sum>div{min-width:0}
+.ph .selall{flex:none;height:28px;padding:0 12px;border-radius:14px;border:1px solid #d5d8e0;background:#fff;color:#1a1b22;font-size:13px;font-weight:600}
+.ph .rz-sum{padding:6px 2px 14px}
+.ph .rz-sum>div{display:flex;flex-direction:column;gap:3px}
+.ph .rz-sum>div>span{font-size:13px;color:var(--muted)}
+.ph .rz-sum .selall span{font-size:inherit;color:inherit}
+.ph .cs .stack{height:60px}
 
 </style>
 </helmet>
@@ -585,7 +593,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <section class="scr">
 <div class="hd"><button class="hd-btn" onClick="{{ vz.backTap }}" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Restore</h1><span class="hd-sp"></span></div>
 <div class="scroll rz2">
-<div class="rz-sum"><b>{{ vz.title }}</b><span>{{ vz.sub }}</span></div>
+<div class="rz-sum"><div><b>{{ vz.title }}</b><span>{{ vz.sub }}</span></div><button class="selall" onClick="{{ vz.allTap }}">{{ vz.allLabel }}</button></div>
 <sc-for hint-placeholder-count="3" list="{{ vz.rows }}" as="r"><button class="row rz-r" role="checkbox" aria-checked="{{ r.on }}" onClick="{{ r.tap }}"><div class="thumb"><img src="{{ r.img }}" alt=""></div><div class="rb"><b class="rt">{{ r.title }}</b><div class="rm"><span>{{ r.dur }}</span><span>{{ r.size }}</span></div></div><i class="rad {{ r.cls }}"></i></button></sc-for>
 <div class="rz-note">Restore uses Wi-Fi only. <button class="lnk" onClick="{{ vz.changeTap }}">Change</button></div>
 </div>
@@ -1003,6 +1011,7 @@ class Component extends DCLogic {
       }
       case 'retry': { const r = Object.assign({}, S.retried); r[arg] = true; this.setState({ retried: r }); return this.toast('Retrying upload'); }
       case 'restore-all': return this.go('restore');
+      case 'rsel-all': { const o = {}; this.D.NEWDEV.forEach((id) => { o[id] = arg === 'all'; }); return this.setState({ rsel: o }); }
       case 'rsel': return this.setState({ rsel: Object.assign({}, S.rsel, { [arg]: S.rsel[arg] === false }) });
       case 'do-restore': return arg === 'sel' ? this.startRestoreTask() : this.doRestore(arg);
       case 'proj-menu': return this.setState({ ov: { k: 'menu', id: arg } });
@@ -1199,6 +1208,7 @@ const vt = { backTap: tp('back'), up: tkt === 'up', tabs: [['up', 'Upload'], ['d
       backTap: tp('back'), title: 'Your projects in the cloud',
       sub: sel.length ? sel.length + ' selected · ' + fmt(selMB) : 'Select projects to restore',
       rows: pend.map((i) => { const p = this.pj(i), on = S.rsel[i] !== false; return { img: D.IMG[p.img], title: p.title, dur: p.dur, size: fmt(p.mb), on: on, cls: on ? 'on' : '', tap: tp('rsel', i) }; }),
+      allLabel: sel.length === pend.length ? 'Deselect all' : 'Select all', allTap: tp('rsel-all', sel.length === pend.length ? 'none' : 'all'),
       goLabel: 'Restore (' + sel.length + ')', goTap: sel.length ? tp('do-restore', 'sel') : tp('toast', 'Select at least one project'), changeTap: tp('tab', 'settings')
     };
 
