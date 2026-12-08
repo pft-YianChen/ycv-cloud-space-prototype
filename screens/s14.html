@@ -671,12 +671,13 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.signed }}">
 <div class="scroll cs">
 <div class="ringc {{ vc.l }}"><div class="ring" style="{{ vc.ringStyle }}"><div>{{ vc.pct }}<small>used</small></div></div><div class="rc-t"><div class="rc-h"><b>{{ vc.usedOf }}</b><i class="chip {{ vc.chipCls }}">{{ vc.chip }}</i></div><span>{{ vc.msg }}</span><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.showUp }}"><div class="acts"><button class="btn-s" onClick="{{ vc.upTap }}">{{ vc.upLabel }}</button></div></sc-if></div></div>
-<div class="h3">What’s using your space</div>
+<sc-if hint-placeholder-val="{{ false }}" value="{{ vc.hasData }}"><div class="h3">What’s using your space</div>
 <div class="stack"><sc-for hint-placeholder-count="3" list="{{ vc.parts }}" as="p"><i style="{{ p.style }}"><b>{{ p.name }}</b><em>{{ p.size }}</em></i></sc-for></div>
 <div class="h3">In your cloud</div>
 <div class="ctabs"><sc-for hint-placeholder-count="3" list="{{ vc.ctabs }}" as="t"><button class="ctab {{ t.cls }}" onClick="{{ t.tap }}">{{ t.label }}</button></sc-for></div>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.mediaNote }}"><p class="cnote">{{ vc.mediaNote }}</p></sc-if>
 <div class="card plain"><sc-for hint-placeholder-count="3" list="{{ vc.inCloud }}" as="m"><div class="mini"><div class="thumb"><img src="{{ m.img }}" alt=""></div><div><b>{{ m.title }}</b><span class="mm"><sc-if hint-placeholder-val="{{ false }}" value="{{ m.type }}"><i class="tag">{{ m.type }}</i></sc-if>{{ m.sub }}</span></div><em>{{ m.size }}</em><button class="rmv" onClick="{{ m.tap }}">Remove</button><i class="tip" tabindex="0" title="Removing a project from the cloud keeps it saved on this device.">i<u class="tipbox">Removing a project from the cloud keeps it saved on this device.</u></i></div></sc-for><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.noneInCloud }}"><div class="mini"><span>Nothing in the cloud yet</span></div></sc-if></div>
+</sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.noData }}"><p class="cnote">Projects you upload will show up here.</p></sc-if>
 <div class="h3">Settings</div>
 <div class="card plain pcells">
 <button class="cell" onClick="{{ vc.tasksTap }}"><div class="c-main"><b>Cloud tasks</b></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -1124,7 +1125,7 @@ class Component extends DCLogic {
     const inCloud = byTab[ct];
     const ctabs = [['ai', 'AI projects'], ['edit', 'Edit projects'], ['media', 'Media files']].map((t) => ({ label: t[1], cls: ct === t[0] ? 'on' : '', tap: tp('ctab', t[0]) }));
     const vc = {
-      guest: !c.signed, signed: c.signed, backTap: tp('back'), signinTap: tp('signin', 'cloud'),
+      guest: !c.signed, signed: c.signed, hasData: c.used > 0, noData: c.used === 0, backTap: tp('back'), signinTap: tp('signin', 'cloud'),
       l: l, ringStyle: 'background:conic-gradient(' + ccol + ' ' + pct + '%,#dde3ea 0)', pct: pct + '%', usedOf: fmt(c.used) + ' of ' + fmt(c.tot), msg: cmsg,
       chip: c.grace ? 'Plan ended' : D.PLAN[S.plan].n, chipCls: c.grace ? 'gray' : '', showUp: S.plan !== 'pro', upLabel: c.grace ? 'Renew' : 'Upgrade', upTap: tp('paywall-cloud'),
       parts: parts.map((p) => ({ style: 'width:' + (p[1] * 100) + '%;background:' + p[2] + ';color:' + p[3], dot: 'background:' + p[2], name: p[0], size: fmt(c.used * p[1]) })),
