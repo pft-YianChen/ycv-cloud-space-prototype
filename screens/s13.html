@@ -517,6 +517,8 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .rz-sum>div>span{font-size:13px;color:var(--muted)}
 .ph .rz-sum .selall span{font-size:inherit;color:inherit}
 .ph .cs .stack{height:60px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ph .qa-p.acc svg{animation:spin .9s linear infinite}
 
 </style>
 </helmet>
@@ -926,11 +928,7 @@ class Component extends DCLogic {
   startUpload() {
     this.clearTimers();
     this.setState({ up: { k: 'uploading', p: 0 } });
-    this._t.push(setInterval(() => {
-      const p = Math.min(100, this.state.up.p + 4);
-      if (p >= 100) { this.clearTimers(); this.setState({ up: { k: 'done', p: 100 } }); }
-      else this.setState({ up: { k: 'uploading', p: p } });
-    }, 110));
+    this._t.push(setTimeout(() => { this.clearTimers(); this.setState({ up: { k: 'done', p: 100 } }); this.toast('Uploaded to your cloud space'); }, 1800));
   }
   startRestoreTask() {
     const ids = this.D.NEWDEV.filter((id) => !this.state.restored[id] && this.state.rsel[id] !== false);
@@ -981,6 +979,7 @@ class Component extends DCLogic {
       case 'tktab': return this.setState({ tkTab: arg });
       case 'ctab': return this.setState({ ctab: arg });
       case 'appear': return this.setState({ appearance: arg });
+      case 'noop': return null;
       case 'toast': return this.toast(arg);
       case 'tab': return (arg === 'projects' || arg === 'settings') ? this.reset(arg) : this.toast('Not part of this prototype');
       case 'sub': return this.setState({ tab: arg });
@@ -1148,7 +1147,7 @@ class Component extends DCLogic {
 
     /* result */
     const up = S.up, uk = up.k, upp = up.p;
-    const q = uk === 'uploading' ? { cls: 'acc', ring: true, cloud: false, glyph: '', roff: 2 * Math.PI * 8 * (1 - upp / 100), label: 'Uploading ' + upp + '%', key: 'toast', arg: 'Uploading in the background' }
+    const q = uk === 'uploading' ? { cls: 'acc', ring: true, cloud: false, glyph: '', roff: 2 * Math.PI * 8 * 0.72, label: 'Upload', key: 'noop', arg: '' }
       : uk === 'done' ? { cls: 'ok', ring: false, cloud: true, glyph: D.G.ok, roff: 0, label: 'Uploaded', key: 'toast', arg: 'Saved to your cloud space' }
       : !c.signed ? { cls: '', ring: false, cloud: true, glyph: '', roff: 0, label: 'Upload', key: 'signin', arg: 'cloud' }
       : (c.grace || c.lv === 'full') ? { cls: 'warn', ring: false, cloud: true, glyph: D.G.warn, roff: 0, label: 'Upload', key: 'paywall-cloud' }
