@@ -536,6 +536,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .cs .h3{margin:24px 0 12px}
 .ph .cs .card.plain .mini{padding-top:12px;padding-bottom:12px;gap:12px}
 .ph .cs .pcells .cell{padding-top:12px;padding-bottom:12px;min-height:50px}
+.ph .usage.warning .u-msg .lnk{margin-left:3px}
 
 </style>
 </helmet>
@@ -1080,8 +1081,8 @@ class Component extends DCLogic {
     let u;
     if (c.grace) u = { cls: 'grace', glyph: D.G.warn, n: fmt(c.used) + ' / ' + fmt(c.tot), barCls: 'warning', msg: 'Your plan ended. Cloud space is read-only until ' + D.GRACE + '.', link: 'Renew', tap: tp('go', 'cloud'), linkTap: tp('paywall-cloud') };
     else {
-      const msg = { normal: '', warning: pct + '% used. Free up space or upgrade soon.', critical: 'Almost full. New projects may not upload.', full: 'Cloud space is full. New projects stay on this device. AI projects keep their expiry date.' }[c.lv];
-      u = { cls: c.lv, glyph: c.lv === 'full' ? D.G.x : '', n: fmt(c.used) + ' / ' + fmt(c.tot), barCls: c.lv === 'normal' ? '' : c.lv, msg: msg, link: S.plan !== 'pro' && msg ? 'Upgrade' : '', tap: tp('go', 'cloud'), linkTap: tp('paywall-cloud') };
+      const msg = { normal: '', warning: pct + '% used. Free up space' + (S.plan !== 'pro' ? ' or' : '.'), critical: 'Almost full. New projects may not upload.', full: 'Cloud space is full. New projects stay on this device. AI projects keep their expiry date.' }[c.lv];
+      u = { cls: c.lv, glyph: c.lv === 'full' ? D.G.x : '', n: fmt(c.used) + ' / ' + fmt(c.tot), barCls: c.lv === 'normal' ? '' : c.lv, msg: msg, link: S.plan !== 'pro' && msg ? (c.lv === 'warning' ? 'upgrade' : 'Upgrade') : '', tap: tp('go', 'cloud'), linkTap: tp('paywall-cloud') };
     }
     u.hasMsg = !!u.msg; u.hasLink = !!u.link; u.barStyle = barStyle;
     const newPending = S.device === 'new' && !D.NEWDEV.every((i) => S.restored[i]);
@@ -1131,7 +1132,7 @@ class Component extends DCLogic {
     /* cloud space */
     const l = c.grace ? 'grace' : c.lv;
     const ccol = { normal: '#49c6ef', warning: '#f2a21b', critical: '#e5484d', full: '#e5484d', grace: '#f2a21b' }[l];
-    const cmsg = c.grace ? 'Your plan ended. Cloud space is read-only until ' + D.GRACE + '. You can still download. Renew to upload again.' : { normal: fmt(c.left) + ' left', warning: fmt(c.left) + ' left. Free up space or upgrade soon.', critical: 'Only ' + fmt(c.left) + ' left. New projects may not upload.', full: 'Full. New projects stay on this device and AI projects keep their expiry date.' }[l];
+    const cmsg = c.grace ? 'Your plan ended. Cloud space is read-only until ' + D.GRACE + '. You can still download. Renew to upload again.' : { normal: fmt(c.left) + ' left', warning: fmt(c.left) + ' left. Free up space or upgrade.', critical: 'Only ' + fmt(c.left) + ' left. New projects may not upload.', full: 'Full. New projects stay on this device and AI projects keep their expiry date.' }[l];
     const parts = [['AI projects', 0.58, '#c9ecf8', '#0b4a63'], ['Edit projects', 0.27, '#dcd8fb', '#3b3496'], ['Media files', 0.15, '#fbe6bf', '#7a4b00']];
     const stOk = list.filter((p) => ['synced', 'readonly'].indexOf(this.status(p, c).k) >= 0);
     const mrow = (p) => ({ img: D.IMG[p.img], title: p.title, type: p.type, sub: p.dur, size: fmt(p.mb), tap: tp('menu-remove', p.id) });
