@@ -1,25 +1,50 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YCV Cloud Space Prototype</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:#e9ecf1;font:14px/1.4 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:#1a1b22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:12px 12px 16px;overflow-x:hidden}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{background:#e9ecf1;font:14px/1.4 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:#1a1b22;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px;padding:16px;min-height:100vh}
+.col{display:flex;flex-direction:column;align-items:center;gap:14px}
 .phone{flex:none;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 12px 40px rgba(20,24,40,.18)}
 .phone iframe{width:390px;height:844px;border:0;transform-origin:0 0;display:block}
-.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px}
-.btns button{font:inherit;font-weight:600;padding:8px 14px;border-radius:20px;border:1px solid #cfd4dc;background:#fff;color:#3a3b44;cursor:pointer}
-.btns button.on{background:#1a1b22;border-color:#1a1b22;color:#fff}
+.flows{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:560px}
+.flows button{font:inherit;font-weight:600;padding:8px 14px;border-radius:20px;border:1px solid #cfd4dc;background:#fff;color:#3a3b44;cursor:pointer}
+.flows button.on{background:#1a1b22;border-color:#1a1b22;color:#fff}
 .more{font-size:12px}.more a{color:#0a84c8;text-decoration:none}
+.panel{width:330px;background:#10151c;color:#e8edf3;border-radius:16px;padding:18px 18px 8px}
+.panel h2{margin:0 0 14px;font-size:12px;font-weight:500;letter-spacing:.08em;color:#8b95a3}
+.grp{margin-bottom:16px}.grp>label{display:block;font-weight:600;margin-bottom:8px;font-size:14px}
+.seg{display:flex;background:#1a212b;border:1px solid #28313d;border-radius:10px;padding:3px;gap:2px}
+.seg button{flex:1;font:inherit;font-size:13px;padding:8px 4px;border:0;border-radius:8px;background:transparent;color:#aab3bf;cursor:pointer}
+.seg button.on{background:#1e4a5c;color:#fff;font-weight:600}
+@media(max-width:800px){.panel{width:100%;max-width:390px}}
 </style></head><body>
-<div class="phone" id="p"><iframe id="f" src="screens/Main.html" title="YCV Cloud Space Prototype"></iframe></div>
-<div class="btns" id="b">
-<button class="on" data-src="screens/Main.html">預設畫面</button>
-<button data-src="screens/flow-export.html">匯出並上傳到雲端</button>
-<button data-src="screens/flow-newphone.html">換新手機：還原專案</button>
-<button data-src="screens/flow-full.html">雲端空間已滿</button>
+<div class="col">
+ <div class="phone" id="p"><iframe id="f" title="YCV Cloud Space Prototype"></iframe></div>
+ <div class="flows" id="flows">
+  <button class="on" data-k="default">預設畫面</button>
+  <button data-k="export">匯出並上傳到雲端</button>
+  <button data-k="newphone">換新手機：還原專案</button>
+  <button data-k="full">雲端空間已滿</button>
+ </div>
+ <div class="more"><a href="screens-list.html">全部狀態畫面（s01–s17）&rarr;</a></div>
 </div>
-<div class="more"><a href="screens-list.html">全部狀態畫面（s01–s17）&rarr;</a></div>
+<div class="panel" id="panel"><h2>PROTOTYPE STATE</h2>
+ <div class="grp"><label>Account</label><div class="seg" data-p="account"><button data-v="guest">Not signed in</button><button data-v="in">Signed in</button></div></div>
+ <div class="grp"><label>Plan</label><div class="seg" data-p="plan"><button data-v="free">Free</button><button data-v="standard">Standard</button><button data-v="pro">PRO</button><button data-v="grace">Ended</button></div></div>
+ <div class="grp"><label>Cloud space used</label><div class="seg" data-p="level"><button data-v="normal">73%</button><button data-v="warning">86%</button><button data-v="critical">96%</button><button data-v="full">Full</button></div></div>
+ <div class="grp"><label>Device</label><div class="seg" data-p="device"><button data-v="this">This device</button><button data-v="new">New device</button></div></div>
+</div>
 <script>(function(){
-var p=document.getElementById('p'),f=document.getElementById('f'),b=document.getElementById('b');
-function fit(){var s=Math.min(1,(innerHeight-150)/844,(innerWidth-24)/390);if(s<.4)s=.4;p.style.width=(390*s)+'px';p.style.height=(844*s)+'px';f.style.transform='scale('+s+')'}
-fit();addEventListener('resize',fit);
-b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
-[].forEach.call(b.children,function(x){x.classList.toggle('on',x===t)});f.src=t.getAttribute('data-src')});
+var st={start:'projects',account:'in',plan:'free',level:'normal',device:'this'};
+var FL={default:{start:'projects'},export:{start:'exportSheet'},newphone:{start:'projects',device:'new'},full:{start:'cloud',level:'full'}};
+var p=document.getElementById('p'),f=document.getElementById('f'),src=null;
+function fit(){var narrow=innerWidth<=800,h=innerHeight-(narrow?170:130),s=Math.min(1,h/844,(innerWidth-32)/390);if(s<.4)s=.4;p.style.width=(390*s)+'px';p.style.height=(844*s)+'px';f.style.transform='scale('+s+')'}
+function sync(){[].forEach.call(document.querySelectorAll('.seg'),function(g){var k=g.getAttribute('data-p');[].forEach.call(g.children,function(b){b.classList.toggle('on',b.getAttribute('data-v')===st[k])})})}
+function render(){if(!src)return;var h=src;for(var k in st){h=h.replace(new RegExp('("'+k+'":\\{"editor":"enum","default":")[^"]*'),'$1'+st[k])}
+ h=h.replace('<head>','<head><base href="screens/">');f.srcdoc=h}
+fetch('screens/Main.html').then(function(r){return r.text()}).then(function(t){src=t;render()});
+document.getElementById('flows').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
+ st={start:'projects',account:'in',plan:'free',level:'normal',device:'this'};var o=FL[b.getAttribute('data-k')];for(var k in o)st[k]=o[k];sync();render()});
+document.getElementById('panel').addEventListener('click',function(e){var b=e.target.closest('.seg button');if(!b)return;
+ st[b.parentNode.getAttribute('data-p')]=b.getAttribute('data-v');sync();render()});
+fit();addEventListener('resize',fit);sync();
 })()</script></body></html>
