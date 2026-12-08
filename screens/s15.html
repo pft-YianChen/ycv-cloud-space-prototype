@@ -1037,7 +1037,7 @@ class Component extends DCLogic {
       case 'menu-upload': { const q = Object.assign({}, S.queued), r = Object.assign({}, S.removed); q[arg] = true; r[arg] = false; this.setState({ queued: q, removed: r, ov: null }); return this.toast('Added to upload tasks'); }
       case 'menu-remove': { const p = this.pj(arg); return this.dlg('Remove from cloud?', 'It stays on this device only' + (p.type !== 'Video Edit' ? ' and expires on ' + p.exp : '') + '. You can upload it again any time.', [{ t: 'Remove from cloud', p: 1, key: 'do-remove', arg: arg }, { t: 'Cancel', key: 'close' }]); }
       case 'do-remove': { const r = Object.assign({}, S.removed); r[arg] = true; this.setState({ removed: r, ov: null }); return this.toast('Removed from cloud'); }
-      case 'free-up': return this.setState({ ov: { k: 'free' } });
+      case 'free-up': return this.go('cloud');
       case 'chip': return c.signed ? this.go('cloud') : this.go('signin', { ctx: 'cloud' });
       case 'exp-sheet': return this.setState({ ov: { k: 'export' } });
       case 'export-go': return this.doExport();
