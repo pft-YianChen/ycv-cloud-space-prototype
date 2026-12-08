@@ -1170,7 +1170,7 @@ class Component extends DCLogic {
     const mw = [['IMG_2041.jpg', 'Photo', 'sea', 0.34], ['VID_0318.mp4', 'Video · 0:12', 'dusk', 0.30], ['IMG_2057.jpg', 'Photo', 'forest', 0.20], ['VID_0402.mp4', 'Video · 0:08', 'warm', 0.16]];
     const media = c.used > 0 ? mw.map((m) => ({ img: D.IMG[m[2]], title: m[0], type: '', sub: m[1], size: fmt(c.used * 0.15 * m[3]), tap: tp('toast', 'Removed from cloud') })) : [];
     const ct = S.ctab || 'ai';
-    const byTab = { ai: stOk.filter((p) => p.type.indexOf('AI') === 0).map(mrow), edit: stOk.filter((p) => p.type.indexOf('AI') !== 0).map(mrow), media: media };
+    const byTab = { ai: stOk.filter((p) => p.type.indexOf('AI') === 0).map(mrow), edit: stOk.filter((p) => p.type.indexOf('AI') !== 0).map((p) => Object.assign(mrow(p), { type: '' })), media: media };
     const inCloud = byTab[ct];
     const ctabs = [['ai', 'AI projects'], ['edit', 'Video edit'], ['media', 'Media files']].map((t) => ({ label: t[1], cls: ct === t[0] ? 'on' : '', tap: tp('ctab', t[0]) }));
     const vc = {
