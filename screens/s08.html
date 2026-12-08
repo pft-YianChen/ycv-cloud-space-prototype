@@ -907,10 +907,10 @@ class Component extends DCLogic {
       uploading: ['acc', 'ring', ''],
       local: ['', '', ai ? 'Expiry Date ' + p.exp : ''],
       failed: ['crit', 'x', ''],
-      cloudonly: ['acc', 'down', 'In cloud'],
-      readonly: ['warn', 'warn', 'Read-only · Plan ended'],
-      paused: ['warn', 'warn', 'Upload paused · Plan ended'],
-      nospace: ['crit', 'x', 'Not uploaded · Cloud space full']
+      cloudonly: ['acc', 'down', ''],
+      readonly: ['warn', 'warn', ''],
+      paused: ['warn', 'warn', ''],
+      nospace: ['crit', 'x', '']
     }[k];
     const C = 2 * Math.PI * 8;
     return { k: k, tone: T[0], text: T[2], hasText: !!T[2], prog: prog, badge: T[1] !== '', ring: T[1] === 'ring', cloud: T[1] !== '' && T[1] !== 'ring', glyph: (T[1] === 'up' || T[1] === 'down') ? '' : (D.G[T[1]] || ''), roff: C * (1 - prog / 100) };
