@@ -980,6 +980,9 @@ class Component extends DCLogic {
       case 'ctab': return this.setState({ ctab: arg });
       case 'appear': return this.setState({ appearance: arg });
       case 'noop': return null;
+      case 'up-blocked': return this.calc().grace
+        ? this.dlg('Your plan has ended', 'Renew to upload. Your projects stay safe on this device.', [{ t: 'Renew', p: 1, key: 'paywall-cloud' }, { t: 'Not now', key: 'close' }])
+        : this.dlg('Your cloud storage is full', 'Upgrade to upload this project, or free up space.', [{ t: 'Upgrade', p: 1, key: 'paywall-cloud' }, { t: 'Free up space', key: 'free-up' }]);
       case 'toast': return this.toast(arg);
       case 'tab': return (arg === 'projects' || arg === 'settings') ? this.reset(arg) : this.toast('Not part of this prototype');
       case 'sub': return this.setState({ tab: arg });
@@ -1150,7 +1153,7 @@ class Component extends DCLogic {
     const q = uk === 'uploading' ? { cls: 'acc', ring: true, cloud: false, glyph: '', roff: 2 * Math.PI * 8 * 0.72, label: 'Upload', key: 'noop', arg: '' }
       : uk === 'done' ? { cls: 'ok', ring: false, cloud: true, glyph: D.G.ok, roff: 0, label: 'Uploaded', key: 'toast', arg: 'Saved to your cloud space' }
       : !c.signed ? { cls: '', ring: false, cloud: true, glyph: '', roff: 0, label: 'Upload', key: 'signin', arg: 'cloud' }
-      : (c.grace || c.lv === 'full') ? { cls: 'warn', ring: false, cloud: true, glyph: D.G.warn, roff: 0, label: 'Upload', key: 'paywall-cloud' }
+      : (c.grace || c.lv === 'full') ? { cls: 'warn', ring: false, cloud: true, glyph: D.G.warn, roff: 0, label: 'Upload', key: 'up-blocked' }
       : { cls: '', ring: false, cloud: true, glyph: '', roff: 0, label: 'Upload', key: 'up-now' };
     const vr = {
       img: D.IMG.result, media: D.IMG.media, backTap: tp('back'), homeTap: tp('go', 'projects'), homeImg: D.IMG.homei, againTap: tp('back'), dlTap: tp('toast', 'Saved to Photos'),
@@ -1166,8 +1169,8 @@ class Component extends DCLogic {
       const row = (t, sub, key, cls) => ({ t: t, sub: sub, hasSub: !!sub, cls: cls || '', tap: tp(key, ov.id) });
       const rows = [row('Open', '', 'open-proj')];
       if (st.k === 'local' && !c.signed) rows.push(row('Back up to cloud', 'Sign in to get 512 MB of free cloud space', 'menu-signin'));
-      else if (st.k === 'local' && c.grace) rows.push(row('Upload to cloud', 'Plan ended. Renew to upload.', 'paywall-cloud'));
-      else if (st.k === 'local' && c.lv === 'full') rows.push(row('Upload to cloud', 'Cloud space is full. Upgrade or free up space.', 'paywall-cloud'));
+      else if (st.k === 'local' && c.grace) rows.push(row('Upload to cloud', 'Plan ended. Renew to upload.', 'up-blocked'));
+      else if (st.k === 'local' && c.lv === 'full') rows.push(row('Upload to cloud', 'Cloud space is full. Upgrade or free up space.', 'up-blocked'));
       else if (st.k === 'local' && c.canUp) rows.push(row('Upload to cloud', 'About ' + fmt(p.mb) + ' · ' + fmt(c.left) + ' left', 'menu-upload'));
       else if (st.k === 'synced') rows.push(row('Remove from cloud', ai ? 'Keeps it on this device. It will expire on ' + p.exp + '.' : 'Keeps it on this device only.', 'menu-remove'));
       rows.push(row('Rename', '', 'menu-toast'), row('Delete', '', 'menu-toast', 'crit'));
