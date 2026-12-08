@@ -896,7 +896,7 @@ class Component extends DCLogic {
     const prog = k === 'uploading' ? (p.prog || 8) : 0;
     const T = {
       synced: ['ok', 'ok', ''],
-      uploading: ['acc', 'ring', 'Uploading ' + prog + '%'],
+      uploading: ['acc', 'ring', ''],
       local: ['', '', ai ? 'Expiry Date ' + p.exp : ''],
       missing: ['warn', 'warn', 'Media missing · Restore from cloud'],
       failed: ['crit', 'x', ''],
