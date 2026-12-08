@@ -20,13 +20,13 @@ html.mob,html.mob body{height:100%;overflow:hidden}
 html.mob body{display:block;padding:0;min-height:0;background:#fff}
 html.mob .col{display:block}
 html.mob .phone{border-radius:0;box-shadow:none;position:fixed;inset:0;width:100%;height:100%}
-html.mob .side{grid-column:auto;justify-self:auto;position:fixed;left:0;right:0;bottom:0;z-index:30;width:auto;max-height:82dvh;overflow:auto;background:#f4f6f9;border-radius:22px 22px 0 0;padding:10px 16px 28px;box-shadow:0 -10px 40px rgba(20,24,40,.25);transform:translateY(105%);transition:transform .28s ease;display:flex}
-html.mob .side.open{transform:none}
+html.mob .side{visibility:hidden;grid-column:auto;justify-self:auto;position:fixed;left:0;right:0;bottom:0;z-index:30;width:auto;max-height:82dvh;overflow:auto;background:#f4f6f9;border-radius:22px 22px 0 0;padding:10px 16px 28px;box-shadow:0 -10px 40px rgba(20,24,40,.25);transform:translateY(105%);transition:transform .28s ease;display:flex}
+html.mob .side.open{transform:none;visibility:visible}
 html.mob .side::before{content:"";align-self:center;width:40px;height:5px;border-radius:3px;background:#c9ced6;flex:none;margin-bottom:4px}
 html.mob .panel{width:100%}
-html.mob #bd{display:block;position:fixed;inset:0;z-index:20;background:rgba(10,14,24,.4);opacity:0;pointer-events:none;transition:opacity .28s}
-html.mob #bd.open{opacity:1;pointer-events:auto}
-html.mob #ob{display:flex;position:fixed;z-index:10;right:12px;left:auto;bottom:auto;top:11.4vw;width:104px;height:34px;min-width:0;max-width:104px;max-height:34px;justify-content:center;overflow:hidden;white-space:nowrap;margin:0;align-items:center;gap:6px;font:600 13px system-ui,-apple-system,sans-serif;color:#0b6f94;background:rgba(255,255,255,.92);border:1px solid #cfe6ee;border-radius:16px;padding:6px 12px;box-shadow:0 2px 8px rgba(20,24,40,.12)}
+html.mob #bd{display:none;position:fixed;inset:0;z-index:20;background:rgba(10,14,24,.4);opacity:0;pointer-events:none;transition:opacity .28s}
+html.mob #bd.open{display:block;opacity:1;pointer-events:auto}
+html.mob #ob{display:none!important;position:fixed;z-index:10;right:12px;left:auto;bottom:auto;top:11.4vw;width:104px;height:34px;min-width:0;max-width:104px;max-height:34px;justify-content:center;overflow:hidden;white-space:nowrap;margin:0;align-items:center;gap:6px;font:600 13px system-ui,-apple-system,sans-serif;color:#0b6f94;background:rgba(255,255,255,.92);border:1px solid #cfe6ee;border-radius:16px;padding:6px 12px;box-shadow:0 2px 8px rgba(20,24,40,.12)}
 </style></head><body>
 <div class="col">
  <div class="phone" id="p"><iframe id="f" title="YCV Cloud Space Prototype"></iframe></div>
@@ -67,5 +67,5 @@ var sd=document.getElementById('sd'),bd=document.getElementById('bd');
 function tg(o){sd.classList.toggle('open',o);bd.classList.toggle('open',o)}
 document.getElementById('ob').onclick=function(){tg(true)};bd.onclick=function(){tg(false)};
 if(/debug/.test(location.search)){var d=document.createElement('pre');d.style.cssText='position:fixed;left:0;top:0;z-index:99;background:#000;color:#0f0;font:11px monospace;margin:0;padding:4px;max-width:100%;white-space:pre-wrap';d.textContent=[innerWidth+'x'+innerHeight,'screen '+screen.width+'x'+screen.height,'dpr '+devicePixelRatio,'vv '+(window.visualViewport?visualViewport.width+'x'+visualViewport.height+' sc'+visualViewport.scale:'-'),'MOB '+MOB,'touch '+navigator.maxTouchPoints,'ua '+navigator.userAgent].join('\n');document.body.appendChild(d)}
-fit();addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,300);setTimeout(fit,1200);sync();
+if(/options/.test(location.search))tg(true);fit();addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,300);setTimeout(fit,1200);sync();
 })()</script></body></html>
