@@ -35,7 +35,6 @@ html.mob #ob{display:none!important;position:fixed;z-index:10;right:12px;left:au
 <div class="side" id="sd">
  <div class="flows" id="flows">
   <button class="on" data-k="default">My Projects page</button>
-  <button data-k="full">雲端空間已滿</button>
   <button data-k="export">Lobby project 匯出並上傳到雲端</button>
  </div>
 <div class="panel" id="panel"><h2>PROTOTYPE STATE</h2>
@@ -46,7 +45,7 @@ html.mob #ob{display:none!important;position:fixed;z-index:10;right:12px;left:au
 </div>
 <script>(function(){
 var st={start:'projects',account:'in',plan:'free',level:'empty',status:'active'};
-var FL={default:{start:'projects',level:'empty'},export:{start:'exportSheet'},full:{start:'cloud',level:'full'}};
+var FL={default:{start:'projects',level:'empty'},export:{start:'exportSheet'}};
 function vw(){var w=innerWidth||document.documentElement.clientWidth;return Math.min(w,screen.width||w,(window.visualViewport&&visualViewport.width)||w)}function vh(){var h=innerHeight||document.documentElement.clientHeight;return Math.min(h,screen.height||h)}
 var MOB=matchMedia('(max-width:800px)').matches||vw()<=800||matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;if(MOB)document.documentElement.classList.add('mob');var p=document.getElementById('p'),f=document.getElementById('f'),src=null;
 function fit(){var W=vw(),H=vh();
