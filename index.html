@@ -50,7 +50,7 @@ html.mob #ob{display:flex;position:fixed;z-index:10;right:12px;top:11.4vw;align-
 var st={start:'projects',account:'in',plan:'free',level:'empty',device:'this'};
 var FL={default:{start:'projects',level:'empty'},export:{start:'exportSheet'},newphone:{start:'projects',device:'new'},full:{start:'cloud',level:'full'}};
 function vw(){var w=innerWidth||document.documentElement.clientWidth;return Math.min(w,screen.width||w,(window.visualViewport&&visualViewport.width)||w)}function vh(){var h=innerHeight||document.documentElement.clientHeight;return Math.min(h,screen.height||h)}
-var MOB=matchMedia('(max-width:800px)').matches||vw()<=800;if(MOB)document.documentElement.classList.add('mob');var p=document.getElementById('p'),f=document.getElementById('f'),src=null;
+var MOB=matchMedia('(max-width:800px)').matches||vw()<=800||matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;if(MOB)document.documentElement.classList.add('mob');var p=document.getElementById('p'),f=document.getElementById('f'),src=null;
 function fit(){var W=vw(),H=vh();
  if(MOB){f.style.cssText='width:100%;height:100%;transform:none;display:block;border:0';return}
  var h=H-32,s=Math.min(1,h/844,(W-32)/390);if(s<.4)s=.4;f.style.width='390px';f.style.height='844px';p.style.width=(390*s)+'px';p.style.height=(844*s)+'px';f.style.transform='scale('+s+')'}
@@ -66,5 +66,6 @@ document.getElementById('panel').addEventListener('click',function(e){var b=e.ta
 var sd=document.getElementById('sd'),bd=document.getElementById('bd');
 function tg(o){sd.classList.toggle('open',o);bd.classList.toggle('open',o)}
 document.getElementById('ob').onclick=function(){tg(true)};bd.onclick=function(){tg(false)};
+if(/debug/.test(location.search)){var d=document.createElement('pre');d.style.cssText='position:fixed;left:0;top:0;z-index:99;background:#000;color:#0f0;font:11px monospace;margin:0;padding:4px;max-width:100%;white-space:pre-wrap';d.textContent=[innerWidth+'x'+innerHeight,'screen '+screen.width+'x'+screen.height,'dpr '+devicePixelRatio,'vv '+(window.visualViewport?visualViewport.width+'x'+visualViewport.height+' sc'+visualViewport.scale:'-'),'MOB '+MOB,'touch '+navigator.maxTouchPoints,'ua '+navigator.userAgent].join('\n');document.body.appendChild(d)}
 fit();addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,300);setTimeout(fit,1200);sync();
 })()</script></body></html>
