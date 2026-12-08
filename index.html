@@ -4,8 +4,9 @@
 .col{display:flex;flex-direction:column;align-items:center;gap:14px}
 .phone{flex:none;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 12px 40px rgba(20,24,40,.18)}
 .phone iframe{width:390px;height:844px;border:0;transform-origin:0 0;display:block}
-.flows{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:560px}
-.flows button{font:inherit;font-weight:600;padding:8px 14px;border-radius:20px;border:1px solid #cfd4dc;background:#fff;color:#3a3b44;cursor:pointer}
+.side{display:flex;flex-direction:column;gap:14px;width:330px}
+.flows{display:flex;flex-direction:column;gap:8px}
+.flows button{font:inherit;font-weight:600;padding:11px 16px;border-radius:12px;text-align:left;border:1px solid #cfd4dc;background:#fff;color:#3a3b44;cursor:pointer}
 .flows button.on{background:#1a1b22;border-color:#1a1b22;color:#fff}
 .more{font-size:12px}.more a{color:#0a84c8;text-decoration:none}
 .panel{width:330px;background:#10151c;color:#e8edf3;border-radius:16px;padding:18px 18px 8px}
@@ -14,28 +15,30 @@
 .seg{display:flex;background:#1a212b;border:1px solid #28313d;border-radius:10px;padding:3px;gap:2px}
 .seg button{flex:1;font:inherit;font-size:13px;padding:8px 4px;border:0;border-radius:8px;background:transparent;color:#aab3bf;cursor:pointer}
 .seg button.on{background:#1e4a5c;color:#fff;font-weight:600}
-@media(max-width:800px){.panel{width:100%;max-width:390px}}
+@media(max-width:800px){.side{width:100%;max-width:390px}}
 </style></head><body>
 <div class="col">
  <div class="phone" id="p"><iframe id="f" title="YCV Cloud Space Prototype"></iframe></div>
+</div>
+<div class="side">
  <div class="flows" id="flows">
   <button class="on" data-k="default">預設畫面</button>
   <button data-k="export">匯出並上傳到雲端</button>
   <button data-k="newphone">換新手機：還原專案</button>
   <button data-k="full">雲端空間已滿</button>
  </div>
-</div>
 <div class="panel" id="panel"><h2>PROTOTYPE STATE</h2>
  <div class="grp"><label>Account</label><div class="seg" data-p="account"><button data-v="guest">Not signed in</button><button data-v="in">Signed in</button></div></div>
  <div class="grp"><label>Plan</label><div class="seg" data-p="plan"><button data-v="free">Free</button><button data-v="standard">Standard</button><button data-v="pro">PRO</button><button data-v="grace">Ended</button></div></div>
  <div class="grp"><label>Cloud space used</label><div class="seg" data-p="level"><button data-v="normal">73%</button><button data-v="warning">86%</button><button data-v="critical">96%</button><button data-v="full">Full</button></div></div>
  <div class="grp"><label>Device</label><div class="seg" data-p="device"><button data-v="this">This device</button><button data-v="new">New device</button></div></div>
 </div>
+</div>
 <script>(function(){
 var st={start:'projects',account:'in',plan:'free',level:'normal',device:'this'};
 var FL={default:{start:'projects'},export:{start:'exportSheet'},newphone:{start:'projects',device:'new'},full:{start:'cloud',level:'full'}};
 var p=document.getElementById('p'),f=document.getElementById('f'),src=null;
-function fit(){var narrow=innerWidth<=800,h=innerHeight-(narrow?170:130),s=Math.min(1,h/844,(innerWidth-32)/390);if(s<.4)s=.4;p.style.width=(390*s)+'px';p.style.height=(844*s)+'px';f.style.transform='scale('+s+')'}
+function fit(){var narrow=innerWidth<=800,h=innerHeight-(narrow?32:32),s=Math.min(1,h/844,(innerWidth-32)/390);if(s<.4)s=.4;p.style.width=(390*s)+'px';p.style.height=(844*s)+'px';f.style.transform='scale('+s+')'}
 function sync(){[].forEach.call(document.querySelectorAll('.seg'),function(g){var k=g.getAttribute('data-p');[].forEach.call(g.children,function(b){b.classList.toggle('on',b.getAttribute('data-v')===st[k])})})}
 function render(){if(!src)return;var h=src;for(var k in st){h=h.replace(new RegExp('("'+k+'":\\{"editor":"enum","default":")[^"]*'),'$1'+st[k])}
  h=h.replace('<head>','<head><base href="screens/">');f.srcdoc=h}
