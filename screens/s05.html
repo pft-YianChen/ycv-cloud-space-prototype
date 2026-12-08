@@ -949,7 +949,7 @@ class Component extends DCLogic {
       if (v === undefined || v === null) return;
       if (k === 'account') S.account = v;
       if (k === 'plan') { const l = lvOf(); const ex = p.status === 'expired'; S.plan = ex ? 'grace' : v; setL(l); if (ex) S.account = 'in'; }
-      if (k === 'status') { const l = lvOf(); if (v === 'expired') { S.plan = 'grace'; S.account = 'in'; } else if (S.plan === 'grace') S.plan = (p.plan && p.plan !== 'grace') ? p.plan : 'standard'; setL(l); }
+      if (k === 'status') { const r0 = S.usedMB / tot(); if (v === 'expired') { S.plan = 'grace'; S.account = 'in'; } else if (S.plan === 'grace') S.plan = (p.plan && p.plan !== 'grace') ? p.plan : 'standard'; S.usedMB = Math.round(r0 * tot()); }
       if (k === 'level') setL(v);
       if (k === 'start') { Object.assign(S, this.startPatch(v)); started = true; }
     });
