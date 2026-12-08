@@ -538,6 +538,23 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .cs .pcells .cell{padding-top:12px;padding-bottom:12px;min-height:50px}
 .ph .usage.warning .u-msg .lnk{margin-left:3px}
 
+.ph .ucard{background:#f3f6f9;border-radius:16px;padding:14px;margin-bottom:8px}
+.ph .uc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ph .uc-n b{font-size:22px;font-weight:600}
+.ph .uc-n span{font-size:14px;color:#6b7280;font-weight:400}
+.ph .uc-n b span{font-size:inherit;color:inherit;font-weight:inherit}
+.ph .cbar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;background:#dde3ea;margin:10px 0 10px}
+.ph .cbar i{display:block;height:100%}
+.ph .uc-msg{margin:0 0 10px;font-size:13px;line-height:18px;color:#5b6270}
+.ph .ucard.full .uc-msg{color:#a32d2d}.ph .ucard.grace .uc-msg{color:#8a5a00}
+.ph .uc-bot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ph .uc-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#5b6270}
+.ph .uc-leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.ph .uc-leg span span{font-size:inherit}
+.ph .uc-up{flex:none;height:30px;padding:0 14px;border-radius:15px;border:1px solid #d5d8e0;background:#fff;color:#1a1b22;font-size:13px;font-weight:600}
+.ph .uc-up.p{background:#1a1b22;border-color:#1a1b22;color:#fff}
+.ph .uc-up span{font-size:inherit;color:inherit}
+
 </style>
 </helmet>
 <div class="ph" style="width:390px;height:844px;position:relative;overflow:hidden;background:#fff;color:#212127;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',system-ui,'PingFang TC','Noto Sans TC',sans-serif">
@@ -688,10 +705,8 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.guest }}"><div class="scroll cs"><div class="empty"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><path d="M14 30a8 8 0 0 1 8-8h32l10 10h62a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#6fd8f4"/><path d="M14 44h120v46a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#43c4ee"/><circle cx="56" cy="70" r="3" fill="#0f6c8c"/><circle cx="82" cy="70" r="3" fill="#0f6c8c"/><path d="M62 82q8-5 14 0" stroke="#0f6c8c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><h3>Sign in to use cloud space</h3><p>Back up projects and pick up where you left off on any device.</p><button class="btn-p" onClick="{{ vc.signinTap }}">Sign in</button></div></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.signed }}">
 <div class="scroll cs">
-<div class="ringc {{ vc.l }}"><div class="ring" style="{{ vc.ringStyle }}"><div>{{ vc.pct }}<small>used</small></div></div><div class="rc-t"><div class="rc-h"><b>{{ vc.usedOf }}</b><i class="chip {{ vc.chipCls }}">{{ vc.chip }}</i></div><span>{{ vc.msg }}</span><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.showUp }}"><div class="acts"><button class="btn-s" onClick="{{ vc.upTap }}">{{ vc.upLabel }}</button></div></sc-if></div></div>
-<sc-if hint-placeholder-val="{{ false }}" value="{{ vc.hasData }}"><div class="h3">What’s using your space</div>
-<div class="stack"><sc-for hint-placeholder-count="3" list="{{ vc.parts }}" as="p"><i style="{{ p.style }}"><b>{{ p.name }}</b><em>{{ p.size }}</em></i></sc-for></div>
-<div class="h3" data-cl="1">In your cloud</div>
+<div class="ucard {{ vc.l }}"><div class="uc-top"><div class="uc-n"><b>{{ vc.usedNum }}</b><span> / {{ vc.totNum }}</span></div><i class="chip {{ vc.chipCls }}">{{ vc.chip }}</i></div><div class="cbar"><sc-for hint-placeholder-count="3" list="{{ vc.parts }}" as="p"><i style="{{ p.segStyle }}"></i></sc-for></div><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.hasMsg }}"><p class="uc-msg">{{ vc.msg }}</p></sc-if><div class="uc-bot"><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.hasData }}"><div class="uc-leg"><sc-for hint-placeholder-count="3" list="{{ vc.parts }}" as="p"><span><i style="{{ p.dot }}"></i>{{ p.short }} {{ p.size }}</span></sc-for></div></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.noData }}"><div class="uc-leg"><span>{{ vc.leftTxt }}</span></div></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.showUp }}"><button class="uc-up {{ vc.upCls }}" onClick="{{ vc.upTap }}">{{ vc.upLabel }}</button></sc-if></div></div>
+<sc-if hint-placeholder-val="{{ false }}" value="{{ vc.hasData }}"><div class="h3" data-cl="1">In your cloud</div>
 <div class="ctabs"><sc-for hint-placeholder-count="3" list="{{ vc.ctabs }}" as="t"><button class="ctab {{ t.cls }}" onClick="{{ t.tap }}">{{ t.label }}</button></sc-for></div>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.mediaNote }}"><p class="cnote">{{ vc.mediaNote }}</p></sc-if>
 <div class="card plain"><sc-for hint-placeholder-count="3" list="{{ vc.inCloud }}" as="m"><div class="mini"><div class="thumb"><img src="{{ m.img }}" alt=""></div><div class="mcol"><sc-if hint-placeholder-val="{{ false }}" value="{{ m.type }}"><span class="mm"><i class="tag">{{ m.type }}</i></span></sc-if><b>{{ m.title }}</b><span class="mr">{{ m.sub }}<u class="bar-s">|</u>{{ m.size }}</span></div><button class="rmv" onClick="{{ m.tap }}">Remove</button><i class="tip" tabindex="0" title="Removing a project from the cloud keeps it saved on this device.">i<u class="tipbox">Removing a project from the cloud keeps it saved on this device.</u></i></div></sc-for><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.noneInCloud }}"><div class="mini"><span>Nothing in the cloud yet</span></div></sc-if></div>
@@ -1146,7 +1161,8 @@ class Component extends DCLogic {
       guest: !c.signed, signed: c.signed, hasData: c.used > 0, noData: c.used === 0, backTap: tp('back'), signinTap: tp('signin', 'cloud'),
       l: l, ringStyle: 'background:conic-gradient(' + ccol + ' ' + pct + '%,#dde3ea 0)', pct: pct + '%', usedOf: fmt(c.used) + ' of ' + fmt(c.tot), msg: cmsg,
       chip: c.grace ? 'Plan ended' : D.PLAN[S.plan].n, chipCls: c.grace ? 'gray' : '', showUp: S.plan !== 'pro', upLabel: c.grace ? 'Renew' : 'Upgrade', upTap: tp('paywall-cloud'),
-      parts: parts.map((p) => ({ style: 'width:' + (p[1] * 100) + '%;background:' + p[2] + ';color:' + p[3], dot: 'background:' + p[2], name: p[0], size: fmt(c.used * p[1]) })),
+      parts: parts.map((p, i) => ({ segStyle: 'width:' + (p[1] * c.used / c.tot * 100) + '%;background:' + ['#7fd3f0', '#b2a9f2', '#f6c35f'][i], dot: 'background:' + ['#7fd3f0', '#b2a9f2', '#f6c35f'][i], short: ['AI', 'Edit', 'Media'][i], name: p[0], size: fmt(c.used * p[1]) })),
+      usedNum: fmt(c.used), totNum: fmt(c.tot), hasMsg: c.used > 0 && (l !== 'normal' || c.grace), leftTxt: fmt(c.left) + ' available', upCls: (c.grace || l === 'full') ? 'p' : '',
       inCloud: inCloud, noneInCloud: inCloud.length === 0, ctabs: ctabs, mediaNote: ct === 'media' && media.length > 0 ? media.length + ' media files from your projects are in the cloud. You can use them on any device without uploading again.' : '',
       tasksTap: tp('go', 'tasks'), freeTap: tp('free-up'),
       autoOn: S.autoUpload && !c.grace, autoCls: (S.autoUpload && !c.grace ? 'on ' : '') + (c.grace ? 'off' : ''), autoTap: tp('tgl', 'autoUpload'),
