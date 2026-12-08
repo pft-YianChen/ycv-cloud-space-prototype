@@ -35,8 +35,8 @@
 </div>
 </div>
 <script>(function(){
-var st={start:'projects',account:'in',plan:'free',level:'normal',device:'this'};
-var FL={default:{start:'projects'},export:{start:'exportSheet'},newphone:{start:'projects',device:'new'},full:{start:'cloud',level:'full'}};
+var st={start:'projects',account:'in',plan:'free',level:'empty',device:'this'};
+var FL={default:{start:'projects',level:'empty'},export:{start:'exportSheet'},newphone:{start:'projects',device:'new'},full:{start:'cloud',level:'full'}};
 var p=document.getElementById('p'),f=document.getElementById('f'),src=null;
 function fit(){var narrow=innerWidth<=800,h=innerHeight-(narrow?32:32),s=Math.min(1,h/844,(innerWidth-32)/390);if(s<.4)s=.4;p.style.width=(390*s)+'px';p.style.height=(844*s)+'px';f.style.transform='scale('+s+')'}
 function sync(){[].forEach.call(document.querySelectorAll('.seg'),function(g){var k=g.getAttribute('data-p');[].forEach.call(g.children,function(b){b.classList.toggle('on',b.getAttribute('data-v')===st[k])})})}
