@@ -564,6 +564,10 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .uc-mrow{margin:12px 0 0}
 .ph .uc-bot{margin:0}
 
+.ph .uc-mrow{margin:12px 0 0}
+.ph .ucard.full .uc-msg,.ph .ucard.warning .uc-msg{}
+.ph .uc-msg{color:#5b6270}.ph .ucard.full .uc-msg{color:#b3402f}.ph .ucard.grace .uc-msg{color:#8a5a00}
+
 </style>
 </helmet>
 <div class="ph" style="width:390px;height:844px;position:relative;overflow:hidden;background:#fff;color:#212127;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',system-ui,'PingFang TC','Noto Sans TC',sans-serif">
@@ -714,7 +718,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.guest }}"><div class="scroll cs"><div class="empty"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><path d="M14 30a8 8 0 0 1 8-8h32l10 10h62a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#6fd8f4"/><path d="M14 44h120v46a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#43c4ee"/><circle cx="56" cy="70" r="3" fill="#0f6c8c"/><circle cx="82" cy="70" r="3" fill="#0f6c8c"/><path d="M62 82q8-5 14 0" stroke="#0f6c8c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><h3>Sign in to use cloud space</h3><p>Back up projects and pick up where you left off on any device.</p><button class="btn-p" onClick="{{ vc.signinTap }}">Sign in</button></div></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.signed }}">
 <div class="scroll cs">
-<div class="ucard {{ vc.l }}"><div class="uc-top"><div class="uc-n"><b>{{ vc.usedNum }}</b><span> / {{ vc.totNum }}</span></div><i class="chip {{ vc.chipCls }}">{{ vc.chip }}</i></div><div class="cbar"><sc-for hint-placeholder-count="3" list="{{ vc.parts }}" as="p"><i style="{{ p.segStyle }}"></i></sc-for></div><div class="uc-bot"><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.hasData }}"><div class="uc-leg"><sc-for hint-placeholder-count="3" list="{{ vc.parts }}" as="p"><span><i style="{{ p.dot }}"></i>{{ p.short }} {{ p.size }}</span></sc-for></div></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.noData }}"><div class="uc-leg"><span>{{ vc.leftTxt }}</span></div></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.upInBot }}"><button class="uc-up {{ vc.upCls }}" onClick="{{ vc.upTap }}">{{ vc.upLabel }}</button></sc-if></div><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.hasMsg }}"><div class="uc-mrow"><p class="uc-msg">{{ vc.msg }}</p><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.upInMsg }}"><button class="uc-up {{ vc.upCls }}" onClick="{{ vc.upTap }}">{{ vc.upLabel }}</button></sc-if></div></sc-if></div>
+<div class="ucard {{ vc.l }}"><div class="uc-top"><div class="uc-n"><b>{{ vc.usedNum }}</b><span> / {{ vc.totNum }}</span></div><i class="chip {{ vc.chipCls }}">{{ vc.chip }}</i></div><div class="cbar"><sc-for hint-placeholder-count="3" list="{{ vc.parts }}" as="p"><i style="{{ p.segStyle }}"></i></sc-for></div><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.hasData }}"><div class="uc-bot"><div class="uc-leg"><sc-for hint-placeholder-count="3" list="{{ vc.parts }}" as="p"><span><i style="{{ p.dot }}"></i>{{ p.short }} {{ p.size }}</span></sc-for></div></div></sc-if><div class="uc-mrow"><p class="uc-msg">{{ vc.msg2 }}</p><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.showUp }}"><button class="uc-up {{ vc.upCls }}" onClick="{{ vc.upTap }}">{{ vc.upLabel }}</button></sc-if></div></div>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.hasData }}"><div class="h3" data-cl="1">In your cloud</div>
 <div class="ctabs"><sc-for hint-placeholder-count="3" list="{{ vc.ctabs }}" as="t"><button class="ctab {{ t.cls }}" onClick="{{ t.tap }}">{{ t.label }}</button></sc-for></div>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.mediaNote }}"><p class="cnote">{{ vc.mediaNote }}</p></sc-if>
@@ -1168,7 +1172,7 @@ class Component extends DCLogic {
     const vc = {
       guest: !c.signed, signed: c.signed, hasData: c.used > 0, noData: c.used === 0, backTap: tp('back'), signinTap: tp('signin', 'cloud'),
       l: l, ringStyle: 'background:conic-gradient(' + ccol + ' ' + pct + '%,#dde3ea 0)', pct: pct + '%', usedOf: fmt(c.used) + ' of ' + fmt(c.tot), msg: cmsg,
-      chip: c.grace ? 'Plan ended' : D.PLAN[S.plan].n, chipCls: c.grace ? 'gray' : '', showUp: S.plan !== 'pro', upInMsg: S.plan !== 'pro' && c.used > 0 && (l !== 'normal' || c.grace), upInBot: S.plan !== 'pro' && !(c.used > 0 && (l !== 'normal' || c.grace)), upLabel: c.grace ? 'Renew' : 'Upgrade', upTap: tp('paywall-cloud'),
+      chip: c.grace ? 'Plan ended' : D.PLAN[S.plan].n, chipCls: c.grace ? 'gray' : '', showUp: S.plan !== 'pro', msg2: (c.used > 0 && (l !== 'normal' || c.grace)) ? cmsg : fmt(c.left) + ' available', upInMsg: S.plan !== 'pro' && c.used > 0 && (l !== 'normal' || c.grace), upInBot: S.plan !== 'pro' && !(c.used > 0 && (l !== 'normal' || c.grace)), upLabel: c.grace ? 'Renew' : 'Upgrade', upTap: tp('paywall-cloud'),
       parts: parts.map((p, i) => ({ segStyle: 'width:' + (p[1] * c.used / c.tot * 100) + '%;background:' + ['#7fd3f0', '#b2a9f2', '#f6c35f'][i], dot: 'background:' + ['#7fd3f0', '#b2a9f2', '#f6c35f'][i], short: ['AI', 'Video edit', 'Media'][i], name: p[0], size: fmt(c.used * p[1]) })),
       usedNum: fmt(c.used), totNum: fmt(c.tot), hasMsg: c.used > 0 && (l !== 'normal' || c.grace), leftTxt: fmt(c.left) + ' available', upCls: (c.grace || l === 'full') ? 'p' : '',
       inCloud: inCloud, noneInCloud: inCloud.length === 0, ctabs: ctabs, mediaNote: ct === 'media' && media.length > 0 ? media.length + ' media files from your projects are in the cloud. You can use them on any device without uploading again.' : '',
