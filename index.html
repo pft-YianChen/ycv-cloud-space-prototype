@@ -31,7 +31,7 @@ html,body{height:100%;overflow:hidden}body{display:block;padding:0;min-height:0;
 <div class="col">
  <div class="phone" id="p"><iframe id="f" title="YCV Cloud Space Prototype"></iframe></div>
 </div>
-<div id="bd"></div><button id="ob" aria-label="Prototype options">⚙ Options</button>
+<div id="bd"></div><button id="ob" aria-label="Prototype options"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>Options</button>
 <div class="side" id="sd">
  <div class="flows" id="flows">
   <button class="on" data-k="default">My Projects page</button>
@@ -49,13 +49,13 @@ html,body{height:100%;overflow:hidden}body{display:block;padding:0;min-height:0;
 <script>(function(){
 var st={start:'projects',account:'in',plan:'free',level:'empty',device:'this'};
 var FL={default:{start:'projects',level:'empty'},export:{start:'exportSheet'},newphone:{start:'projects',device:'new'},full:{start:'cloud',level:'full'}};
-var p=document.getElementById('p'),f=document.getElementById('f'),src=null;
-function fit(){var ob=document.getElementById('ob');
- if(innerWidth<=800){var s=Math.min(innerWidth/390,innerHeight/844),L=(innerWidth-390*s)/2;f.style.width='390px';f.style.height='844px';f.style.transform='scale('+s+')';p.style.width=innerWidth+'px';p.style.height=innerHeight+'px';f.style.marginLeft=L+'px';ob.style.top=(50*s)+'px';ob.style.right=(L+12*s)+'px';return}f.style.marginLeft='0';ob.style.right='12px';
- var h=innerHeight-32,s=Math.min(1,h/844,(innerWidth-32)/390);if(s<.4)s=.4;f.style.width='390px';f.style.height='844px';p.style.width=(390*s)+'px';p.style.height=(844*s)+'px';f.style.transform='scale('+s+')'}
+var MOB=innerWidth<=800,p=document.getElementById('p'),f=document.getElementById('f'),src=null;
+function fit(){var ob=document.getElementById('ob'),W=innerWidth||document.documentElement.clientWidth,H=innerHeight||document.documentElement.clientHeight;
+ if(W<=800){var s=W/390;f.style.width='390px';f.style.height=(H/s)+'px';f.style.transform='scale('+s+')';f.style.marginLeft='0';p.style.width=W+'px';p.style.height=H+'px';ob.style.top=(46*s)+'px';ob.style.right='12px';return}
+ var h=H-32,s=Math.min(1,h/844,(W-32)/390);if(s<.4)s=.4;f.style.width='390px';f.style.height='844px';f.style.marginLeft='0';p.style.width=(390*s)+'px';p.style.height=(844*s)+'px';f.style.transform='scale('+s+')'}
 function sync(){[].forEach.call(document.querySelectorAll('.seg'),function(g){var k=g.getAttribute('data-p');[].forEach.call(g.children,function(b){b.classList.toggle('on',b.getAttribute('data-v')===st[k])})})}
 function render(){if(!src)return;var h=src;for(var k in st){h=h.replace(new RegExp('("'+k+'":\\{"editor":"enum","default":")[^"]*'),'$1'+st[k])}
- h=h.replace('<head>','<head><base href="screens/">');f.srcdoc=h}
+ h=h.replace('<head>','<head><base href="screens/">');if(innerWidth<=800){var hh=Math.round(innerHeight/(innerWidth/390));h=h.split('height:844px').join('height:'+hh+'px')}f.srcdoc=h}
 fetch('screens/Main.html').then(function(r){return r.text()}).then(function(t){src=t;render()});
 document.getElementById('flows').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
@@ -65,5 +65,5 @@ document.getElementById('panel').addEventListener('click',function(e){var b=e.ta
 var sd=document.getElementById('sd'),bd=document.getElementById('bd');
 function tg(o){sd.classList.toggle('open',o);bd.classList.toggle('open',o)}
 document.getElementById('ob').onclick=function(){tg(true)};bd.onclick=function(){tg(false)};
-fit();addEventListener('resize',fit);sync();
+fit();addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,300);setTimeout(fit,1200);sync();
 })()</script></body></html>
