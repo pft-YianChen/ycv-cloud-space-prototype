@@ -15,12 +15,24 @@
 .seg{display:flex;background:#f1f3f6;border:1px solid #e1e5ea;border-radius:10px;padding:3px;gap:2px}
 .seg button{flex:1;font:inherit;font-size:13px;padding:8px 4px;border:0;border-radius:8px;background:transparent;color:#5b6270;cursor:pointer}
 .seg button.on{background:#fff;color:#0b6f94;font-weight:600;box-shadow:0 1px 3px rgba(20,24,40,.15)}
-@media(max-width:900px){body{display:flex;flex-wrap:wrap;justify-content:center;padding:16px}.side{width:100%;max-width:390px}}
+#ob,#sh,#bd{display:none}
+@media(max-width:800px){
+html,body{height:100%;overflow:hidden}body{display:block;padding:0;min-height:0;background:#fff}
+.col{display:block}.phone{border-radius:0;box-shadow:none;width:100vw;height:100dvh}
+.side{grid-column:auto;justify-self:auto;position:fixed;left:0;right:0;bottom:0;z-index:30;width:auto;max-height:82dvh;overflow:auto;background:#f4f6f9;border-radius:22px 22px 0 0;padding:10px 16px 28px;box-shadow:0 -10px 40px rgba(20,24,40,.25);transform:translateY(105%);transition:transform .28s ease;display:flex}
+.side.open{transform:none}
+.side::before{content:"";align-self:center;width:40px;height:5px;border-radius:3px;background:#c9ced6;flex:none;margin-bottom:4px}
+.panel{width:100%}
+#bd{display:block;position:fixed;inset:0;z-index:20;background:rgba(10,14,24,.4);opacity:0;pointer-events:none;transition:opacity .28s}
+#bd.open{opacity:1;pointer-events:auto}
+#ob{display:flex;position:fixed;z-index:10;right:12px;align-items:center;gap:6px;font:600 13px system-ui,-apple-system,sans-serif;color:#0b6f94;background:rgba(255,255,255,.92);border:1px solid #cfe6ee;border-radius:16px;padding:6px 12px;box-shadow:0 2px 8px rgba(20,24,40,.12)}
+}
 </style></head><body>
 <div class="col">
  <div class="phone" id="p"><iframe id="f" title="YCV Cloud Space Prototype"></iframe></div>
 </div>
-<div class="side">
+<div id="bd"></div><button id="ob" aria-label="Prototype options">⚙ Options</button>
+<div class="side" id="sd">
  <div class="flows" id="flows">
   <button class="on" data-k="default">My Projects page</button>
   <button data-k="newphone">換新手機：還原專案</button>
@@ -38,7 +50,9 @@
 var st={start:'projects',account:'in',plan:'free',level:'empty',device:'this'};
 var FL={default:{start:'projects',level:'empty'},export:{start:'exportSheet'},newphone:{start:'projects',device:'new'},full:{start:'cloud',level:'full'}};
 var p=document.getElementById('p'),f=document.getElementById('f'),src=null;
-function fit(){var narrow=innerWidth<=800,h=innerHeight-(narrow?32:32),s=Math.min(1,h/844,(innerWidth-32)/390);if(s<.4)s=.4;p.style.width=(390*s)+'px';p.style.height=(844*s)+'px';f.style.transform='scale('+s+')'}
+function fit(){var ob=document.getElementById('ob');
+ if(innerWidth<=800){var s=Math.min(innerWidth/390,innerHeight/844),L=(innerWidth-390*s)/2;f.style.width='390px';f.style.height='844px';f.style.transform='scale('+s+')';p.style.width=innerWidth+'px';p.style.height=innerHeight+'px';f.style.marginLeft=L+'px';ob.style.top=(50*s)+'px';ob.style.right=(L+12*s)+'px';return}f.style.marginLeft='0';ob.style.right='12px';
+ var h=innerHeight-32,s=Math.min(1,h/844,(innerWidth-32)/390);if(s<.4)s=.4;f.style.width='390px';f.style.height='844px';p.style.width=(390*s)+'px';p.style.height=(844*s)+'px';f.style.transform='scale('+s+')'}
 function sync(){[].forEach.call(document.querySelectorAll('.seg'),function(g){var k=g.getAttribute('data-p');[].forEach.call(g.children,function(b){b.classList.toggle('on',b.getAttribute('data-v')===st[k])})})}
 function render(){if(!src)return;var h=src;for(var k in st){h=h.replace(new RegExp('("'+k+'":\\{"editor":"enum","default":")[^"]*'),'$1'+st[k])}
  h=h.replace('<head>','<head><base href="screens/">');f.srcdoc=h}
@@ -48,5 +62,8 @@ document.getElementById('flows').addEventListener('click',function(e){var b=e.ta
  st={start:'projects',account:'in',plan:'free',level:'normal',device:'this'};var o=FL[b.getAttribute('data-k')];for(var k in o)st[k]=o[k];sync();render()});
 document.getElementById('panel').addEventListener('click',function(e){var b=e.target.closest('.seg button');if(!b)return;
  st[b.parentNode.getAttribute('data-p')]=b.getAttribute('data-v');sync();render()});
+var sd=document.getElementById('sd'),bd=document.getElementById('bd');
+function tg(o){sd.classList.toggle('open',o);bd.classList.toggle('open',o)}
+document.getElementById('ob').onclick=function(){tg(true)};bd.onclick=function(){tg(false)};
 fit();addEventListener('resize',fit);sync();
 })()</script></body></html>
