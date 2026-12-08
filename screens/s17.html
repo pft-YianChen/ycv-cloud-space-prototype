@@ -686,7 +686,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <div class="ringc {{ vc.l }}"><div class="ring" style="{{ vc.ringStyle }}"><div>{{ vc.pct }}<small>used</small></div></div><div class="rc-t"><div class="rc-h"><b>{{ vc.usedOf }}</b><i class="chip {{ vc.chipCls }}">{{ vc.chip }}</i></div><span>{{ vc.msg }}</span><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.showUp }}"><div class="acts"><button class="btn-s" onClick="{{ vc.upTap }}">{{ vc.upLabel }}</button></div></sc-if></div></div>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.hasData }}"><div class="h3">What’s using your space</div>
 <div class="stack"><sc-for hint-placeholder-count="3" list="{{ vc.parts }}" as="p"><i style="{{ p.style }}"><b>{{ p.name }}</b><em>{{ p.size }}</em></i></sc-for></div>
-<div class="h3">In your cloud</div>
+<div class="h3" data-cl="1">In your cloud</div>
 <div class="ctabs"><sc-for hint-placeholder-count="3" list="{{ vc.ctabs }}" as="t"><button class="ctab {{ t.cls }}" onClick="{{ t.tap }}">{{ t.label }}</button></sc-for></div>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.mediaNote }}"><p class="cnote">{{ vc.mediaNote }}</p></sc-if>
 <div class="card plain"><sc-for hint-placeholder-count="3" list="{{ vc.inCloud }}" as="m"><div class="mini"><div class="thumb"><img src="{{ m.img }}" alt=""></div><div class="mcol"><sc-if hint-placeholder-val="{{ false }}" value="{{ m.type }}"><span class="mm"><i class="tag">{{ m.type }}</i></span></sc-if><b>{{ m.title }}</b><span class="mr">{{ m.sub }}<u class="bar-s">|</u>{{ m.size }}</span></div><button class="rmv" onClick="{{ m.tap }}">Remove</button><i class="tip" tabindex="0" title="Removing a project from the cloud keeps it saved on this device.">i<u class="tipbox">Removing a project from the cloud keeps it saved on this device.</u></i></div></sc-for><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.noneInCloud }}"><div class="mini"><span>Nothing in the cloud yet</span></div></sc-if></div>
@@ -1037,7 +1037,7 @@ class Component extends DCLogic {
       case 'menu-upload': { const q = Object.assign({}, S.queued), r = Object.assign({}, S.removed); q[arg] = true; r[arg] = false; this.setState({ queued: q, removed: r, ov: null }); return this.toast('Added to upload tasks'); }
       case 'menu-remove': { const p = this.pj(arg); return this.dlg('Remove from cloud?', 'It stays on this device only' + (p.type !== 'Video Edit' ? ' and expires on ' + p.exp : '') + '. You can upload it again any time.', [{ t: 'Remove from cloud', p: 1, key: 'do-remove', arg: arg }, { t: 'Cancel', key: 'close' }]); }
       case 'do-remove': { const r = Object.assign({}, S.removed); r[arg] = true; this.setState({ removed: r, ov: null }); return this.toast('Removed from cloud'); }
-      case 'free-up': return this.go('cloud');
+      case 'free-up': this.go('cloud'); setTimeout(() => { try { const sc = document.querySelector('.cs'), h = document.querySelector('[data-cl]'); if (!sc || !h) return; const r = sc.getBoundingClientRect(), k = sc.offsetHeight ? r.height / sc.offsetHeight : 1; sc.scrollTo({ top: sc.scrollTop + (h.getBoundingClientRect().top - r.top) / k - 12, behavior: 'smooth' }); } catch (e) {} }, 120); return null;
       case 'chip': return c.signed ? this.go('cloud') : this.go('signin', { ctx: 'cloud' });
       case 'exp-sheet': return this.setState({ ov: { k: 'export' } });
       case 'export-go': return this.doExport();
