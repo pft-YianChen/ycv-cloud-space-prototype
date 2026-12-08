@@ -39,7 +39,7 @@ html.mob #ob{display:none!important;position:fixed;z-index:10;right:12px;left:au
   <button data-k="export">Lobby project 匯出並上傳到雲端</button>
  </div>
 <div class="panel" id="panel"><h2>PROTOTYPE STATE</h2>
- <div class="grp"><label>Plan</label><div class="seg" data-p="plan"><button data-v="free">Free</button><button data-v="standard">Standard</button><button data-v="pro">PRO</button></div></div>
+ <div class="grp" id="g-plan"><label>Plan</label><div class="seg" data-p="plan"><button data-v="free">Free</button><button data-v="standard">Standard</button><button data-v="pro">PRO</button></div></div>
  <div class="grp"><label>Status</label><div class="seg" data-p="status"><button data-v="active">Active</button><button data-v="expired">Expired</button></div></div>
  <div class="grp"><label>Cloud space used</label><div class="seg" data-p="level"><button data-v="empty">0%</button><button data-v="normal">73%</button><button data-v="warning">86%</button><button data-v="critical">96%</button><button data-v="full">Full</button></div></div>
 </div>
@@ -58,7 +58,7 @@ function render(){if(!src)return;var h=src;for(var k in st){h=h.replace(new RegE
 fetch('screens/Main.html').then(function(r){return r.text()}).then(function(t){src=t;render()});
 document.getElementById('flows').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
- st={start:'projects',account:'in',plan:'free',level:'normal',status:'active'};var o=FL[b.getAttribute('data-k')];for(var k in o)st[k]=o[k];sync();render()});
+ st={start:'projects',account:'in',plan:'free',level:'normal',status:'active'};var o=FL[b.getAttribute('data-k')];for(var k in o)st[k]=o[k];document.getElementById('g-plan').style.display=b.getAttribute('data-k')==='export'?'none':'';sync();render()});
 document.getElementById('panel').addEventListener('click',function(e){var b=e.target.closest('.seg button');if(!b)return;
  st[b.parentNode.getAttribute('data-p')]=b.getAttribute('data-v');sync();render()});
 var sd=document.getElementById('sd'),bd=document.getElementById('bd');
