@@ -890,8 +890,8 @@ class Component extends DCLogic {
   taskCount(c) { const S = this.state; let n = this.D.P.filter((p) => ['uploading', 'upaused', 'paused'].indexOf(this.status(p, c).k) >= 0).length; if (S.rtask && !S.rtask.done) n += S.rtask.ids.length; return n; }
   mbOf(S) { return S.plan === 'grace' ? this.D.PLAN[S.gbase || 'standard'].mb : this.D.PLAN[S.plan].mb; }
   gcap() { const S = this.state, pl = this.D.PLAN[S.plan], free = S.plan === 'free', cap = this.fmt(pl.mb); return { free: free, cap: cap, msg: free ? 'Sign in to get 512 MB of free cloud space' : 'Sign in to use your ' + cap + ' of cloud space', intro: free ? 'Get 512 MB of free cloud space and pick up where you left off on any device.' : 'Use your ' + cap + ' of cloud space and pick up where you left off on any device.', ready: free ? 'You now have 512 MB of free space.' : 'You now have ' + cap + ' of cloud space.' }; }
-  pj(id) { return this.D.P.find((p) => p.id === id); }
-  list() { return this.state.device === 'new' ? this.D.P.filter((p) => this.D.NEWDEV.indexOf(p.id) >= 0 && this.state.restored[p.id]) : this.D.P.slice(); }
+  pj(id) { return this.D.P.find((p) => p.id === id) || (this.state.dups || []).find((p) => p.id === id); }
+  list() { const S = this.state, dl = (S.dups || []).filter((d) => d.dl && S.restored[d.id]).reverse(); return dl.concat(S.device === 'new' ? this.D.P.filter((p) => this.D.NEWDEV.indexOf(p.id) >= 0 && S.restored[p.id]) : this.D.P.slice()); }
 
   status(p, c) {
     const S = this.state, D = this.D;
@@ -899,14 +899,14 @@ class Component extends DCLogic {
     if (S.device === 'new') k = S.restored[p.id] ? 'synced' : 'cloudonly';
     else if (!c.signed) k = 'local';
     else {
-      if (S.removed[p.id]) k = 'local';
+      if (S.removed[p.id] || (p.dl && S.removed[p.src])) k = 'local';
       if (k === 'synced' && S.queued[p.id] && !(S.upDone && S.upDone[p.id])) k = 'uploading';
       if (k === 'failed' && S.retried[p.id]) k = (S.upDone && S.upDone[p.id]) ? 'synced' : 'uploading';
       if (k === 'local' && S.queued[p.id]) k = (S.upDone && S.upDone[p.id]) ? 'synced' : 'uploading';
       if (c.grace) { if (k === 'synced') k = 'readonly'; else if (k === 'uploading' || k === 'failed') k = 'paused'; }
       else if (c.lv === 'full' && (k === 'uploading' || k === 'failed')) k = 'nospace';
     }
-    if (c.signed && S.device !== 'new' && S.zeroBase && !(S.queued && S.queued[p.id]) && !(S.retried && S.retried[p.id])) k = 'local';
+    if (c.signed && S.device !== 'new' && S.zeroBase && !p.dl && !p.cc && !(S.queued && S.queued[p.id]) && !(S.retried && S.retried[p.id])) k = 'local';
     if (k === 'uploading' && S.upPaused && S.upPaused[p.id]) k = 'upaused';
     const ai = p.type !== 'Video Edit';
     const prog = k === 'uploading' ? (p.prog || 8) : 0;
@@ -925,7 +925,7 @@ class Component extends DCLogic {
     return { k: k, tone: T[0], text: T[2], hasText: !!T[2], prog: prog, badge: T[1] !== '', ring: T[1] === 'ring', cloud: T[1] !== '' && T[1] !== 'ring', glyph: (T[1] === 'up' || T[1] === 'down') ? '' : (D.G[T[1]] || ''), roff: C * (1 - prog / 100) };
   }
   rowVm(p, c) {
-    const DT = { p1: '2025/11/30', p2: '2025/11/28', p3: '2025/11/24', p4: '2025/11/20', p5: '2025/11/18', p6: '2025/11/12' }, st = this.status(p, c);
+    const DT = { dl1: '2025/12/09', dl2: '2025/12/09', dl3: '2025/12/09', dl4: '2025/12/09', dl5: '2025/12/09', dl6: '2025/12/09', p1: '2025/11/30', p2: '2025/11/28', p3: '2025/11/24', p4: '2025/11/20', p5: '2025/11/18', p6: '2025/11/12' }, st = this.status(p, c);
     return { date: DT[p.id] || '', noText: !st.hasText, id: p.id, title: p.title, type: p.type, dur: p.dur, size: this.fmt(p.mb), img: this.D.IMG[p.img], st: this.status(p, c), open: this.t(() => this.act('open-proj', p.id)), badgeTap: this.t(() => this.act(st.k === 'failed' ? 'retry' : 'open-proj', p.id)), menu: this.t(() => this.act('proj-menu', p.id)) };
   }
 
@@ -1013,8 +1013,8 @@ class Component extends DCLogic {
     this.setState({ up: { k: 'uploading', p: 0 } });
     this._t.push(setTimeout(() => { this.clearTimers(); this.setState({ up: { k: 'done', p: 100 } }); this.toast('Uploaded to your cloud space'); }, 1800));
   }
-  startRestoreTask() {
-    const ids = this.D.NEWDEV.filter((id) => !this.state.restored[id] && this.state.rsel[id] !== false);
+  startRestoreTask(only) {
+    const ids = only || this.D.NEWDEV.filter((id) => !this.state.restored[id] && this.state.rsel[id] !== false);
     if (!ids.length) { this.toast('Select at least one project'); return; }
     clearInterval(this._rti);
     this.clearTimers();
@@ -1103,7 +1103,7 @@ class Component extends DCLogic {
       case 'do-restore': return arg === 'sel' ? this.startRestoreTask() : this.doRestore(arg);
       case 'proj-menu': return this.setState({ ov: { k: 'menu', id: arg } });
       case 'cloud-menu': return this.setState({ ov: { k: 'menu', cloud: true, id: arg, media: !this.D.P.some((p) => p.id === arg) } });
-      case 'cloud-save': { const p = this.pj(arg); if (this.status(p, c).k === 'cloudonly') return this.doRestore(arg); this.setState({ ov: null }); return this.toast('Already on this device'); }
+      case 'cloud-save': { const p = this.pj(arg); if (this.status(p, c).k === 'cloudonly') return this.doRestore(arg); const dd = (S.dups || []).slice(), nid = 'dl' + (dd.length + 1); dd.push(Object.assign({}, p, { id: nid, src: p.src || arg, dl: true, cc: false, cloud: 'synced' })); this.setState({ dups: dd, ov: null }); return this.startRestoreTask([nid]); }
       case 'menu-signin': return this.go('signin', { ctx: 'cloud' });
       case 'menu-toast': this.setState({ ov: null }); return this.toast('Not part of this prototype');
       case 'menu-upload': { const q = Object.assign({}, S.queued), r = Object.assign({}, S.removed), pd = Object.assign({}, S.pend); q[arg] = true; r[arg] = false; pd[arg] = true; this.setState({ queued: q, removed: r, pend: pd, ov: null }); return this.snack(); }
@@ -1111,7 +1111,7 @@ class Component extends DCLogic {
       case 'up-pause': { const z = Object.assign({}, S.upPaused), was = !!z[arg]; z[arg] = !was; this.setState({ upPaused: z }); if (was) this.snack(3500); return null; }
       case 'dl-pause': return this.setState({ dlPaused: !S.dlPaused });
       case 'menu-reupload': return this.dlg('Already in your cloud', 'Update the cloud copy with this version, or save it as another copy?', [{ t: 'Update', p: 1, key: 'up-update', arg: arg }, { t: 'Save as another', key: 'up-new', arg: arg }, { t: 'Cancel', key: 'close' }]);
-      case 'up-update': case 'up-new': { const q = Object.assign({}, S.queued), d = Object.assign({}, S.upDone); q[arg] = true; d[arg] = false; const ns = { queued: q, upDone: d, ov: null }; if (key === 'up-new') ns.usedMB = Math.min(this.mbOf(S), S.usedMB + this.pj(arg).mb); this.setState(ns); return this.snack(); }
+      case 'up-update': case 'up-new': { const q = Object.assign({}, S.queued), d = Object.assign({}, S.upDone); q[arg] = true; d[arg] = false; const ns = { queued: q, upDone: d, ov: null }; if (key === 'up-new') { ns.usedMB = Math.min(this.mbOf(S), S.usedMB + this.pj(arg).mb); const dd = (S.dups || []).slice(), src = this.pj(arg); dd.push(Object.assign({}, src, { id: 'cc' + (dd.length + 1), src: arg, cc: true, dl: false, title: src.title + ' (2)', cloud: 'synced' })); ns.dups = dd; } this.setState(ns); return this.snack(); }
       case 'do-remove': { const r = Object.assign({}, S.removed); r[arg] = true; this.setState({ removed: r, usedMB: Math.max(0, S.usedMB - this.pj(arg).mb), ov: null }); return this.toast('Deleted from cloud'); }
       case 'free-up': this.go('cloud'); setTimeout(() => { try { const sc = document.querySelector('.cs'), h = document.querySelector('[data-cl]'); if (!sc || !h) return; const r = sc.getBoundingClientRect(), k = sc.offsetHeight ? r.height / sc.offsetHeight : 1; sc.scrollTo({ top: sc.scrollTop + (h.getBoundingClientRect().top - r.top) / k - 12, behavior: 'smooth' }); } catch (e) {} }, 120); return null;
       case 'chip': return c.signed ? this.go('cloud') : this.go('signin', { ctx: 'cloud' });
@@ -1205,7 +1205,7 @@ class Component extends DCLogic {
     const ccol = { normal: '#49c6ef', warning: '#f2a21b', critical: '#e5484d', full: '#e5484d', grace: '#f2a21b' }[l];
     const cmsg = c.grace ? 'Your plan ended. Cloud space is read-only until ' + D.GRACE + '. You can still download. Renew to upload again.' : { normal: fmt(c.left) + ' left', warning: fmt(c.left) + ' left. Free up space or upgrade.', critical: 'Only ' + fmt(c.left) + ' left. New projects may not upload.', full: 'Full. New projects stay on this device.' }[l];
     const parts = [['AI projects', 0.58, '#c9ecf8', '#0b4a63'], ['Edit projects', 0.27, '#dcd8fb', '#3b3496'], ['Media files', 0.15, '#fbe6bf', '#7a4b00']];
-    const cloudAll = S.device === 'new' ? D.P.filter((p) => D.NEWDEV.indexOf(p.id) >= 0) : list;
+    const cloudAll = S.device === 'new' ? D.P.filter((p) => D.NEWDEV.indexOf(p.id) >= 0) : list.filter((p) => !p.dl).concat((S.dups || []).filter((d) => d.cc));
     const stOk = cloudAll.filter((p) => ['synced', 'readonly', 'cloudonly'].indexOf(this.status(p, c).k) >= 0);
     const mrow = (p) => ({ img: D.IMG[p.img], title: p.title, type: p.type, sub: p.dur + (this.status(p, c).k === 'cloudonly' ? ' · Not on this device' : ''), size: fmt(p.mb), tap: tp('cloud-menu', p.id) });
     const mw = [['IMG_2041.jpg', 'Photo', 'sea', 0.34], ['VID_0318.mp4', 'Video · 0:12', 'dusk', 0.30], ['IMG_2057.jpg', 'Photo', 'forest', 0.20], ['VID_0402.mp4', 'Video · 0:08', 'warm', 0.16]];
