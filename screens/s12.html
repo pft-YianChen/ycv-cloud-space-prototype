@@ -1103,7 +1103,7 @@ class Component extends DCLogic {
       case 'do-restore': return arg === 'sel' ? this.startRestoreTask() : this.doRestore(arg);
       case 'proj-menu': return this.setState({ ov: { k: 'menu', id: arg } });
       case 'cloud-menu': return this.setState({ ov: { k: 'menu', cloud: true, id: arg, media: !this.D.P.some((p) => p.id === arg) } });
-      case 'cloud-save': { const p = this.pj(arg); if (this.status(p, c).k === 'cloudonly') return this.doRestore(arg); this.setState({ ov: null }); return this.toast('Already in My projects'); }
+      case 'cloud-save': { const p = this.pj(arg); if (this.status(p, c).k === 'cloudonly') return this.doRestore(arg); this.setState({ ov: null }); return this.toast('Already on this device'); }
       case 'menu-signin': return this.go('signin', { ctx: 'cloud' });
       case 'menu-toast': this.setState({ ov: null }); return this.toast('Not part of this prototype');
       case 'menu-upload': { const q = Object.assign({}, S.queued), r = Object.assign({}, S.removed), pd = Object.assign({}, S.pend); q[arg] = true; r[arg] = false; pd[arg] = true; this.setState({ queued: q, removed: r, pend: pd, ov: null }); return this.snack(); }
@@ -1259,7 +1259,7 @@ class Component extends DCLogic {
     if (ov.k === 'menu' && ov.cloud) {
       const crow = (t, sub, key, cls) => ({ t: t, sub: sub, hasSub: !!sub, cls: cls || '', tap: tp(key, ov.id) });
       if (ov.media) vo.menu = { title: ov.id, rows: [crow('Rename', '', 'menu-toast'), crow('Delete from cloud', '', 'menu-toast', 'crit')] };
-      else { const p = this.pj(ov.id), onDev = this.status(p, c).k !== 'cloudonly'; vo.menu = { title: p.title.length > 30 ? p.title.slice(0, 30) + '…' : p.title, rows: [crow('Save to My projects', onDev ? 'Already on this device' : '', 'cloud-save'), crow('Rename', '', 'menu-toast'), crow('Delete from cloud', onDev ? 'Stays on this device' : '', 'menu-remove', 'crit')] }; }
+      else { const p = this.pj(ov.id), onDev = this.status(p, c).k !== 'cloudonly'; vo.menu = { title: p.title.length > 30 ? p.title.slice(0, 30) + '…' : p.title, rows: [crow('Download to this device', '', 'cloud-save'), crow('Rename', '', 'menu-toast'), crow('Delete from cloud', '', 'menu-remove', 'crit')] }; }
     } else if (ov.k === 'menu') {
       const p = this.pj(ov.id), st = this.status(p, c), ai = p.type !== 'Video Edit';
       const row = (t, sub, key, cls) => ({ t: t, sub: sub, hasSub: !!sub, cls: cls || '', tap: tp(key, ov.id) });
