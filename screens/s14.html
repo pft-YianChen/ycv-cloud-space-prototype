@@ -903,7 +903,7 @@ class Component extends DCLogic {
       if (c.grace) { if (k === 'synced') k = 'readonly'; else if (k === 'uploading' || k === 'failed') k = 'paused'; }
       else if (c.lv === 'full' && (k === 'uploading' || k === 'failed')) k = 'nospace';
     }
-    if (c.signed && S.device !== 'new' && c.used === 0 && !(S.queued && S.queued[p.id]) && !(S.retried && S.retried[p.id])) k = 'local';
+    if (c.signed && S.device !== 'new' && S.zeroBase && !(S.queued && S.queued[p.id]) && !(S.retried && S.retried[p.id])) k = 'local';
     const ai = p.type !== 'Video Edit';
     const prog = k === 'uploading' ? (p.prog || 8) : 0;
     const T = {
@@ -946,7 +946,7 @@ class Component extends DCLogic {
     const S = Object.assign({}, this.state);
     const tot = () => this.mbOf(S);
     const lvOf = () => { const r = Math.min(S.usedMB, tot()) / tot(); return r >= 1 ? 'full' : r >= 0.95 ? 'critical' : r >= 0.8 ? 'warning' : 'normal'; };
-    const setL = (l) => { S.usedMB = Math.round(tot() * D.LV[l]); };
+    const setL = (l) => { S.usedMB = Math.round(tot() * D.LV[l]); S.zeroBase = l === 'empty'; };
     let started = false;
     keys.forEach((k) => {
       const v = p[k];
@@ -977,7 +977,8 @@ class Component extends DCLogic {
       const d = Object.assign({}, this.state.upDone || {});
       Object.keys(this.state.queued || {}).forEach((k) => { if (this.state.queued[k]) d[k] = true; });
       Object.keys(this.state.retried || {}).forEach((k) => { if (this.state.retried[k]) d[k] = true; });
-      this.setState({ upDone: d, snack: { k: 'done', n: Math.max(1, n) } });
+      const pd = this.state.pend || {}, add = Object.keys(pd).filter((k) => pd[k] && d[k]).reduce((a, k) => a + this.pj(k).mb, 0), left = Object.assign({}, pd); Object.keys(left).forEach((k) => { if (d[k]) delete left[k]; });
+      this.setState({ upDone: d, pend: left, usedMB: Math.min(this.mbOf(this.state), this.state.usedMB + add), snack: { k: 'done', n: Math.max(1, n) } });
       { const st = this.state.stack, tp0 = st && st[st.length - 1]; if (tp0 && tp0.id === 'tasks') this.toast(Math.max(1, n) === 1 ? '1 project uploaded' : Math.max(1, n) + ' projects uploaded'); }
       this._s2 = setTimeout(() => this.setState({ snack: null }), 3000);
     }, 7000);
@@ -1087,7 +1088,7 @@ class Component extends DCLogic {
         if (st.k === 'nospace') return this.dlg('Cloud space is full', 'This project was not uploaded. Free up space or upgrade to back it up.', [{ t: 'Upgrade', p: 1, key: 'paywall-cloud' }, { t: 'Free up space', key: 'free-up' }]);
         return this.go('editor');
       }
-      case 'retry': { const r = Object.assign({}, S.retried); r[arg] = true; this.setState({ retried: r }); return this.snack(); }
+      case 'retry': { const r = Object.assign({}, S.retried), pd = Object.assign({}, S.pend); r[arg] = true; pd[arg] = true; this.setState({ retried: r, pend: pd }); return this.snack(); }
       case 'restore-all': return this.go('restore');
       case 'rsel-all': { const o = {}; this.D.NEWDEV.forEach((id) => { o[id] = arg === 'all'; }); return this.setState({ rsel: o }); }
       case 'rsel': return this.setState({ rsel: Object.assign({}, S.rsel, { [arg]: S.rsel[arg] === false }) });
@@ -1097,11 +1098,11 @@ class Component extends DCLogic {
       case 'cloud-save': { const p = this.pj(arg); if (this.status(p, c).k === 'cloudonly') return this.doRestore(arg); this.setState({ ov: null }); return this.toast('Already in My projects'); }
       case 'menu-signin': return this.go('signin', { ctx: 'cloud' });
       case 'menu-toast': this.setState({ ov: null }); return this.toast('Not part of this prototype');
-      case 'menu-upload': { const q = Object.assign({}, S.queued), r = Object.assign({}, S.removed); q[arg] = true; r[arg] = false; this.setState({ queued: q, removed: r, ov: null }); return this.snack(); }
+      case 'menu-upload': { const q = Object.assign({}, S.queued), r = Object.assign({}, S.removed), pd = Object.assign({}, S.pend); q[arg] = true; r[arg] = false; pd[arg] = true; this.setState({ queued: q, removed: r, pend: pd, ov: null }); return this.snack(); }
       case 'menu-remove': { const p = this.pj(arg); if (this.status(p, c).k === 'cloudonly') return this.dlg('Delete from cloud?', 'This project is only in the cloud. Deleting it frees ' + this.fmt(p.mb) + ' and cannot be undone.', [{ t: 'Delete from cloud', p: 1, key: 'do-remove', arg: arg }, { t: 'Cancel', key: 'close' }]); return this.dlg('Delete from cloud?', 'It stays on this device only' + (p.type !== 'Video Edit' ? ' and expires on ' + p.exp : '') + '. You can upload it again any time.', [{ t: 'Delete from cloud', p: 1, key: 'do-remove', arg: arg }, { t: 'Cancel', key: 'close' }]); }
       case 'menu-reupload': return this.dlg('Already in your cloud', 'Update the cloud copy with this version, or save it as another copy?', [{ t: 'Update', p: 1, key: 'up-update', arg: arg }, { t: 'Save as another', key: 'up-new', arg: arg }, { t: 'Cancel', key: 'close' }]);
       case 'up-update': case 'up-new': { const q = Object.assign({}, S.queued), d = Object.assign({}, S.upDone); q[arg] = true; d[arg] = false; const ns = { queued: q, upDone: d, ov: null }; if (key === 'up-new') ns.usedMB = Math.min(this.mbOf(S), S.usedMB + this.pj(arg).mb); this.setState(ns); return this.snack(); }
-      case 'do-remove': { const r = Object.assign({}, S.removed); r[arg] = true; this.setState({ removed: r, ov: null }); return this.toast('Deleted from cloud'); }
+      case 'do-remove': { const r = Object.assign({}, S.removed); r[arg] = true; this.setState({ removed: r, usedMB: Math.max(0, S.usedMB - this.pj(arg).mb), ov: null }); return this.toast('Deleted from cloud'); }
       case 'free-up': this.go('cloud'); setTimeout(() => { try { const sc = document.querySelector('.cs'), h = document.querySelector('[data-cl]'); if (!sc || !h) return; const r = sc.getBoundingClientRect(), k = sc.offsetHeight ? r.height / sc.offsetHeight : 1; sc.scrollTo({ top: sc.scrollTop + (h.getBoundingClientRect().top - r.top) / k - 12, behavior: 'smooth' }); } catch (e) {} }, 120); return null;
       case 'chip': return c.signed ? this.go('cloud') : this.go('signin', { ctx: 'cloud' });
       case 'exp-sheet': return this.setState({ ov: { k: 'export' } });
