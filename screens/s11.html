@@ -624,6 +624,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vs.signed }}">
 <button class="cell" onClick="{{ vs.cloudTap }}"><div class="c-main"><b>Cloud space</b></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 <div class="cell"><div class="c-main"><b>Auto-upload new projects</b><span>Upload when a project is saved or exported</span></div><button class="tgl {{ vs.autoCls }}" role="switch" aria-checked="{{ vs.autoOn }}" aria-label="Auto-upload new projects" onClick="{{ vs.autoTap }}"></button></div>
+<div class="cell"><div class="c-main"><b>Auto-update edited projects on cloud</b><span>Update the cloud copy when you edit an uploaded project</span></div><button class="tgl {{ vs.autoUCls }}" role="switch" aria-checked="{{ vs.autoUOn }}" aria-label="Auto-update edited projects on cloud" onClick="{{ vs.autoUTap }}"></button></div>
 </sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vs.guest }}"><button class="cell" onClick="{{ vs.signinCloudTap }}"><div class="c-main"><b>Cloud space</b></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></sc-if>
 <sc-for hint-placeholder-count="3" list="{{ vs.rowsA }}" as="r"><button class="cell" onClick="{{ r.tap }}"><div class="c-main"><b>{{ r.t }}</b></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></sc-for>
@@ -740,6 +741,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <div class="h3">Settings</div>
 <div class="card plain pcells">
 <div class="cell"><div class="c-main"><b>Auto-upload new projects</b></div><button class="tgl {{ vc.autoCls }}" role="switch" aria-checked="{{ vc.autoOn }}" aria-label="Auto-upload new projects" onClick="{{ vc.autoTap }}"></button></div>
+<div class="cell"><div class="c-main"><b>Auto-update edited projects on cloud</b></div><button class="tgl {{ vc.autoUCls }}" role="switch" aria-checked="{{ vc.autoUOn }}" aria-label="Auto-update edited projects on cloud" onClick="{{ vc.autoUTap }}"></button></div>
 <div class="cell"><div class="c-main"><b>Upload on Wi-Fi only</b></div><button class="tgl {{ vc.wifiCls }}" role="switch" aria-checked="{{ vc.wifiOn }}" aria-label="Upload on Wi-Fi only" onClick="{{ vc.wifiTap }}"></button></div>
 </div>
 </div>
@@ -845,7 +847,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { account: 'in', plan: 'free', usedMB: 374, device: 'this', autoUpload: false, wifiOnly: true, exportCloud: true, res: '720p', fps: '30', bit: 'Standard', watermark: true, appearance: 'light', ctab: 'ai', tkTab: 'up', rtask: null, tab: 'project', pwTab: 'standard', restored: {}, rsel: {}, removed: {}, queued: {}, retried: {}, stack: [{ id: 'projects' }], ov: null, toast: null, up: { k: 'off', p: 0 }, exp: 0 };
+    this.state = { account: 'in', plan: 'free', usedMB: 374, device: 'this', autoUpload: false, autoUpdate: false, wifiOnly: true, exportCloud: true, res: '720p', fps: '30', bit: 'Standard', watermark: true, appearance: 'light', ctab: 'ai', tkTab: 'up', rtask: null, tab: 'project', pwTab: 'standard', restored: {}, rsel: {}, removed: {}, queued: {}, retried: {}, stack: [{ id: 'projects' }], ov: null, toast: null, up: { k: 'off', p: 0 }, exp: 0 };
     this._t = [];
     this._pp = {};
   }
@@ -1070,7 +1072,7 @@ class Component extends DCLogic {
         return;
       }
       case 'signout': this.setState({ account: 'guest' }); return this.toast('Signed out');
-      case 'tgl': if (arg === 'autoUpload' && c.grace) return; return this.setState({ [arg]: !S[arg] });
+      case 'tgl': if ((arg === 'autoUpload' || arg === 'autoUpdate') && c.grace) return; return this.setState({ [arg]: !S[arg] });
       case 'paywall-cloud': return this.go('paywall', { ctx: 'cloud' });
       case 'pwtab': return this.setState({ pwTab: arg });
       case 'buy': {
@@ -1164,7 +1166,7 @@ class Component extends DCLogic {
       apSTap: tp('appear', 'system'), apLTap: tp('appear', 'light'), apDTap: tp('appear', 'dark'),
       cloudTap: tp('go', 'cloud'), cloudSub: c.grace ? 'Read-only until ' + D.GRACE : fmt(c.used) + ' of ' + fmt(c.tot) + ' used',
       barCls: c.grace ? 'warning' : (c.lv === 'normal' ? '' : c.lv), barStyle: barStyle,
-      autoOn: S.autoUpload && !c.grace, autoCls: (S.autoUpload && !c.grace ? 'on ' : '') + (c.grace ? 'off' : ''), autoTap: tp('tgl', 'autoUpload'),
+      autoOn: S.autoUpload && !c.grace, autoCls: (S.autoUpload && !c.grace ? 'on ' : '') + (c.grace ? 'off' : ''), autoTap: tp('tgl', 'autoUpload'), autoUOn: S.autoUpdate && !c.grace, autoUCls: (S.autoUpdate && !c.grace ? 'on ' : '') + (c.grace ? 'off' : ''), autoUTap: tp('tgl', 'autoUpdate'),
       rowsA: [{ t: 'Transfer status', tap: tp('go', 'tasks') }], rowsS: [mk('Tutorials'), mk('Send Feedback'), mk('FAQ')],
       rowsB: [mk('Rate us and leave a review'), mk('Terms of Service'), mk('Privacy Policy'), mk('Legal Notices')]
     };
@@ -1208,7 +1210,7 @@ class Component extends DCLogic {
       usedNum: fmt(c.used), totNum: fmt(c.tot), hasMsg: c.used > 0 && (l !== 'normal' || c.grace), leftTxt: fmt(c.left) + ' available', upCls: (c.grace || l === 'full') ? 'p' : '',
       inCloud: inCloud, noneInCloud: inCloud.length === 0, ctabs: ctabs, mediaNote: ct === 'media' && media.length > 0 ? media.length + ' media files from your projects are in the cloud. You can use them on any device without uploading again.' : '',
       tasksTap: tp('go', 'tasks'), freeTap: tp('free-up'),
-      autoOn: S.autoUpload && !c.grace, autoCls: (S.autoUpload && !c.grace ? 'on ' : '') + (c.grace ? 'off' : ''), autoTap: tp('tgl', 'autoUpload'),
+      autoOn: S.autoUpload && !c.grace, autoCls: (S.autoUpload && !c.grace ? 'on ' : '') + (c.grace ? 'off' : ''), autoTap: tp('tgl', 'autoUpload'), autoUOn: S.autoUpdate && !c.grace, autoUCls: (S.autoUpdate && !c.grace ? 'on ' : '') + (c.grace ? 'off' : ''), autoUTap: tp('tgl', 'autoUpdate'),
       wifiOn: S.wifiOnly, wifiCls: S.wifiOnly ? 'on' : '', wifiTap: tp('tgl', 'wifiOnly')
     };
 
