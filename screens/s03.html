@@ -254,6 +254,8 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .sheet .row2.crit{color:#c0282d}
 .sheet .big{display:block;width:100%;height:46px;border-radius:23px;margin-top:10px;font-weight:600;font-size:15px;background:linear-gradient(90deg,#4bd5ee,#22a9dc);color:#fff;text-align:center}
 .sheet .big.g{background:#eef1f4;color:#3a3c48}
+.sheet .big.dis{opacity:.4}
+.sheet .pickl{max-height:300px;overflow:auto}
 .sheet .ico-b{width:62px;height:62px;border-radius:50%;background:var(--bluebg);color:var(--accent-icon);display:grid;place-items:center;margin:6px auto 10px}
 .sheet p.c{text-align:center;font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:6px}
 .dlg{position:absolute;left:36px;right:36px;top:50%;transform:translateY(-50%);z-index:22;background:#fff;color:var(--text);border-radius:18px;padding:20px 18px 14px;text-align:center;animation:fade .18s}
@@ -728,9 +730,21 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 </section>
 </sc-if>
 
+<sc-if hint-placeholder-val="{{ false }}" value="{{ v.csettings }}">
+<section class="scr">
+<div class="hd"><button class="hd-btn" onClick="{{ vc.backTap }}" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Cloud settings</h1><span class="hd-sp"></span></div>
+<div class="scroll cs">
+<div class="card plain pcells">
+<div class="cell"><div class="c-main"><b>Auto-upload new projects</b></div><button class="tgl {{ vc.autoCls }}" role="switch" aria-checked="{{ vc.autoOn }}" aria-label="Auto-upload new projects" onClick="{{ vc.autoTap }}"></button></div>
+<div class="cell"><div class="c-main"><b>Auto-update edited projects on cloud</b></div><button class="tgl {{ vc.autoUCls }}" role="switch" aria-checked="{{ vc.autoUOn }}" aria-label="Auto-update edited projects on cloud" onClick="{{ vc.autoUTap }}"></button></div>
+<div class="cell"><div class="c-main"><b>Upload on Wi-Fi only</b></div><button class="tgl {{ vc.wifiCls }}" role="switch" aria-checked="{{ vc.wifiOn }}" aria-label="Upload on Wi-Fi only" onClick="{{ vc.wifiTap }}"></button></div>
+</div>
+</div>
+</section>
+</sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ v.cloud }}">
 <section class="scr">
-<div class="hd"><button class="hd-btn" onClick="{{ vc.backTap }}" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Cloud Space</h1><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.signed }}"><button class="hd-btn tkw" onClick="{{ vc.tasksTap }}" aria-label="Transfer status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19V6M4.5 9.5 8 6l3.5 3.5M16 5v13M12.5 14.5 16 18l3.5-3.5"/></svg><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.hasTk }}"><i class="tkb">{{ vc.tkn }}</i></sc-if></button></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.guest }}"><span class="hd-sp"></span></sc-if></div>
+<div class="hd"><button class="hd-btn" onClick="{{ vc.backTap }}" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Cloud Space</h1><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.signed }}"><button class="hd-btn" onClick="{{ vc.plusTap }}" aria-label="Upload"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="hd-btn tkw" onClick="{{ vc.tasksTap }}" aria-label="Transfer status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19V6M4.5 9.5 8 6l3.5 3.5M16 5v13M12.5 14.5 16 18l3.5-3.5"/></svg><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.hasTk }}"><i class="tkb">{{ vc.tkn }}</i></sc-if></button><button class="hd-btn" onClick="{{ vc.setTap }}" aria-label="Cloud settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></button></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.guest }}"><span class="hd-sp"></span></sc-if></div>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.guest }}"><div class="scroll cs"><div class="empty"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><path d="M14 30a8 8 0 0 1 8-8h32l10 10h62a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#6fd8f4"/><path d="M14 44h120v46a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#43c4ee"/><circle cx="56" cy="70" r="3" fill="#0f6c8c"/><circle cx="82" cy="70" r="3" fill="#0f6c8c"/><path d="M62 82q8-5 14 0" stroke="#0f6c8c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><h3>Sign in to use cloud space</h3><p>Back up projects and pick up where you left off on any device.</p><button class="btn-p" onClick="{{ vc.signinTap }}">Sign in</button></div></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.signed }}">
 <div class="scroll cs">
@@ -740,12 +754,6 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.mediaNote }}"><p class="cnote">{{ vc.mediaNote }}</p></sc-if>
 <div class="card plain"><sc-for hint-placeholder-count="3" list="{{ vc.inCloud }}" as="m"><div class="mini"><div class="thumb"><img src="{{ m.img }}" alt=""></div><div class="mcol"><sc-if hint-placeholder-val="{{ false }}" value="{{ m.type }}"><span class="mm"><i class="tag">{{ m.type }}</i></span></sc-if><b>{{ m.title }}</b><span class="mr">{{ m.sub }}<u class="bar-s">|</u>{{ m.size }}</span></div><button class="cbtn" onClick="{{ m.tap }}" aria-label="More options"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div></sc-for><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.noneInCloud }}"><div class="mini"><span>Nothing in the cloud yet</span></div></sc-if></div>
 </sc-if>
-<div class="h3">Settings</div>
-<div class="card plain pcells">
-<div class="cell"><div class="c-main"><b>Auto-upload new projects</b></div><button class="tgl {{ vc.autoCls }}" role="switch" aria-checked="{{ vc.autoOn }}" aria-label="Auto-upload new projects" onClick="{{ vc.autoTap }}"></button></div>
-<div class="cell"><div class="c-main"><b>Auto-update edited projects on cloud</b></div><button class="tgl {{ vc.autoUCls }}" role="switch" aria-checked="{{ vc.autoUOn }}" aria-label="Auto-update edited projects on cloud" onClick="{{ vc.autoUTap }}"></button></div>
-<div class="cell"><div class="c-main"><b>Upload on Wi-Fi only</b></div><button class="tgl {{ vc.wifiCls }}" role="switch" aria-checked="{{ vc.wifiOn }}" aria-label="Upload on Wi-Fi only" onClick="{{ vc.wifiTap }}"></button></div>
-</div>
 </div>
 </sc-if>
 </section>
@@ -830,6 +838,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kRestore }}"><div class="sheet"><div class="ico-b"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div><h3>{{ vo.restore.t }}</h3><p class="c">{{ vo.restore.b }}</p><button class="big" onClick="{{ vo.restore.go }}">Download</button><button class="big g" onClick="{{ vo.close }}">Not now</button></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kRestoring }}"><div class="sheet"><div class="ico-b"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div><h3>Downloading…</h3><p class="c">Keep the app open.</p><div class="bar" style="margin-top:16px"><i style="{{ vo.restoring }}"></i></div></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kReady }}"><div class="sheet"><div class="ico-b"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><path d="M9.6 15.2l1.9 1.9 3.4-3.7"/></svg></div><h3>Your cloud space is ready</h3><p class="c">{{ vo.readyMsg }} Back up projects any time from Export or Projects.</p><button class="big" onClick="{{ vo.close }}">Got it</button></div></sc-if>
+<sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kPick }}"><div class="sheet"><h3>{{ vo.pick.t }}</h3><p class="c">{{ vo.pick.sub }}</p><div class="pickl"><sc-for hint-placeholder-count="3" list="{{ vo.pick.rows }}" as="r"><button class="row2" role="checkbox" aria-checked="{{ r.on }}" onClick="{{ r.tap }}"><div class="thumb" style="width:36px;height:44px;border-radius:6px"><img src="{{ r.img }}" alt=""></div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">{{ r.title }}</div><small>{{ r.sub }}</small></div><span style="font-size:13px;color:#676779">{{ r.size }}</span><i class="rad {{ r.cls }}"></i></button></sc-for></div><sc-if hint-placeholder-val="{{ false }}" value="{{ vo.pick.empty }}"><p class="c">{{ vo.pick.emptyMsg }}</p></sc-if><button class="big {{ vo.pick.cls }}" onClick="{{ vo.pick.go }}">{{ vo.pick.cta }}</button></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kDlg }}"><div class="dlg" role="dialog"><h3>{{ vo.dlg.t }}</h3><p>{{ vo.dlg.b }}</p><div class="acts"><sc-for hint-placeholder-count="3" list="{{ vo.dlg.acts }}" as="a"><button class="{{ a.cls }}" onClick="{{ a.tap }}">{{ a.t }}</button></sc-for></div></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kExp }}"><div class="sheet dk"><button class="sx" onClick="{{ vo.close }}" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3>Settings</h3>
 <div class="lb">Project Name</div><div class="fld">Placeholder</div>
@@ -887,7 +896,7 @@ class Component extends DCLogic {
     const signed = S.account === 'in', grace = S.plan === 'grace';
     return { tot, used, left: Math.max(0, tot - used), ratio, lv, signed, grace, canUp: signed && !grace && lv !== 'full' };
   }
-  taskCount(c) { const S = this.state; let n = this.D.P.filter((p) => ['uploading', 'upaused', 'paused'].indexOf(this.status(p, c).k) >= 0).length; if (S.rtask && !S.rtask.done) n += S.rtask.ids.length; return n; }
+  taskCount(c) { const S = this.state; let n = this.D.P.filter((p) => ['uploading', 'upaused', 'paused'].indexOf(this.status(p, c).k) >= 0).length; if (S.rtask && !S.rtask.done) n += S.rtask.ids.length; n += (S.mediaUp || []).filter((m) => !m.done).length; return n; }
   mbOf(S) { return S.plan === 'grace' ? this.D.PLAN[S.gbase || 'standard'].mb : this.D.PLAN[S.plan].mb; }
   gcap() { const S = this.state, pl = this.D.PLAN[S.plan], free = S.plan === 'free', cap = this.fmt(pl.mb); return { free: free, cap: cap, msg: free ? 'Sign in to get 512 MB of free cloud space' : 'Sign in to use your ' + cap + ' of cloud space', intro: free ? 'Get 512 MB of free cloud space and pick up where you left off on any device.' : 'Use your ' + cap + ' of cloud space and pick up where you left off on any device.', ready: free ? 'You now have 512 MB of free space.' : 'You now have ' + cap + ' of cloud space.' }; }
   pj(id) { return this.D.P.find((p) => p.id === id) || (this.state.dups || []).find((p) => p.id === id); }
@@ -900,6 +909,7 @@ class Component extends DCLogic {
     else if (!c.signed) k = 'local';
     else {
       if (S.removed[p.id] || (p.dl && S.removed[p.src])) k = 'local';
+      if (p.cloud === 'uploading' && S.upDone && S.upDone[p.id] && k === 'uploading') k = 'synced';
       if (k === 'synced' && S.queued[p.id] && !(S.upDone && S.upDone[p.id])) k = 'uploading';
       if (k === 'failed' && S.retried[p.id]) k = (S.upDone && S.upDone[p.id]) ? 'synced' : 'uploading';
       if (k === 'local' && S.queued[p.id]) k = (S.upDone && S.upDone[p.id]) ? 'synced' : 'uploading';
@@ -937,7 +947,7 @@ class Component extends DCLogic {
     ['plan', 'level', 'account', 'status', 'start'].forEach((k) => { if (n[k] !== o[k]) ch.push(k); });
     if (ch.length) { this._pp = n; this.applyKeys(ch); }
   }
-  componentWillUnmount() { clearInterval(this._rti); this.clearTimers(); clearTimeout(this._tt); clearTimeout(this._s1); clearTimeout(this._s2); }
+  componentWillUnmount() { clearTimeout(this._bt); clearInterval(this._rti); this.clearTimers(); clearTimeout(this._tt); clearTimeout(this._s1); clearTimeout(this._s2); }
   startPatch(v) {
     const m = {
       projects: [{ id: 'projects' }], projectsEmpty: [{ id: 'projects' }], settings: [{ id: 'settings' }], cloud: [{ id: 'cloud' }],
@@ -969,7 +979,8 @@ class Component extends DCLogic {
 
   /* ---- navigation + timers ---- */
   clearTimers() { while (this._t.length) clearInterval(this._t.pop()); }
-  go(id, p) { this.clearTimers(); this.setState({ stack: this.state.stack.concat([Object.assign({ id: id }, p || {})]), ov: null }); this.enter(id); }
+  finishBase() { const S = this.state, pz = S.upPaused || {}, d = Object.assign({}, S.upDone || {}); let n = 0; this.D.P.forEach((p) => { if (p.cloud === 'uploading' && !pz[p.id] && !d[p.id]) { d[p.id] = true; n++; } }); if (!n) return; this.setState({ upDone: d }); const st = this.state.stack, t0 = st && st[st.length - 1]; if (t0 && t0.id === 'tasks') this.toast(n === 1 ? '1 project uploaded' : n + ' projects uploaded'); }
+  go(id, p) { if (id === 'tasks') { clearTimeout(this._bt); this._bt = setTimeout(() => this.finishBase(), 7000); } this.clearTimers(); this.setState({ stack: this.state.stack.concat([Object.assign({ id: id }, p || {})]), ov: null }); this.enter(id); }
   back() { this.clearTimers(); const s = this.state.stack, ns = s.length > 1 ? s.slice(0, -1) : [{ id: 'projects' }]; this.setState({ stack: ns, ov: null }); this.enter(ns[ns.length - 1].id); }
   reset(id, p) { this.clearTimers(); this.setState({ stack: [Object.assign({ id: id }, p || {})], ov: null }); this.enter(id); }
   popTop() { const s = this.state.stack; return s.length > 1 ? s.slice(0, -1) : [{ id: 'projects' }]; }
@@ -982,6 +993,7 @@ class Component extends DCLogic {
       const pz = this.state.upPaused || {}, d = Object.assign({}, this.state.upDone || {}), fin = {};
       Object.keys(this.state.queued || {}).forEach((k) => { if (this.state.queued[k] && !pz[k] && !d[k]) { d[k] = true; fin[k] = true; } });
       Object.keys(this.state.retried || {}).forEach((k) => { if (this.state.retried[k] && !pz[k] && !d[k]) { d[k] = true; fin[k] = true; } });
+      this.D.P.forEach((p) => { if (p.cloud === 'uploading' && !pz[p.id] && !d[p.id]) { d[p.id] = true; fin[p.id] = true; } });
       const nf = Object.keys(fin).length;
       if (!nf) { this.setState({ snack: null }); return; }
       const pd = this.state.pend || {}, add = Object.keys(pd).filter((k) => pd[k] && fin[k]).reduce((a, k) => a + this.pj(k).mb, 0), left = Object.assign({}, pd); Object.keys(left).forEach((k) => { if (fin[k]) delete left[k]; });
@@ -1056,6 +1068,7 @@ class Component extends DCLogic {
 
   act(key, arg) {
     const S = this.state, c = this.calc(), D = this.D;
+    const MCAND = [{ id: 'm1', title: 'IMG_2063.jpg', sub: 'Photo', img: 'sea', mb: 6 }, { id: 'm2', title: 'VID_0411.mp4', sub: 'Video · 0:15', img: 'dusk', mb: 38 }, { id: 'm3', title: 'IMG_2071.jpg', sub: 'Photo', img: 'forest', mb: 5 }, { id: 'm4', title: 'VID_0415.mp4', sub: 'Video · 0:09', img: 'warm', mb: 24 }, { id: 'm5', title: 'IMG_2080.jpg', sub: 'Photo', img: 'couple', mb: 4 }];
     switch (key) {
       case 'go': return this.go(arg);
       case 'back': return this.back();
@@ -1066,6 +1079,20 @@ class Component extends DCLogic {
       case 'ctab': return this.setState({ ctab: arg });
       case 'appear': return this.setState({ appearance: arg });
       case 'noop': return null;
+      case 'cl-plus': { if (c.grace || c.lv === 'full') return this.act('up-blocked'); return this.setState({ ov: { k: 'menu', plus: true } }); }
+      case 'pick-open': return this.setState({ ov: { k: 'pick', kind: arg, sel: {} } });
+      case 'pick-tog': { const sl = Object.assign({}, S.ov.sel); sl[arg] = !sl[arg]; return this.setState({ ov: Object.assign({}, S.ov, { sel: sl }) }); }
+      case 'pick-go': {
+        const ov0 = S.ov, ids = Object.keys(ov0.sel || {}).filter((k) => ov0.sel[k]);
+        if (!ids.length) return null;
+        if (ov0.kind === 'proj') { const q = Object.assign({}, S.queued), r = Object.assign({}, S.removed), pd = Object.assign({}, S.pend); ids.forEach((id) => { q[id] = true; r[id] = false; pd[id] = true; }); this.setState({ queued: q, removed: r, pend: pd, ov: null }); return this.snack(); }
+        const items = MCAND.filter((m) => ids.indexOf(m.id) >= 0).map((m) => Object.assign({}, m, { done: false }));
+        this.setState({ mediaUp: (S.mediaUp || []).concat(items), ov: null });
+        this.toast('Uploading ' + items.length + (items.length === 1 ? ' item…' : ' items…'));
+        clearTimeout(this._mt);
+        this._mt = setTimeout(() => { const cur = this.state.mediaUp || [], add = cur.filter((m) => !m.done).reduce((a, m) => a + m.mb, 0); this.setState({ mediaUp: cur.map((m) => Object.assign({}, m, { done: true })), usedMB: Math.min(this.mbOf(this.state), this.state.usedMB + add) }); this.toast(items.length === 1 ? '1 item uploaded' : items.length + ' items uploaded'); }, 4000);
+        return null;
+      }
       case 'up-blocked': return this.calc().grace
         ? this.dlg('Your plan has ended', 'Renew to upload. Your projects stay safe on this device.', [{ t: 'Renew', p: 1, key: 'paywall-cloud' }, { t: 'Not now', key: 'close' }])
         : this.dlg('Your cloud storage is full', 'Upgrade to upload this project, or free up space.', [{ t: 'Upgrade', p: 1, key: 'paywall-cloud' }, { t: 'Free up space', key: 'free-up' }]);
@@ -1102,7 +1129,7 @@ class Component extends DCLogic {
       case 'rsel': return this.setState({ rsel: Object.assign({}, S.rsel, { [arg]: S.rsel[arg] === false }) });
       case 'do-restore': return arg === 'sel' ? this.startRestoreTask() : this.doRestore(arg);
       case 'proj-menu': return this.setState({ ov: { k: 'menu', id: arg } });
-      case 'cloud-menu': return this.setState({ ov: { k: 'menu', cloud: true, id: arg, media: !this.D.P.some((p) => p.id === arg) } });
+      case 'cloud-menu': return this.setState({ ov: { k: 'menu', cloud: true, id: arg, media: !this.pj(arg) } });
       case 'cloud-save': { const p = this.pj(arg); if (this.status(p, c).k === 'cloudonly') return this.doRestore(arg); const dd = (S.dups || []).slice(), nid = 'dl' + (dd.length + 1); dd.push(Object.assign({}, p, { id: nid, src: p.src || arg, dl: true, cc: false, cloud: 'synced' })); this.setState({ dups: dd, ov: null }); return this.startRestoreTask([nid]); }
       case 'menu-signin': return this.go('signin', { ctx: 'cloud' });
       case 'menu-toast': this.setState({ ov: null }); return this.toast('Not part of this prototype');
@@ -1209,18 +1236,19 @@ class Component extends DCLogic {
     const stOk = cloudAll.filter((p) => ['synced', 'readonly', 'cloudonly'].indexOf(this.status(p, c).k) >= 0);
     const mrow = (p) => ({ img: D.IMG[p.img], title: p.title, type: p.type, sub: p.dur + (this.status(p, c).k === 'cloudonly' ? ' · Not on this device' : ''), size: fmt(p.mb), tap: tp('cloud-menu', p.id) });
     const mw = [['IMG_2041.jpg', 'Photo', 'sea', 0.34], ['VID_0318.mp4', 'Video · 0:12', 'dusk', 0.30], ['IMG_2057.jpg', 'Photo', 'forest', 0.20], ['VID_0402.mp4', 'Video · 0:08', 'warm', 0.16]];
-    const media = c.used > 0 ? mw.map((m) => ({ img: D.IMG[m[2]], title: m[0], type: '', sub: m[1], size: fmt(c.used * 0.15 * m[3]), tap: tp('cloud-menu', m[0]) })) : [];
+    const mup = (S.mediaUp || []).filter((m) => m.done).map((m) => ({ img: D.IMG[m.img], title: m.title, type: '', sub: m.sub, size: fmt(m.mb), tap: tp('cloud-menu', m.title) }));
+    const media = mup.concat(c.used > 0 ? mw.map((m) => ({ img: D.IMG[m[2]], title: m[0], type: '', sub: m[1], size: fmt(c.used * 0.15 * m[3]), tap: tp('cloud-menu', m[0]) })) : []);
     const ct = S.ctab || 'ai';
     const byTab = { ai: stOk.filter((p) => p.type.indexOf('AI') === 0).map(mrow), edit: stOk.filter((p) => p.type.indexOf('AI') !== 0).map((p) => Object.assign(mrow(p), { type: '' })), media: media };
     const inCloud = byTab[ct];
     const ctabs = [['ai', 'AI projects'], ['edit', 'Video edit'], ['media', 'Media files']].map((t) => ({ label: t[1], cls: ct === t[0] ? 'on' : '', tap: tp('ctab', t[0]) }));
     const vc = {
-      guest: !c.signed, signed: c.signed, hasData: c.used > 0, noData: c.used === 0, tkn: String(this.taskCount(c)), hasTk: this.taskCount(c) > 0, backTap: tp('back'), signinTap: tp('signin', 'cloud'),
+      plusTap: tp('cl-plus'), setTap: tp('go', 'csettings'), guest: !c.signed, signed: c.signed, hasData: c.used > 0, noData: c.used === 0, tkn: String(this.taskCount(c)), hasTk: this.taskCount(c) > 0, backTap: tp('back'), signinTap: tp('signin', 'cloud'),
       l: l, ringStyle: 'background:conic-gradient(' + ccol + ' ' + pct + '%,#dde3ea 0)', pct: pct + '%', usedOf: fmt(c.used) + ' of ' + fmt(c.tot), msg: cmsg,
       chip: c.grace ? 'Plan ended' : D.PLAN[S.plan].n, chipCls: c.grace ? 'gray' : '', showUp: S.plan !== 'pro', msg2: c.grace || l === 'full' || S.plan === 'pro' ? ((c.used > 0 && (l !== 'normal' || c.grace)) ? cmsg : fmt(c.left) + ' available') : (c.used > 0 ? 'Free up space or upgrade.' : fmt(c.left) + ' available'), upInMsg: S.plan !== 'pro' && c.used > 0 && (l !== 'normal' || c.grace), upInBot: S.plan !== 'pro' && !(c.used > 0 && (l !== 'normal' || c.grace)), upLabel: c.grace ? 'Renew' : 'Upgrade', upTap: tp('paywall-cloud'),
       parts: parts.map((p, i) => ({ segStyle: 'width:' + (p[1] * c.used / c.tot * 100) + '%;background:' + ['#7fd3f0', '#b2a9f2', '#f6c35f'][i], dot: 'background:' + ['#7fd3f0', '#b2a9f2', '#f6c35f'][i], short: ['AI', 'Video edit', 'Media'][i], name: p[0], size: fmt(c.used * p[1]) })),
       usedNum: fmt(c.used), totNum: fmt(c.tot), hasMsg: c.used > 0 && (l !== 'normal' || c.grace), leftTxt: fmt(c.left) + ' available', upCls: (c.grace || l === 'full') ? 'p' : '',
-      inCloud: inCloud, noneInCloud: inCloud.length === 0, ctabs: ctabs, mediaNote: ct === 'media' && media.length > 0 ? media.length + ' media files from your projects are in the cloud. You can use them on any device without uploading again.' : '',
+      inCloud: inCloud, noneInCloud: inCloud.length === 0, ctabs: ctabs, mediaNote: ct === 'media' && media.length > 0 ? media.length + (media.length === 1 ? ' media file' : ' media files') + ' in your cloud. Available on any device.' : '',
       tasksTap: tp('go', 'tasks'), freeTap: tp('free-up'),
       autoOn: S.autoUpload && !c.grace, autoCls: (S.autoUpload && !c.grace ? 'on ' : '') + (c.grace ? 'off' : ''), autoTap: tp('tgl', 'autoUpload'), autoUOn: S.autoUpdate && !c.grace, autoUCls: (S.autoUpdate && !c.grace ? 'on ' : '') + (c.grace ? 'off' : ''), autoUTap: tp('tgl', 'autoUpdate'),
       wifiOn: S.wifiOnly, wifiCls: S.wifiOnly ? 'on' : '', wifiTap: tp('tgl', 'wifiOnly')
@@ -1254,9 +1282,20 @@ class Component extends DCLogic {
     };
 
     /* overlays */
-    const vo = { readyMsg: this.gcap().ready, on: !!S.ov, close: tp('close'), kMenu: ov.k === 'menu', kFree: ov.k === 'free', kRestore: ov.k === 'restore', kRestoring: ov.k === 'restoring', kReady: ov.k === 'ready', kDlg: ov.k === 'dlg', kExp: ov.k === 'export' };
+    const vo = { readyMsg: this.gcap().ready, on: !!S.ov, close: tp('close'), kMenu: ov.k === 'menu', kFree: ov.k === 'free', kRestore: ov.k === 'restore', kRestoring: ov.k === 'restoring', kReady: ov.k === 'ready', kDlg: ov.k === 'dlg', kPick: ov.k === 'pick', kExp: ov.k === 'export' };
     vo.menu = { title: '', rows: [] };
-    if (ov.k === 'menu' && ov.cloud) {
+    vo.pick = { t: '', sub: '', rows: [], empty: false, emptyMsg: '', cta: '', cls: '', go: tp('noop') };
+    if (ov.k === 'pick') {
+      const sl = ov.sel || {}, MC = [{ id: 'm1', title: 'IMG_2063.jpg', sub: 'Photo', img: 'sea', mb: 6 }, { id: 'm2', title: 'VID_0411.mp4', sub: 'Video · 0:15', img: 'dusk', mb: 38 }, { id: 'm3', title: 'IMG_2071.jpg', sub: 'Photo', img: 'forest', mb: 5 }, { id: 'm4', title: 'VID_0415.mp4', sub: 'Video · 0:09', img: 'warm', mb: 24 }, { id: 'm5', title: 'IMG_2080.jpg', sub: 'Photo', img: 'couple', mb: 4 }];
+      let cand;
+      if (ov.kind === 'proj') cand = this.list().filter((p) => this.status(p, c).k === 'local').map((p) => ({ id: p.id, title: p.title, sub: p.type + ' · ' + p.dur, img: p.img, mb: p.mb }));
+      else cand = MC.filter((m) => !(S.mediaUp || []).some((u) => u.id === m.id));
+      const n = cand.filter((m) => sl[m.id]).length, mbs = cand.filter((m) => sl[m.id]).reduce((a, m) => a + m.mb, 0);
+      vo.pick = { t: ov.kind === 'proj' ? 'Upload projects' : 'Upload media', sub: n ? n + ' selected · ' + fmt(mbs) : (cand.length ? 'Select what to upload' : ''), rows: cand.map((m) => ({ img: D.IMG[m.img], title: m.title, sub: m.sub, size: fmt(m.mb), on: !!sl[m.id], cls: sl[m.id] ? 'on' : '', tap: tp('pick-tog', m.id) })), empty: cand.length === 0, emptyMsg: ov.kind === 'proj' ? 'All your projects are already in the cloud.' : 'No more photos or videos to upload.', cta: n ? 'Upload (' + n + ')' : 'Upload', cls: n ? '' : 'dis', go: n ? tp('pick-go') : tp('noop') };
+    }
+    if (ov.k === 'menu' && ov.plus) {
+      vo.menu = { title: 'Upload to cloud', rows: [{ t: 'Upload project', sub: '', hasSub: false, cls: '', tap: tp('pick-open', 'proj') }, { t: 'Upload media', sub: '', hasSub: false, cls: '', tap: tp('pick-open', 'media') }] };
+    } else if (ov.k === 'menu' && ov.cloud) {
       const crow = (t, sub, key, cls) => ({ t: t, sub: sub, hasSub: !!sub, cls: cls || '', tap: tp(key, ov.id) });
       if (ov.media) vo.menu = { title: ov.id, rows: [crow('Rename', '', 'menu-toast'), crow('Delete from cloud', '', 'menu-toast', 'crit')] };
       else { const p = this.pj(ov.id), onDev = this.status(p, c).k !== 'cloudonly'; vo.menu = { title: p.title.length > 30 ? p.title.slice(0, 30) + '…' : p.title, rows: [crow('Download to this device', '', 'cloud-save'), crow('Rename', '', 'menu-toast'), crow('Delete from cloud', '', 'menu-remove', 'crit')] }; }
@@ -1301,21 +1340,22 @@ class Component extends DCLogic {
     const tkt = S.tkTab || 'up';
     const cc = this.calc(), TKM = { uploading: ['Uploading', 'acc ing', 'Pause', 'Paused'], upaused: ['Paused', '', 'Resume', 'Resumed'], failed: ['Upload failed', 'warn', 'Retry', 'Retrying upload'], paused: ['Paused', '', 'Upload now', 'Upgrade to resume'], nospace: ['Cloud full', 'warn', 'Free up space', 'Cloud is full'] };
     const tkRows = D.P.map((p) => ({ p: p, k: this.status(p, cc).k })).filter((x) => TKM[x.k]).map((x) => { const a = TKM[x.k], p = x.p; const up = x.k === 'uploading' || x.k === 'upaused', pz = x.k === 'upaused'; return { img: D.IMG[p.img], title: p.title, sub: pz ? 'Paused' : a[0], cls: pz ? '' : a[1], prog: false, pw: 'width:0%', size: fmt(p.mb), act: pz ? 'Resume' : a[2], tap: x.k === 'failed' ? tp('retry', p.id) : (up ? tp('up-pause', p.id) : tp('toast', a[3])) }; });
-        const rtk = S.rtask;
+        (S.mediaUp || []).filter((m) => !m.done).forEach((m) => tkRows.push({ img: D.IMG[m.img], title: m.title, sub: 'Uploading', cls: 'acc ing', prog: false, pw: 'width:0%', size: fmt(m.mb), act: 'Pause', tap: tp('toast', 'Paused') }));
+    const rtk = S.rtask;
     const rtRows = rtk ? rtk.ids.map((id, i) => { const p = this.pj(id), dn = rtk.done, pc = dn ? 100 : Math.max(0, Math.min(100, Math.round(rtk.p * (1 - i * 0.22)))); return { img: D.IMG[p.img], title: p.title, sub: dn ? 'Downloaded' : (S.dlPaused ? 'Paused' : 'Downloading'), cls: dn ? 'ok' : (S.dlPaused ? '' : 'acc ing'), prog: false, pw: 'width:' + pc + '%', size: fmt(p.mb), act: dn ? 'Open' : (S.dlPaused ? 'Resume' : 'Pause'), tap: dn ? tp('open-proj', id) : tp('dl-pause') }; }) : [];
-const vt = { backTap: tp('back'), up: tkt === 'up', tabs: [['up', 'Upload'], ['down', 'Download']].map((t) => ({ label: t[1], cls: tkt === t[0] ? 'on' : '', tap: tp('tktab', t[0]) })), rows: tkRows, emptyUp: tkRows.length === 0, hasUp: tkRows.length > 0, emptyDown: tkt === 'down' && rtRows.length === 0, down: tkt === 'down' && rtRows.length > 0, dRows: rtRows, note: 'Uploads use Wi-Fi only. ', changeTap: tp('tab', 'settings') };
+const vt = { backTap: tp('back'), up: tkt === 'up', tabs: [['up', 'Upload'], ['down', 'Download']].map((t) => ({ label: t[1], cls: tkt === t[0] ? 'on' : '', tap: tp('tktab', t[0]) })), rows: tkRows, emptyUp: tkRows.length === 0, hasUp: tkRows.length > 0, emptyDown: tkt === 'down' && rtRows.length === 0, down: tkt === 'down' && rtRows.length > 0, dRows: rtRows, note: 'Uploads use Wi-Fi only. ', changeTap: tp('go', 'csettings') };
     const vz = {
       backTap: tp('back'), title: 'Your projects in the cloud',
       sub: sel.length ? sel.length + ' selected · ' + fmt(selMB) : 'Select projects to download',
       rows: pend.map((i) => { const p = this.pj(i), on = S.rsel[i] !== false; return { img: D.IMG[p.img], title: p.title, dur: p.dur, size: fmt(p.mb), on: on, cls: on ? 'on' : '', tap: tp('rsel', i) }; }),
       allLabel: sel.length === pend.length ? 'Deselect all' : 'Select all', allTap: tp('rsel-all', sel.length === pend.length ? 'none' : 'all'),
-      goLabel: 'Download (' + sel.length + ')', goTap: sel.length ? tp('do-restore', 'sel') : tp('toast', 'Select at least one project'), changeTap: tp('tab', 'settings')
+      goLabel: 'Download (' + sel.length + ')', goTap: sel.length ? tp('do-restore', 'sel') : tp('toast', 'Select at least one project'), changeTap: tp('go', 'csettings')
     };
 
     const dark = id === 'editor' || id === 'exporting' || id === 'result';
     const v = {
       sbCls: dark || id === 'paywall' ? 'w' : '',
-      restore: id === 'restore', tasks: id === 'tasks', projects: id === 'projects', settings: id === 'settings', signin: id === 'signin', paywall: id === 'paywall', cloud: id === 'cloud', editor: id === 'editor', exporting: id === 'exporting', result: id === 'result',
+      restore: id === 'restore', tasks: id === 'tasks', projects: id === 'projects', settings: id === 'settings', signin: id === 'signin', paywall: id === 'paywall', cloud: id === 'cloud', csettings: id === 'csettings', editor: id === 'editor', exporting: id === 'exporting', result: id === 'result',
       tabbar: id === 'projects' || id === 'settings', tbProj: id === 'projects' ? 'on' : '', tbProjOn: id === 'projects', tbProjOff: id !== 'projects', tbSet: id === 'settings' ? 'on' : '', tbSetOn: id === 'settings', tbSetOff: id !== 'settings',
       tabTap: tp('toast', 'Not part of this prototype'), tabProjTap: tp('tab', 'projects'), tabSetTap: tp('tab', 'settings'),
       hasToast: !!S.toast, toastText: S.toast || '', hasSnack: !!S.snack && id === 'projects', snackText: S.snack ? (S.snack.k === 'up' ? 'Uploading ' + S.snack.n + (S.snack.n === 1 ? ' item…' : ' items…') : 'Upload complete') : '', snackViewTap: tp('snack-view'), snackXTap: tp('snack-x')
