@@ -489,6 +489,8 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .tk-bar{order:-1;margin-bottom:4px}
 .ph .tk-m .tk-s{order:-2}
 .ph .tk-s.ok{color:#1fa971}
+@keyframes tkdots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.ph .tk-s.ing::after{content:'';display:inline-block;width:1.1em;text-align:left;animation:tkdots 1.2s steps(1,end) infinite}
 
 .card.plain{overflow:visible}
 .ph .tip{position:relative;flex:none;width:16px;height:16px;margin-left:-4px;border-radius:50%;border:1px solid #a9adb8;color:#8a8c98;font:italic 600 10px/14px Georgia,serif;text-align:center;cursor:default;outline:none}
@@ -644,7 +646,6 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vt.up }}">
 <sc-for hint-placeholder-count="3" list="{{ vt.rows }}" as="r"><div class="tk-r"><div class="thumb"><img src="{{ r.img }}" alt=""></div><div class="tk-m"><b>{{ r.title }}</b><div class="tk-s {{ r.cls }}">{{ r.sub }}</div><sc-if hint-placeholder-val="{{ false }}" value="{{ r.prog }}"><div class="tk-bar"><i style="{{ r.pw }}"></i></div></sc-if><div class="tk-z">{{ r.size }}</div></div><button class="rmv" onClick="{{ r.tap }}">{{ r.act }}</button></div></sc-for>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vt.emptyUp }}"><div class="empty"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><path d="M14 30a8 8 0 0 1 8-8h32l10 10h62a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#6fd8f4"/><path d="M14 44h120v46a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#43c4ee"/><circle cx="56" cy="70" r="3" fill="#0f6c8c"/><circle cx="82" cy="70" r="3" fill="#0f6c8c"/><path d="M62 82q8-5 14 0" stroke="#0f6c8c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><h3>No upload tasks</h3><p>Projects you upload to the cloud will show their progress here.</p></div></sc-if>
-<div class="rz-note">Upload uses Wi-Fi only. <button class="lnk" onClick="{{ vt.changeTap }}">Change</button></div>
 </sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vt.down }}"><sc-for hint-placeholder-count="3" list="{{ vt.dRows }}" as="r"><div class="tk-r"><div class="thumb"><img src="{{ r.img }}" alt=""></div><div class="tk-m"><b>{{ r.title }}</b><div class="tk-s {{ r.cls }}">{{ r.sub }}</div><sc-if hint-placeholder-val="{{ false }}" value="{{ r.prog }}"><div class="tk-bar"><i style="{{ r.pw }}"></i></div></sc-if><div class="tk-z">{{ r.size }}</div></div><button class="rmv" onClick="{{ r.tap }}">{{ r.act }}</button></div></sc-for><div class="rz-note">Download uses Wi-Fi only. <button class="lnk" onClick="{{ vt.changeTap }}">Change</button></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vt.emptyDown }}"><div class="empty"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><path d="M14 30a8 8 0 0 1 8-8h32l10 10h62a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#6fd8f4"/><path d="M14 44h120v46a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#43c4ee"/><circle cx="56" cy="70" r="3" fill="#0f6c8c"/><circle cx="82" cy="70" r="3" fill="#0f6c8c"/><path d="M62 82q8-5 14 0" stroke="#0f6c8c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><h3>No download tasks</h3><p>Projects you download from the cloud will show their progress here.</p></div></sc-if>
@@ -894,6 +895,7 @@ class Component extends DCLogic {
     else if (!c.signed) k = 'local';
     else {
       if (S.removed[p.id]) k = 'local';
+      if (k === 'synced' && S.queued[p.id] && !(S.upDone && S.upDone[p.id])) k = 'uploading';
       if (k === 'failed' && S.retried[p.id]) k = (S.upDone && S.upDone[p.id]) ? 'synced' : 'uploading';
       if (k === 'local' && S.queued[p.id]) k = (S.upDone && S.upDone[p.id]) ? 'synced' : 'uploading';
       if (c.grace) { if (k === 'synced') k = 'readonly'; else if (k === 'uploading' || k === 'failed') k = 'paused'; }
@@ -975,7 +977,7 @@ class Component extends DCLogic {
       Object.keys(this.state.retried || {}).forEach((k) => { if (this.state.retried[k]) d[k] = true; });
       this.setState({ upDone: d, snack: { k: 'done', n: Math.max(1, n) } });
       this._s2 = setTimeout(() => this.setState({ snack: null }), 3000);
-    }, 4500);
+    }, 7000);
   }
   upKind() { const S = this.state, c = this.calc(); if (!S.exportCloud) return 'off'; if (!c.signed) return 'guest'; if (c.grace) return 'grace'; if (c.lv === 'full') return 'full'; return 'uploading'; }
   enter(id) {
@@ -1094,6 +1096,8 @@ class Component extends DCLogic {
       case 'menu-toast': this.setState({ ov: null }); return this.toast('Not part of this prototype');
       case 'menu-upload': { const q = Object.assign({}, S.queued), r = Object.assign({}, S.removed); q[arg] = true; r[arg] = false; this.setState({ queued: q, removed: r, ov: null }); return this.snack(); }
       case 'menu-remove': { const p = this.pj(arg); if (this.status(p, c).k === 'cloudonly') return this.dlg('Delete from cloud?', 'This project is only in the cloud. Deleting it frees ' + this.fmt(p.mb) + ' and cannot be undone.', [{ t: 'Delete from cloud', p: 1, key: 'do-remove', arg: arg }, { t: 'Cancel', key: 'close' }]); return this.dlg('Delete from cloud?', 'It stays on this device only' + (p.type !== 'Video Edit' ? ' and expires on ' + p.exp : '') + '. You can upload it again any time.', [{ t: 'Delete from cloud', p: 1, key: 'do-remove', arg: arg }, { t: 'Cancel', key: 'close' }]); }
+      case 'menu-reupload': return this.dlg('Already in your cloud', 'Update the cloud copy with this version, or save it as another copy?', [{ t: 'Update', p: 1, key: 'up-update', arg: arg }, { t: 'Save as another', key: 'up-new', arg: arg }, { t: 'Cancel', key: 'close' }]);
+      case 'up-update': case 'up-new': { const q = Object.assign({}, S.queued), d = Object.assign({}, S.upDone); q[arg] = true; d[arg] = false; const ns = { queued: q, upDone: d, ov: null }; if (key === 'up-new') ns.usedMB = Math.min(this.D.PLAN[S.plan].mb, S.usedMB + this.pj(arg).mb); this.setState(ns); return this.snack(); }
       case 'do-remove': { const r = Object.assign({}, S.removed); r[arg] = true; this.setState({ removed: r, ov: null }); return this.toast('Deleted from cloud'); }
       case 'free-up': this.go('cloud'); setTimeout(() => { try { const sc = document.querySelector('.cs'), h = document.querySelector('[data-cl]'); if (!sc || !h) return; const r = sc.getBoundingClientRect(), k = sc.offsetHeight ? r.height / sc.offsetHeight : 1; sc.scrollTo({ top: sc.scrollTop + (h.getBoundingClientRect().top - r.top) / k - 12, behavior: 'smooth' }); } catch (e) {} }, 120); return null;
       case 'chip': return c.signed ? this.go('cloud') : this.go('signin', { ctx: 'cloud' });
@@ -1250,7 +1254,7 @@ class Component extends DCLogic {
       else if (st.k === 'local' && c.grace) rows.push(row('Upload to cloud', '', 'up-blocked'));
       else if (st.k === 'local' && c.lv === 'full') rows.push(row('Upload to cloud', '', 'up-blocked'));
       else if (st.k === 'local' && c.canUp) rows.push(row('Upload to cloud', '', 'menu-upload'));
-      else if (st.k === 'synced') rows.push(row('Delete from cloud', 'Stays on this device', 'menu-remove'));
+      else if (st.k === 'synced') rows.push(row('Upload to cloud', '', 'menu-reupload'));
       rows.push(row('Rename', '', 'menu-toast'), row('Delete', '', 'menu-toast', 'crit'));
       vo.menu = { title: p.title.length > 30 ? p.title.slice(0, 30) + '…' : p.title, rows: rows };
     }
@@ -1281,10 +1285,10 @@ class Component extends DCLogic {
     const sel = pend.filter((i) => S.rsel[i] !== false);
     const selMB = sel.reduce((a, i) => a + this.pj(i).mb, 0);
     const tkt = S.tkTab || 'up';
-    const cc = this.calc(), TKM = { uploading: ['Uploading…', 'acc', 'Pause', 'Paused'], failed: ['Upload failed', 'warn', 'Retry', 'Retrying upload'], paused: ['Paused', '', 'Upload now', 'Upgrade to resume'], nospace: ['Cloud full', 'warn', 'Free up space', 'Cloud is full'] };
+    const cc = this.calc(), TKM = { uploading: ['Uploading', 'acc ing', 'Pause', 'Paused'], failed: ['Upload failed', 'warn', 'Retry', 'Retrying upload'], paused: ['Paused', '', 'Upload now', 'Upgrade to resume'], nospace: ['Cloud full', 'warn', 'Free up space', 'Cloud is full'] };
     const tkRows = D.P.map((p) => ({ p: p, k: this.status(p, cc).k })).filter((x) => TKM[x.k]).map((x) => { const a = TKM[x.k], p = x.p; return { img: D.IMG[p.img], title: p.title, sub: a[0], cls: a[1], prog: false, pw: 'width:0%', size: fmt(p.mb), act: a[2], tap: x.k === 'failed' ? tp('retry', p.id) : tp('toast', a[3]) }; });
         const rtk = S.rtask;
-    const rtRows = rtk ? rtk.ids.map((id, i) => { const p = this.pj(id), dn = rtk.done, pc = dn ? 100 : Math.max(0, Math.min(100, Math.round(rtk.p * (1 - i * 0.22)))); return { img: D.IMG[p.img], title: p.title, sub: dn ? 'Downloaded' : 'Downloading…', cls: dn ? 'ok' : 'acc', prog: false, pw: 'width:' + pc + '%', size: fmt(p.mb), act: dn ? 'Open' : 'Pause', tap: tp(dn ? 'open-proj' : 'toast', dn ? id : 'Paused') }; }) : [];
+    const rtRows = rtk ? rtk.ids.map((id, i) => { const p = this.pj(id), dn = rtk.done, pc = dn ? 100 : Math.max(0, Math.min(100, Math.round(rtk.p * (1 - i * 0.22)))); return { img: D.IMG[p.img], title: p.title, sub: dn ? 'Downloaded' : 'Downloading', cls: dn ? 'ok' : 'acc ing', prog: false, pw: 'width:' + pc + '%', size: fmt(p.mb), act: dn ? 'Open' : 'Pause', tap: tp(dn ? 'open-proj' : 'toast', dn ? id : 'Paused') }; }) : [];
 const vt = { backTap: tp('back'), up: tkt === 'up', tabs: [['up', 'Upload'], ['down', 'Download']].map((t) => ({ label: t[1], cls: tkt === t[0] ? 'on' : '', tap: tp('tktab', t[0]) })), rows: tkRows, emptyUp: tkRows.length === 0, hasUp: tkRows.length > 0, emptyDown: tkt === 'down' && rtRows.length === 0, down: tkt === 'down' && rtRows.length > 0, dRows: rtRows, note: 'Uploads use Wi-Fi only. ', changeTap: tp('tab', 'settings') };
     const vz = {
       backTap: tp('back'), title: 'Your projects in the cloud',
