@@ -1263,7 +1263,7 @@ class Component extends DCLogic {
     } else if (ov.k === 'menu') {
       const p = this.pj(ov.id), st = this.status(p, c), ai = p.type !== 'Video Edit';
       const row = (t, sub, key, cls) => ({ t: t, sub: sub, hasSub: !!sub, cls: cls || '', tap: tp(key, ov.id) });
-      const rows = [row('Open', '', 'open-proj')];
+      const rows = [];
       if (st.k === 'local' && !c.signed) rows.push(row('Back up to cloud', this.gcap().msg, 'menu-signin'));
       else if (st.k === 'local' && c.grace) rows.push(row('Upload to cloud', '', 'up-blocked'));
       else if (st.k === 'local' && c.lv === 'full') rows.push(row('Upload to cloud', '', 'up-blocked'));
