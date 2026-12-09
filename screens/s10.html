@@ -258,6 +258,31 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .sheet .big.g{background:#eef1f4;color:#3a3c48}
 .sheet .big.dis{opacity:.4}
 .sheet .pickl{max-height:300px;overflow:auto}
+.mp{position:absolute;inset:0;z-index:22;background:#16171a;animation:fade .18s}
+.mp-sb{height:44px;padding:14px 0 0 30px;font-size:15px;font-weight:600;color:#fff;box-sizing:border-box}
+.mp-s{position:absolute;left:0;right:0;top:44px;bottom:0;background:#fff;border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden;color:#212127}
+.mp-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 10px}
+.mp-x,.mp-t{background:none;border:0;padding:0;color:#212127;display:flex;align-items:center;gap:4px;font:inherit}
+.mp-t{font-size:20px;font-weight:600}
+.mp-cam{color:#29b6e6;display:flex}
+.mp-tabs{display:flex;border-bottom:1px solid #d9dbe0}
+.mp-tab{flex:1;background:none;border:0;padding:10px 0 9px;font:inherit;font-size:15px;color:#212127;border-bottom:3px solid transparent;margin-bottom:-1px}
+.mp-tab.on{color:#29b6e6;font-weight:700;border-bottom-color:#29b6e6}
+.mp-g{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;align-content:start;scrollbar-width:none}
+.mp-c{position:relative;aspect-ratio:1/1;padding:0;border:0;background:#ddd;overflow:hidden}
+.mp-c img{width:100%;height:100%;object-fit:cover;display:block}
+.mp-c.on:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.mp-d{position:absolute;right:6px;bottom:5px;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);z-index:1}
+.mp-b{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.18);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;z-index:2;box-sizing:border-box}
+.mp-c.on .mp-b{background:#29b6e6;border-color:#29b6e6}
+.mp-tr{padding:12px 16px 26px;background:#fff;border-top:1px solid #eceef2}
+.mp-th{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.mp-ti{position:relative;flex:0 0 auto;width:60px;height:60px;padding:0;border:0;border-radius:8px;overflow:hidden}
+.mp-ti img{width:100%;height:100%;object-fit:cover}
+.mp-ti i{position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff}
+.mp-f{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#212127}
+.mp-go{border:0;border-radius:20px;padding:0 24px;height:40px;background:#29b6e6;color:#fff;font:inherit;font-weight:700;font-size:15px}
+.mp-go.dis{opacity:.4}
 .sheet .ico-b{width:62px;height:62px;border-radius:50%;background:var(--bluebg);color:var(--accent-icon);display:grid;place-items:center;margin:6px auto 10px}
 .sheet p.c{text-align:center;font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:6px}
 .dlg{position:absolute;left:36px;right:36px;top:50%;transform:translateY(-50%);z-index:22;background:#fff;color:var(--text);border-radius:18px;padding:20px 18px 14px;text-align:center;animation:fade .18s}
@@ -842,6 +867,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kRestore }}"><div class="sheet"><div class="ico-b"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg></div><h3>{{ vo.restore.t }}</h3><p class="c">{{ vo.restore.b }}</p><button class="big" onClick="{{ vo.restore.go }}">Download</button><button class="big g" onClick="{{ vo.close }}">Not now</button></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kRestoring }}"><div class="sheet"><div class="ico-b"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg></div><h3>Downloading…</h3><p class="c">Keep the app open.</p><div class="bar" style="margin-top:16px"><i style="{{ vo.restoring }}"></i></div></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kReady }}"><div class="sheet"><div class="ico-b"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path><path d="M9.6 15.2l1.9 1.9 3.4-3.7"></path></svg></div><h3>Your cloud space is ready</h3><p class="c">{{ vo.readyMsg }} Back up projects any time from Export or Projects.</p><button class="big" onClick="{{ vo.close }}">Got it</button></div></sc-if>
+<sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kMpick }}"><div class="mp"><div class="mp-sb">9:41</div><div class="mp-s"><div class="mp-h"><button class="mp-x" onClick="{{ vo.close }}" aria-label="Close"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><button class="mp-t" onClick="{{ vo.mp.noop }}">Recents<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><span class="mp-cam"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l-1.2 2H5.5A2.5 2.5 0 0 0 3 9.5v7A2.5 2.5 0 0 0 5.5 19h13a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 18.5 7h-2.3L15 5z" fill="currentColor"></path><circle cx="12" cy="13" r="3.4" fill="#fff"></circle></svg></span></div><div class="mp-tabs"><sc-for hint-placeholder-count="3" list="{{ vo.mp.tabs }}" as="t"><button class="mp-tab {{ t.cls }}" onClick="{{ t.tap }}">{{ t.label }}</button></sc-for></div><div class="mp-g"><sc-for hint-placeholder-count="9" list="{{ vo.mp.tiles }}" as="g"><button class="mp-c {{ g.cls }}" role="checkbox" aria-checked="{{ g.on }}" onClick="{{ g.tap }}"><img src="{{ g.img }}" alt=""><sc-if hint-placeholder-val="{{ false }}" value="{{ g.hasDur }}"><span class="mp-d">{{ g.dur }}</span></sc-if><span class="mp-b">{{ g.num }}</span></button></sc-for></div><div class="mp-tr"><sc-if hint-placeholder-val="{{ false }}" value="{{ vo.mp.hasTray }}"><div class="mp-th"><sc-for hint-placeholder-count="3" list="{{ vo.mp.tray }}" as="t"><button class="mp-ti" onClick="{{ t.tap }}" aria-label="Remove"><img src="{{ t.img }}" alt=""><i><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></i></button></sc-for></div></sc-if><div class="mp-f"><span>{{ vo.mp.count }}</span><button class="mp-go {{ vo.mp.cls }}" onClick="{{ vo.mp.go }}">Upload</button></div></div></div></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kPick }}"><div class="sheet"><h3>{{ vo.pick.t }}</h3><p class="c">{{ vo.pick.sub }}</p><div class="pickl"><sc-for hint-placeholder-count="3" list="{{ vo.pick.rows }}" as="r"><button class="row2" role="checkbox" aria-checked="{{ r.on }}" onClick="{{ r.tap }}"><div class="thumb" style="width:36px;height:44px;border-radius:6px"><img src="{{ r.img }}" alt=""></div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">{{ r.title }}</div><small>{{ r.sub }}</small></div><span style="font-size:13px;color:#676779">{{ r.size }}</span><i class="rad {{ r.cls }}"></i></button></sc-for></div><sc-if hint-placeholder-val="{{ false }}" value="{{ vo.pick.empty }}"><p class="c">{{ vo.pick.emptyMsg }}</p></sc-if><button class="big {{ vo.pick.cls }}" onClick="{{ vo.pick.go }}">{{ vo.pick.cta }}</button></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kDlg }}"><div class="dlg" role="dialog"><h3>{{ vo.dlg.t }}</h3><p>{{ vo.dlg.b }}</p><div class="acts"><sc-for hint-placeholder-count="3" list="{{ vo.dlg.acts }}" as="a"><button class="{{ a.cls }}" onClick="{{ a.tap }}">{{ a.t }}</button></sc-for></div></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kExp }}"><div class="sheet dk"><button class="sx" onClick="{{ vo.close }}" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><h3>Settings</h3>
@@ -900,6 +926,9 @@ class Component extends DCLogic {
     const signed = S.account === 'in', grace = S.plan === 'grace';
     return { tot, used, left: Math.max(0, tot - used), ratio, lv, signed, grace, canUp: signed && !grace && lv !== 'full' };
   }
+  mg() { return [{ id: 'm2', title: 'VID_0411.mp4', sub: 'Video · 0:15', img: 'dusk', mb: 38, k: 'v', dur: '00:15' }, { id: 'm4', title: 'VID_0415.mp4', sub: 'Video · 0:09', img: 'warm', mb: 24, k: 'v', dur: '00:09' }, { id: 'm6', title: 'VID_0418.mp4', sub: 'Video · 0:05', img: 'hero', mb: 19, k: 'v', dur: '00:05' }, { id: 'm7', title: 'VID_0420.mp4', sub: 'Video · 0:05', img: 'family', mb: 21, k: 'v', dur: '00:05' }, { id: 'm8', title: 'VID_0422.mp4', sub: 'Video · 0:05', img: 'baby', mb: 17, k: 'v', dur: '00:05' }, { id: 'm9', title: 'VID_0425.mp4', sub: 'Video · 0:05', img: 'result', mb: 29, k: 'v', dur: '00:05' },
+    { id: 'm1', title: 'IMG_2063.jpg', sub: 'Photo', img: 'sea', mb: 6, k: 'p' }, { id: 'm3', title: 'IMG_2071.jpg', sub: 'Photo', img: 'forest', mb: 5, k: 'p' }, { id: 'm5', title: 'IMG_2080.jpg', sub: 'Photo', img: 'couple', mb: 4, k: 'p' }, { id: 'm10', title: 'IMG_2084.jpg', sub: 'Photo', img: 'editor', mb: 3, k: 'p' }, { id: 'm11', title: 'IMG_2090.jpg', sub: 'Photo', img: 'homei', mb: 4, k: 'p' }, { id: 'm12', title: 'IMG_2093.jpg', sub: 'Photo', img: 'pwhero', mb: 5, k: 'p' },
+    { id: 'm13', title: 'IMG_2101.live', sub: 'Live Photo', img: 'baby', mb: 8, k: 'l' }, { id: 'm14', title: 'IMG_2102.live', sub: 'Live Photo', img: 'family', mb: 7, k: 'l' }, { id: 'm15', title: 'IMG_2103.live', sub: 'Live Photo', img: 'hero', mb: 9, k: 'l' }]; }
   taskCount(c) { const S = this.state; let n = this.D.P.filter((p) => ['uploading', 'upaused', 'paused', 'failed'].indexOf(this.status(p, c).k) >= 0).length; if (S.rtask && !S.rtask.done) n += S.rtask.ids.length; n += (S.mediaUp || []).filter((m) => !m.done).length; return n; }
   mbOf(S) { return S.plan === 'grace' ? this.D.PLAN[S.gbase || 'standard'].mb : this.D.PLAN[S.plan].mb; }
   gcap() { const S = this.state, pl = this.D.PLAN[S.plan], free = S.plan === 'free', cap = this.fmt(pl.mb); return { free: free, cap: cap, msg: free ? 'Sign in to get 512 MB of free cloud space' : 'Sign in to use your ' + cap + ' of cloud space', intro: free ? 'Get 512 MB of free cloud space and pick up where you left off on any device.' : 'Use your ' + cap + ' of cloud space and pick up where you left off on any device.', ready: free ? 'You now have 512 MB of free space.' : 'You now have ' + cap + ' of cloud space.' }; }
@@ -1072,7 +1101,7 @@ class Component extends DCLogic {
 
   act(key, arg) {
     const S = this.state, c = this.calc(), D = this.D;
-    const MCAND = [{ id: 'm1', title: 'IMG_2063.jpg', sub: 'Photo', img: 'sea', mb: 6 }, { id: 'm2', title: 'VID_0411.mp4', sub: 'Video · 0:15', img: 'dusk', mb: 38 }, { id: 'm3', title: 'IMG_2071.jpg', sub: 'Photo', img: 'forest', mb: 5 }, { id: 'm4', title: 'VID_0415.mp4', sub: 'Video · 0:09', img: 'warm', mb: 24 }, { id: 'm5', title: 'IMG_2080.jpg', sub: 'Photo', img: 'couple', mb: 4 }];
+    const MCAND = this.mg();
     switch (key) {
       case 'go': return this.go(arg);
       case 'back': return this.back();
@@ -1084,7 +1113,19 @@ class Component extends DCLogic {
       case 'appear': return this.setState({ appearance: arg });
       case 'noop': return null;
       case 'cl-plus': { if (c.grace || c.lv === 'full') return this.act('up-blocked'); return this.setState({ ov: { k: 'menu', plus: true } }); }
-      case 'pick-open': return this.setState({ ov: { k: 'pick', kind: arg, sel: {} } });
+      case 'pick-open': return arg === 'media' ? this.setState({ ov: { k: 'mpick', tab: 'v', sel: [] } }) : this.setState({ ov: { k: 'pick', kind: arg, sel: {} } });
+      case 'mp-tab': return this.setState({ ov: Object.assign({}, S.ov, { tab: arg }) });
+      case 'mp-tog': { const a = (S.ov.sel || []).slice(), i = a.indexOf(arg); if (i >= 0) a.splice(i, 1); else a.push(arg); return this.setState({ ov: Object.assign({}, S.ov, { sel: a }) }); }
+      case 'mp-go': {
+        const ids = (S.ov.sel || []).slice();
+        if (!ids.length) return null;
+        const items = ids.map((id) => MCAND.find((m) => m.id === id)).filter(Boolean).map((m) => Object.assign({}, m, { done: false }));
+        this.setState({ mediaUp: (S.mediaUp || []).concat(items), ov: null });
+        this.toast('Uploading ' + items.length + (items.length === 1 ? ' item…' : ' items…'));
+        clearTimeout(this._mt);
+        this._mt = setTimeout(() => { const cur = this.state.mediaUp || [], add = cur.filter((m) => !m.done).reduce((a, m) => a + m.mb, 0); this.setState({ mediaUp: cur.map((m) => Object.assign({}, m, { done: true })), usedMB: Math.min(this.mbOf(this.state), this.state.usedMB + add) }); this.toast(items.length === 1 ? '1 item uploaded' : items.length + ' items uploaded'); }, 4000);
+        return null;
+      }
       case 'pick-tog': { const sl = Object.assign({}, S.ov.sel); sl[arg] = !sl[arg]; return this.setState({ ov: Object.assign({}, S.ov, { sel: sl }) }); }
       case 'pick-go': {
         const ov0 = S.ov, ids = Object.keys(ov0.sel || {}).filter((k) => ov0.sel[k]);
@@ -1286,7 +1327,7 @@ class Component extends DCLogic {
     };
 
     /* overlays */
-    const vo = { readyMsg: this.gcap().ready, on: !!S.ov, close: tp('close'), kMenu: ov.k === 'menu', kFree: ov.k === 'free', kRestore: ov.k === 'restore', kRestoring: ov.k === 'restoring', kReady: ov.k === 'ready', kDlg: ov.k === 'dlg', kPick: ov.k === 'pick', kExp: ov.k === 'export' };
+    const vo = { readyMsg: this.gcap().ready, on: !!S.ov, close: tp('close'), kMenu: ov.k === 'menu', kFree: ov.k === 'free', kRestore: ov.k === 'restore', kRestoring: ov.k === 'restoring', kReady: ov.k === 'ready', kDlg: ov.k === 'dlg', kPick: ov.k === 'pick', kMpick: ov.k === 'mpick', kExp: ov.k === 'export' };
     vo.menu = { title: '', rows: [] };
     vo.pick = { t: '', sub: '', rows: [], empty: false, emptyMsg: '', cta: '', cls: '', go: tp('noop') };
     if (ov.k === 'pick') {
@@ -1296,6 +1337,11 @@ class Component extends DCLogic {
       else cand = MC.filter((m) => !(S.mediaUp || []).some((u) => u.id === m.id));
       const n = cand.filter((m) => sl[m.id]).length, mbs = cand.filter((m) => sl[m.id]).reduce((a, m) => a + m.mb, 0);
       vo.pick = { t: ov.kind === 'proj' ? 'Upload projects' : 'Upload media', sub: n ? n + ' selected · ' + fmt(mbs) : (cand.length ? 'Select what to upload' : ''), rows: cand.map((m) => ({ img: D.IMG[m.img], title: m.title, sub: m.sub, size: fmt(m.mb), on: !!sl[m.id], cls: sl[m.id] ? 'on' : '', tap: tp('pick-tog', m.id) })), empty: cand.length === 0, emptyMsg: ov.kind === 'proj' ? 'All your projects are already in the cloud.' : 'No more photos or videos to upload.', cta: n ? 'Upload (' + n + ')' : 'Upload', cls: n ? '' : 'dis', go: n ? tp('pick-go') : tp('noop') };
+    }
+    vo.mp = { noop: tp('noop'), tabs: [], tiles: [], tray: [], hasTray: false, count: '', cls: 'dis', go: tp('noop') };
+    if (ov.k === 'mpick') {
+      const sel = ov.sel || [], tab = ov.tab || 'v', all = this.mg().filter((m) => !(S.mediaUp || []).some((u) => u.id === m.id)), n = sel.length;
+      vo.mp = { noop: tp('noop'), tabs: [['v', 'Videos'], ['p', 'Photos'], ['l', 'Live Photos']].map((t) => ({ label: t[1], cls: tab === t[0] ? 'on' : '', tap: tp('mp-tab', t[0]) })), tiles: all.filter((m) => m.k === tab).map((m) => { const i = sel.indexOf(m.id); return { img: D.IMG[m.img], dur: m.dur || '', hasDur: !!m.dur, on: i >= 0, num: i >= 0 ? String(i + 1) : '', cls: i >= 0 ? 'on' : '', tap: tp('mp-tog', m.id) }; }), tray: sel.map((id) => { const m = all.find((x) => x.id === id); return m ? { img: D.IMG[m.img], tap: tp('mp-tog', id) } : null; }).filter(Boolean), hasTray: n > 0, count: n ? n + (n === 1 ? ' item' : ' items') + ' selected' : 'Select photos or videos', cls: n ? '' : 'dis', go: n ? tp('mp-go') : tp('noop') };
     }
     if (ov.k === 'menu' && ov.plus) {
       vo.menu = { title: 'Upload to cloud', rows: [{ t: 'Upload project', sub: '', hasSub: false, cls: '', tap: tp('pick-open', 'proj') }, { t: 'Upload media', sub: '', hasSub: false, cls: '', tap: tp('pick-open', 'media') }] };
