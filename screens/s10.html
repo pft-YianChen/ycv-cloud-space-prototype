@@ -404,16 +404,46 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .rz .qa-p svg{margin-right:2px;flex:none}
 .ph .rz .qa-p span{display:block;line-height:1;padding-top:1px}
 
+
+/* Cloud card tile: collage (A3) */
+.ph .ucA-tile{position:relative;width:84px;height:84px;border-radius:12px;flex:none;overflow:hidden}
+.ph .ucA-tile.line{display:flex;align-items:center;justify-content:center;background:#e3f6fc;color:#1fa6d6}
+.ph .ucA.warning .ucA-tile.line,.ph .ucA.grace .ucA-tile.line{background:#ffefd2;color:#e08a10}
+.ph .ucA.critical .ucA-tile.line,.ph .ucA.full .ucA-tile.line{background:#ffdedc;color:#d23a3f}
+.ph .ucA-tile.col{display:grid;gap:2px;background:#fff}
+.ph .ucA-tile.col img{width:100%;height:100%;object-fit:cover;display:block;min-width:0;min-height:0}
+.ph .ucA-tile.n1{grid-template-columns:1fr;grid-template-rows:1fr}
+.ph .ucA-tile.n2{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+.ph .ucA-tile.n3,.ph .ucA-tile.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.ph .ucA-tile.n3 img:first-of-type{grid-row:1/3}
+.ph .ucA-bd{position:absolute;right:5px;bottom:5px;width:24px;height:24px;border-radius:50%;background:#fff;color:#1fa6d6;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.ph .ucA-tr{display:flex;align-items:center;gap:6px}
+.ph .ucA-chip{font-size:10.5px;font-weight:700;color:#1d86c4;background:#e1f3fb;border-radius:8px;padding:1px 8px;line-height:1.5}
+.ph .ucA.warning .ucA-chip,.ph .ucA.grace .ucA-chip{color:#a35f00;background:#ffe9c2}
+.ph .ucA.critical .ucA-chip,.ph .ucA.full .ucA-chip{color:#b3282d;background:#ffd5d3}
+
+
+/* Project count row (Select) */
+.ph .pcount{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px}
+.ph .pcount b{font-size:17px;font-weight:700}
+.ph .pc-act{font-size:14px;font-weight:600;color:var(--accent-icon);padding:6px 0 6px 14px}
+/* Project list: Select mode */
+.ph .hd-act{width:64px;height:36px;font-size:14px;font-weight:600;color:var(--accent-icon);text-align:right;padding-right:4px}
+.ph .chk{width:24px;height:24px;border-radius:50%;border:1.5px solid #c3c8d2;display:grid;place-items:center;flex:none;color:transparent;background:#fff}
+.ph .chk.on{background:var(--accent-icon);border-color:var(--accent-icon);color:#fff}
+.ph .row .chk{margin-right:6px}
+.ph .selbar{position:absolute;left:0;right:0;bottom:0;height:84px;padding:10px 16px 28px;display:flex;align-items:center;gap:6px;background:#fff;border-top:1px solid #e6e9ef;z-index:9}
+.ph .sb-all{display:flex;align-items:center;gap:8px;font-size:14px;margin-right:auto}
+.ph .sb-all span:last-child{font-size:inherit}
+.ph .sb-b{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:0 12px;height:40px;color:var(--text)}
+.ph .sb-b span{font-size:inherit;color:inherit}
+.ph .sb-b.crit{color:var(--crit)}
+.ph .sb-b.dis{opacity:.4}
 /* Cloud space card (A) */
 .ph .ucA{background:linear-gradient(135deg,#eafaff,#f3f0ff);border:1px solid #d6eef8;border-radius:16px;padding:10px 12px 10px 10px;margin:12px 0 16px}
 .ph .ucA.warning,.ph .ucA.grace{background:linear-gradient(135deg,#fff6e8,#fff);border-color:#fbe1b4}
 .ph .ucA.critical,.ph .ucA.full{background:linear-gradient(135deg,#ffeceb,#fff);border-color:#f8c9ca}
 .ph .ucA-b{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
-.ph .ucA-tile{position:relative;width:84px;height:84px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#49c6ef,#6a8cff)}
-.ph .ucA-tile svg{margin-top:-8px}
-.ph .ucA.warning .ucA-tile,.ph .ucA.grace .ucA-tile{background:linear-gradient(135deg,#ffb74d,#f57c00)}
-.ph .ucA.critical .ucA-tile,.ph .ucA.full .ucA-tile{background:linear-gradient(135deg,#ff8a80,#e5484d)}
-.ph .ucA-pill{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;background:rgba(255,255,255,.28);border-radius:8px;padding:1px 7px;line-height:1.4}
 .ph .ucA-mid{flex:1;min-width:0}
 .ph .ucA-t{display:block;font-size:16px;font-weight:700}
 .ph .ucA-n{font-size:13px;color:#445;margin:2px 0 0;font-variant-numeric:tabular-nums}
@@ -641,12 +671,14 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <section class="scr">
 <div class="hd"><span class="hd-sp"></span><h1>My Projects</h1><span class="hd-sp"></span></div>
 <div class="subtabs"><sc-for hint-placeholder-count="3" list="{{ vp.subs }}" as="s"><button class="st {{ s.cls }}" onClick="{{ s.tap }}">{{ s.t }}</button></sc-for></div>
+<sc-if hint-placeholder-val="{{ false }}" value="{{ vp.selMode }}"><div class="selbar"><button class="sb-all" onClick="{{ vp.selAllTap }}"><span class="chk {{ vp.allCls }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>{{ vp.allLabel }}</span></button><button class="sb-b {{ vp.upCls }}" onClick="{{ vp.selUpTap }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V8M8.5 11.5L12 8l3.5 3.5M5 20h14"/></svg><span>Upload</span></button><button class="sb-b crit" onClick="{{ vp.selDelTap }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Delete</span></button></div></sc-if>
 <div class="scroll sp">
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vp.promoGuest }}"><div class="promo"><div class="pi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg></div><div><b>Back up your projects</b><span>{{ vp.promoMsg }}</span></div><button class="btn-s" onClick="{{ vp.signinTap }}">Sign in</button></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vp.promoNew }}"><div class="promo ok"><div class="pi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg></div><div><b>Welcome back</b><span>3 projects found in your cloud space.</span></div><button class="btn-s" onClick="{{ vp.restoreAllTap }}">Restore</button></div></sc-if>
-<sc-if hint-placeholder-val="{{ false }}" value="{{ vp.showUsage }}"><div class="ucA {{ vp.u.cls }}"><button class="ucA-b" onClick="{{ vp.u.tap }}"><div class="ucA-tile"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg><span class="ucA-pill">{{ vp.u.plan }}</span></div><div class="ucA-mid"><b class="ucA-t">Cloud space</b><div class="ucA-n"><strong>{{ vp.u.used }}</strong> / {{ vp.u.tot }}</div><div class="bar {{ vp.u.barCls }}"><i style="{{ vp.u.barStyle }}"></i></div></div><svg class="ucA-ch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><sc-if hint-placeholder-val="{{ false }}" value="{{ vp.u.hasMsg }}"><div class="ucA-msg">{{ vp.u.msg }}<sc-if hint-placeholder-val="{{ false }}" value="{{ vp.u.hasLink }}"><button class="lnk" onClick="{{ vp.u.linkTap }}">{{ vp.u.link }}</button></sc-if></div></sc-if></div></sc-if>
+<sc-if hint-placeholder-val="{{ false }}" value="{{ vp.showCount }}"><div class="pcount"><b>{{ vp.countText }}</b><sc-if hint-placeholder-val="{{ false }}" value="{{ vp.showSelect }}"><button class="pc-act" onClick="{{ vp.selOpen }}">Select</button></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ vp.selMode }}"><button class="pc-act" onClick="{{ vp.selCancel }}">Cancel</button></sc-if></div></sc-if>
+<sc-if hint-placeholder-val="{{ false }}" value="{{ vp.showUsage }}"><div class="ucA {{ vp.u.cls }}"><button class="ucA-b" onClick="{{ vp.u.tap }}"><sc-if hint-placeholder-val="{{ false }}" value="{{ vp.u.hasT }}"><div class="ucA-tile col {{ vp.u.tcls }}"><sc-for hint-placeholder-count="4" list="{{ vp.u.tiles }}" as="t"><img src="{{ t.img }}" alt=""></sc-for><span class="ucA-bd"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span></div></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ vp.u.noT }}"><div class="ucA-tile line"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div></sc-if><div class="ucA-mid"><div class="ucA-tr"><b class="ucA-t">Cloud space</b><span class="ucA-chip">{{ vp.u.plan }}</span></div><div class="ucA-n"><strong>{{ vp.u.used }}</strong> / {{ vp.u.tot }}</div><div class="bar {{ vp.u.barCls }}"><i style="{{ vp.u.barStyle }}"></i></div></div><svg class="ucA-ch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><sc-if hint-placeholder-val="{{ false }}" value="{{ vp.u.hasMsg }}"><div class="ucA-msg">{{ vp.u.msg }}<sc-if hint-placeholder-val="{{ false }}" value="{{ vp.u.hasLink }}"><button class="lnk" onClick="{{ vp.u.linkTap }}">{{ vp.u.link }}</button></sc-if></div></sc-if></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vp.isProject }}">
-<sc-for hint-placeholder-count="3" list="{{ vp.rows }}" as="row"><div class="row"><button class="rowbtn" onClick="{{ row.open }}"><div class="thumb"><img src="{{ row.img }}" alt=""><sc-if hint-placeholder-val="{{ false }}" value="{{ row.st.badge }}"><span class="tbadge {{ row.st.tone }}" onClick="{{ row.badgeTap }}"><sc-if hint-placeholder-val="{{ false }}" value="{{ row.st.ring }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.6" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" opacity=".25"></circle><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-linecap="round" stroke-dasharray="50.27" stroke-dashoffset="{{ row.st.roff }}" transform="rotate(-90 12 12)"></circle></svg></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ row.st.cloud }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path><path d="{{ row.st.glyph }}"></path></svg></sc-if></span></sc-if></div><div class="rb"><b class="rt">{{ row.title }}</b><sc-if hint-placeholder-val="{{ false }}" value="{{ row.st.hasText }}"><div class="rs {{ row.st.tone }}"><span>{{ row.st.text }}</span></div></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ row.noText }}"><div class="rd">{{ row.date }}</div></sc-if><div class="rm"><span class="tag">{{ row.type }}</span><span>{{ row.dur }}</span><span class="sep">|</span><span>{{ row.size }}</span></div></div></button><button class="more" onClick="{{ row.menu }}" aria-label="More"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="18" cy="12" r="1.5" fill="currentColor" stroke="none"></circle></svg></button></div></sc-for>
+<sc-for hint-placeholder-count="3" list="{{ vp.rows }}" as="row"><div class="row"><button class="rowbtn" onClick="{{ row.open }}"><div class="thumb"><img src="{{ row.img }}" alt=""><sc-if hint-placeholder-val="{{ false }}" value="{{ row.st.badge }}"><span class="tbadge {{ row.st.tone }}" onClick="{{ row.badgeTap }}"><sc-if hint-placeholder-val="{{ false }}" value="{{ row.st.ring }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.6" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" opacity=".25"></circle><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-linecap="round" stroke-dasharray="50.27" stroke-dashoffset="{{ row.st.roff }}" transform="rotate(-90 12 12)"></circle></svg></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ row.st.cloud }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path><path d="{{ row.st.glyph }}"></path></svg></sc-if></span></sc-if></div><div class="rb"><b class="rt">{{ row.title }}</b><sc-if hint-placeholder-val="{{ false }}" value="{{ row.st.hasText }}"><div class="rs {{ row.st.tone }}"><span>{{ row.st.text }}</span></div></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ row.noText }}"><div class="rd">{{ row.date }}</div></sc-if><div class="rm"><span class="tag">{{ row.type }}</span><span>{{ row.dur }}</span><span class="sep">|</span><span>{{ row.size }}</span></div></div></button><sc-if hint-placeholder-val="{{ false }}" value="{{ vp.notSel }}"><button class="more" onClick="{{ row.menu }}" aria-label="More"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="18" cy="12" r="1.5" fill="currentColor" stroke="none"></circle></svg></button></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ vp.selMode }}"><span class="chk {{ row.chk }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></sc-if></div></sc-for>
 </sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vp.isEmpty }}"><div class="empty"><svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><path d="M14 30a8 8 0 0 1 8-8h32l10 10h62a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#6fd8f4"></path><path d="M14 44h120v46a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#43c4ee"></path><circle cx="56" cy="70" r="3" fill="#0f6c8c"></circle><circle cx="82" cy="70" r="3" fill="#0f6c8c"></circle><path d="M62 82q8-5 14 0" stroke="#0f6c8c" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg><h3>{{ vp.empty.t }}</h3><p>{{ vp.empty.p }}</p><button class="btn-p" onClick="{{ vp.newTap }}">Start</button></div></sc-if>
 </div>
@@ -985,7 +1017,7 @@ class Component extends DCLogic {
   }
   rowVm(p, c) {
     const DT = { dl1: '2025/12/09', dl2: '2025/12/09', dl3: '2025/12/09', dl4: '2025/12/09', dl5: '2025/12/09', dl6: '2025/12/09', p1: '2025/11/30', p2: '2025/11/28', p3: '2025/11/24', p4: '2025/11/20', p5: '2025/11/18', p6: '2025/11/12' }, st = this.status(p, c);
-    return { date: DT[p.id] || '', noText: !st.hasText, id: p.id, title: p.title, type: p.type, dur: p.dur, size: this.fmt(p.mb), img: this.D.IMG[p.img], st: this.status(p, c), open: this.t(() => this.act('open-proj', p.id)), badgeTap: this.t(() => this.act(st.k === 'failed' ? 'retry' : 'open-proj', p.id)), menu: this.t(() => this.act('proj-menu', p.id)) };
+    return { date: DT[p.id] || '', noText: !st.hasText, id: p.id, title: p.title, type: p.type, dur: p.dur, size: this.fmt(p.mb), img: this.D.IMG[p.img], st: this.status(p, c), open: this.t(() => this.act(this.state.selMode ? 'psel-tog' : 'open-proj', p.id)), badgeTap: this.t(() => this.act(this.state.selMode ? 'psel-tog' : (st.k === 'failed' ? 'retry' : 'open-proj'), p.id)), menu: this.t(() => this.act('proj-menu', p.id)), chk: (this.state.psel || {})[p.id] ? 'on' : '' };
   }
 
   /* ---- lifecycle: Tweaks drive the state ---- */
@@ -1128,6 +1160,29 @@ class Component extends DCLogic {
       case 'ctab': return this.setState({ ctab: arg });
       case 'appear': return this.setState({ appearance: arg });
       case 'noop': return null;
+      case 'psel-open': return this.setState({ selMode: true, psel: {} });
+      case 'psel-cancel': return this.setState({ selMode: false, psel: {} });
+      case 'psel-tog': { const o = Object.assign({}, S.psel || {}); o[arg] = !o[arg]; return this.setState({ psel: o }); }
+      case 'psel-all': { const o = {}; if (arg === 'all') this.list().forEach((p) => { o[p.id] = true; }); return this.setState({ psel: o }); }
+      case 'psel-up': {
+        const ids = this.list().filter((p) => (S.psel || {})[p.id]).map((p) => p.id);
+        if (!ids.length) return this.toast('Select at least one project');
+        if (!c.signed) return this.go('signin', { ctx: 'cloud' });
+        if (c.grace || c.lv === 'full') return this.act('up-blocked');
+        if (!c.canUp) return this.go('paywall', { ctx: 'cloud' });
+        const el = ids.filter((id) => this.status(this.pj(id), c).k === 'local');
+        if (!el.length) return this.toast('Already in your cloud');
+        const q = Object.assign({}, S.queued), r = Object.assign({}, S.removed), pd = Object.assign({}, S.pend);
+        el.forEach((id) => { q[id] = true; r[id] = false; pd[id] = true; });
+        this.setState({ queued: q, removed: r, pend: pd, selMode: false, psel: {} });
+        return this.snack();
+      }
+      case 'psel-del': {
+        const n = Object.keys(S.psel || {}).filter((k) => S.psel[k]).length;
+        if (!n) return this.toast('Select at least one project');
+        return this.dlg('Delete ' + n + (n === 1 ? ' project?' : ' projects?'), 'They will be removed from this device. Copies already in your cloud stay there.', [{ t: 'Delete', p: 1, key: 'psel-del-do' }, { t: 'Cancel', key: 'close' }]);
+      }
+      case 'psel-del-do': { const n = Object.keys(S.psel || {}).filter((k) => S.psel[k]).length; this.setState({ ov: null, selMode: false, psel: {} }); return this.toast(n + (n === 1 ? ' project deleted' : ' projects deleted')); }
       case 'cl-plus': { if (c.grace || c.lv === 'full') return this.act('up-blocked'); return this.setState({ ov: { k: 'menu', plus: true } }); }
       case 'pick-open': return arg === 'media' ? this.setState({ ov: { k: 'mpick', tab: 'v', sel: [] } }) : this.setState({ ov: { k: 'pick', kind: arg, sel: {} } });
       case 'mp-tab': return this.setState({ ov: Object.assign({}, S.ov, { tab: arg }) });
@@ -1246,9 +1301,11 @@ class Component extends DCLogic {
     u.hasMsg = !!u.msg; u.hasLink = !!u.link; u.barStyle = barStyle; u.plan = planName; u.used = fmt(c.used); u.tot = fmt(c.tot);
     const newPending = S.device === 'new' && !D.NEWDEV.every((i) => S.restored[i]);
     const isProj = id === 'projects';
+    const selMode = !!S.selMode && S.tab === 'project' && list.length > 0, psel = S.psel || {}, selN = list.filter((p) => psel[p.id]).length, allOn = list.length > 0 && selN === list.length, showSelect = S.tab === 'project' && list.length > 0 && !selMode;
     const vp = {
       subs: subs, u: u,
-      promoGuest: !c.signed, promoMsg: this.gcap().msg + '.', promoNew: c.signed && newPending, showUsage: c.signed && !newPending,
+      selMode: selMode, notSel: !selMode, showSelect: showSelect, noAct: !selMode && !showSelect, showCount: S.tab === 'project' && list.length > 0, countText: selMode ? selN + ' selected' : list.length + (list.length === 1 ? ' project' : ' projects'), selOpen: tp('psel-open'), selCancel: tp('psel-cancel'), selAllTap: tp('psel-all', allOn ? 'none' : 'all'), allLabel: allOn ? 'Deselect all' : 'Select all', allCls: allOn ? 'on' : '', upCls: selN ? '' : 'dis', selUpTap: tp('psel-up'), selDelTap: tp('psel-del'),
+      promoGuest: !c.signed, promoMsg: this.gcap().msg + '.', promoNew: c.signed && newPending, showUsage: c.signed && !newPending && !selMode,
       isProject: S.tab === 'project' && list.length > 0, isEmpty: S.tab !== 'project' || list.length === 0, empty: { t: em[0], p: em[1] },
       hero: list.length ? this.rowVm(list[0], c) : { img: '', title: '', dur: '', size: '', date: '', noText: true, st: { badge: false, hasText: false, tone: '' }, open: tp('toast', ''), badgeTap: tp('toast', ''), menu: tp('toast', '') }, rows: list.map((p) => this.rowVm(p, c)),
       signinTap: tp('signin', 'cloud'), restoreAllTap: tp('restore-all'), newTap: tp('newproj'),
@@ -1300,8 +1357,11 @@ class Component extends DCLogic {
     const mup = (S.mediaUp || []).filter((m) => m.done).map((m) => ({ img: D.IMG[m.img], title: m.title, type: '', sub: m.sub, size: fmt(m.mb), tap: tp('cloud-menu', m.title) }));
     const media = mup.concat(c.used > 0 ? mw.map((m) => ({ img: D.IMG[m[2]], title: m[0], type: '', sub: m[1], size: fmt(c.used * 0.15 * m[3]), tap: tp('cloud-menu', m[0]) })) : []);
     const ct = S.ctab || 'ai';
+    const colItems = stOk.map((p) => ({ img: D.IMG[p.img] })).concat(media.map((m) => ({ img: m.img }))).slice(0, 4);
+    const nT = colItems.length;
     const byTab = { ai: stOk.filter((p) => p.type.indexOf('AI') === 0).map(mrow), edit: stOk.filter((p) => p.type.indexOf('AI') !== 0).map((p) => Object.assign(mrow(p), { type: '' })), media: media };
     const inCloud = byTab[ct];
+    u.tiles = colItems; u.hasT = nT > 0; u.noT = nT === 0; u.tcls = 'n' + nT;
     const ctabs = [['ai', 'AI projects'], ['edit', 'Video edit'], ['media', 'Media files']].map((t) => ({ label: t[1], cls: ct === t[0] ? 'on' : '', tap: tp('ctab', t[0]) }));
     const vc = {
       plusTap: tp('cl-plus'), setTap: tp('go', 'csettings'), guest: !c.signed, signed: c.signed, hasData: c.used > 0, noData: c.used === 0, tkn: String(this.taskCount(c)), hasTk: this.taskCount(c) > 0, backTap: tp('back'), signinTap: tp('signin', 'cloud'),
@@ -1422,7 +1482,7 @@ const vt = { backTap: tp('back'), up: tkt === 'up', tabs: [['up', 'Upload'], ['d
     const v = {
       sbCls: dark || id === 'paywall' ? 'w' : '',
       restore: id === 'restore', tasks: id === 'tasks', projects: id === 'projects', settings: id === 'settings', signin: id === 'signin', paywall: id === 'paywall', cloud: id === 'cloud', csettings: id === 'csettings', editor: id === 'editor', exporting: id === 'exporting', result: id === 'result',
-      tabbar: id === 'projects' || id === 'settings', tbProj: id === 'projects' ? 'on' : '', tbProjOn: id === 'projects', tbProjOff: id !== 'projects', tbSet: id === 'settings' ? 'on' : '', tbSetOn: id === 'settings', tbSetOff: id !== 'settings',
+      tabbar: (id === 'projects' && !S.selMode) || id === 'settings', tbProj: id === 'projects' ? 'on' : '', tbProjOn: id === 'projects', tbProjOff: id !== 'projects', tbSet: id === 'settings' ? 'on' : '', tbSetOn: id === 'settings', tbSetOff: id !== 'settings',
       tabTap: tp('toast', 'Not part of this prototype'), tabProjTap: tp('tab', 'projects'), tabSetTap: tp('tab', 'settings'),
       hasToast: !!S.toast, toastText: S.toast || '', hasSnack: !!S.snack && id === 'projects', snackText: S.snack ? (S.snack.k === 'up' ? 'Uploading ' + S.snack.n + (S.snack.n === 1 ? ' item…' : ' items…') : 'Upload complete') : '', snackViewTap: tp('snack-view'), snackXTap: tp('snack-x')
     };
