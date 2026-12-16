@@ -932,7 +932,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 </div>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","default":"projects","options":["projects","projectsEmpty","settings","signinCloud","signinGeneric","paywall","cloud","editor","exportSheet","exporting","result","restore","tasks"],"section":"Prototype"},"account":{"editor":"enum","default":"guest","options":["in","guest"],"section":"Prototype"},"status":{"editor":"enum","default":"active","options":["active","expired"],"section":"Prototype"},"plan":{"editor":"enum","default":"free","options":["free","standard","pro"],"section":"Prototype"},"level":{"editor":"enum","default":"normal","options":["empty","normal","warning","critical","full"],"section":"Prototype"},"hold":{"editor":"enum","default":"0","options":["0","1"],"section":"Prototype"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","default":"projects","options":["projects","projectsEmpty","settings","signinCloud","signinGeneric","paywall","cloud","editor","exportSheet","exporting","result","restore","tasks"],"section":"Prototype"},"status":{"editor":"enum","default":"signout","options":["signout","signin","active","expired"],"section":"Prototype"},"plan":{"editor":"enum","default":"free","options":["free","standard","pro"],"section":"Prototype"},"level":{"editor":"enum","default":"normal","options":["empty","normal","warning","critical","full"],"section":"Prototype"},"hold":{"editor":"enum","default":"0","options":["0","1"],"section":"Prototype"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -1049,7 +1049,7 @@ class Component extends DCLogic {
       if (v === undefined || v === null) return;
       if (k === 'account') S.account = v;
       if (k === 'plan') { const l = lvOf(); const ex = p.status === 'expired'; S.gbase = v; S.plan = ex ? 'grace' : v; setL(l); if (ex) S.account = 'in'; }
-      if (k === 'status') { const r0 = S.usedMB / tot(); if (v === 'expired') { if (S.plan !== 'grace') S.gbase = S.plan; S.plan = 'grace'; S.account = 'in'; } else if (S.plan === 'grace') S.plan = S.gbase || ((p.plan && p.plan !== 'grace') ? p.plan : 'standard'); S.usedMB = Math.round(r0 * tot()); }
+      if (k === 'status') { const r0 = S.usedMB / tot(); if (v === 'signout') S.account = 'guest'; else if ((v === 'signin' || v === 'active') && (p.account === undefined || p.account === null)) S.account = 'in'; if (v === 'expired') { if (S.plan !== 'grace') S.gbase = S.plan; S.plan = 'grace'; S.account = 'in'; } else if (S.plan === 'grace') S.plan = S.gbase || ((p.plan && p.plan !== 'grace') ? p.plan : 'standard'); S.usedMB = Math.round(r0 * tot()); }
       if (k === 'level') setL(v);
       if (k === 'start') { Object.assign(S, this.startPatch(v)); started = true; }
     });
