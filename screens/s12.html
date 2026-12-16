@@ -538,10 +538,10 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .tb-svg svg{display:block;width:100%;height:100%}
 .mini .rmv,.tk-r .rmv{flex:none;margin-left:6px;height:24px;padding:0 10px;border-radius:12px;border:1px solid #d5d9e0;background:#fff;color:#3a3b44;font-size:11px;font-weight:500}
 
-.ctabs{display:flex;padding:0 6px;border-bottom:1px solid #eceef2;margin:0 0 10px;height:36px}
-.ctab{white-space:nowrap;flex:1;font-size:13px;color:#4a4c58;position:relative;text-align:center;background:none;border:0}
+.ctabs{display:flex;justify-content:flex-start;padding:0 0 0 2px;border-bottom:1px solid #eceef2;margin:0 0 10px;height:36px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent);mask-image:linear-gradient(to right,#000 90%,transparent)}.ctabs::-webkit-scrollbar{display:none}
+.ctab{white-space:nowrap;flex:none;padding:0 14px;font-size:13px;color:#4a4c58;position:relative;text-align:center;background:none;border:0}
 .ctab.on{color:var(--accent-icon);font-weight:600}
-.ctab.on::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:2px;background:var(--accent);border-radius:2px}
+.ctab.on::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;background:var(--accent);border-radius:2px}
 .cnote{font-size:12px;line-height:16px;color:#676779;margin:0 0 8px}
 .ph .rz-note .lnk{border:0;background:none;padding:0;margin:0;font:inherit;font-weight:600;color:var(--accent-icon)}
 .pw .hero2{height:350px}
@@ -1290,8 +1290,8 @@ class Component extends DCLogic {
 
     /* projects */
     const list = this.list();
-    const subs = [['project', 'Project'], ['ai', 'AI Agent'], ['video', 'Video'], ['image', 'Image']].map((a) => ({ t: a[1], cls: S.tab === a[0] ? 'on' : '', tap: tp('sub', a[0]) }));
-    const emptyMap = { ai: ['No AI Agent projects yet', 'Chat with AI Agent to make videos and photos. They’ll be saved here.'], video: ['No video projects yet', 'Videos you create will be saved here.'], image: ['No image projects yet', 'Images you create will be saved here.'] };
+    const subs = [['project', 'Project'], ['ai', 'AI Agent'], ['video', 'Video'], ['image', 'Image'], ['audio', 'Audio']].map((a) => ({ t: a[1], cls: S.tab === a[0] ? 'on' : '', tap: tp('sub', a[0]) }));
+    const emptyMap = { ai: ['No AI Agent projects yet', 'Chat with AI Agent to make videos and photos. They’ll be saved here.'], video: ['No video projects yet', 'Videos you create will be saved here.'], image: ['No image projects yet', 'Images you create will be saved here.'], audio: ['No audio projects yet', 'Audio you create will be saved here.'] };
     const em = S.tab === 'project' ? ['No projects on this device yet', 'Download your projects from the cloud, or start a new one.'] : (emptyMap[S.tab] || emptyMap.ai);
     let u;
     if (c.grace) u = { cls: 'grace', glyph: D.G.warn, n: fmt(c.used) + ' / ' + fmt(c.tot), barCls: 'warning', msg: 'Your plan ended. Cloud space is read-only until ' + D.GRACE + '.', link: 'Renew', tap: tp('go', 'cloud'), linkTap: tp('paywall-cloud') };
@@ -1300,13 +1300,14 @@ class Component extends DCLogic {
       u = { cls: c.lv, glyph: c.lv === 'full' ? D.G.x : '', n: fmt(c.used) + ' / ' + fmt(c.tot), barCls: c.lv === 'normal' ? '' : c.lv, msg: msg, link: S.plan !== 'pro' && msg ? (c.lv === 'warning' ? 'upgrade' : 'Upgrade') : '', tap: tp('go', 'cloud'), linkTap: tp('paywall-cloud') };
     }
     u.hasMsg = !!u.msg; u.hasLink = !!u.link; u.barStyle = barStyle; u.plan = planName; u.used = fmt(c.used); u.tot = fmt(c.tot);
+    if (!c.signed) { const g = this.gcap(); u.cls = ''; u.barCls = ''; u.barStyle = 'width:0%'; u.plan = 'Free'; u.used = '0 MB'; u.tot = g.cap; u.msg = g.msg; u.hasMsg = true; u.link = ''; u.hasLink = false; u.tap = tp('signin', 'cloud'); }
     const newPending = S.device === 'new' && !D.NEWDEV.every((i) => S.restored[i]);
     const isProj = id === 'projects';
     const selMode = !!S.selMode && S.tab === 'project' && list.length > 0, psel = S.psel || {}, selN = list.filter((p) => psel[p.id]).length, allOn = list.length > 0 && selN === list.length, showSelect = S.tab === 'project' && list.length > 0 && !selMode;
     const vp = {
       subs: subs, u: u,
       selMode: selMode, notSel: !selMode, showSelect: showSelect, noAct: !selMode && !showSelect, showCount: S.tab === 'project' && list.length > 0, countText: selMode ? selN + ' selected' : list.length + (list.length === 1 ? ' project' : ' projects'), selOpen: tp('psel-open'), selCancel: tp('psel-cancel'), selAllTap: tp('psel-all', allOn ? 'none' : 'all'), allLabel: allOn ? 'Deselect all' : 'Select all', allCls: allOn ? 'on' : '', upCls: selN ? '' : 'dis', selUpTap: tp('psel-up'), selDelTap: tp('psel-del'), selDlTap: tp('psel-dl'),
-      promoGuest: !c.signed, promoMsg: this.gcap().msg + '.', promoNew: c.signed && newPending, showUsage: c.signed && !newPending && !selMode,
+      promoGuest: false, promoMsg: this.gcap().msg + '.', promoNew: c.signed && newPending, showUsage: (!c.signed || !newPending) && !selMode,
       isProject: S.tab === 'project' && list.length > 0, isEmpty: S.tab !== 'project' || list.length === 0, empty: { t: em[0], p: em[1] },
       hero: list.length ? this.rowVm(list[0], c) : { img: '', title: '', dur: '', size: '', date: '', noText: true, st: { badge: false, hasText: false, tone: '' }, open: tp('toast', ''), badgeTap: tp('toast', ''), menu: tp('toast', '') }, rows: list.map((p) => this.rowVm(p, c)),
       signinTap: tp('signin', 'cloud'), restoreAllTap: tp('restore-all'), newTap: tp('newproj'),
@@ -1330,7 +1331,7 @@ class Component extends DCLogic {
     };
 
     /* sign in */
-    const vi = { introMsg: this.gcap().intro, showCredit: this.gcap().free, btnsImg: D.IMG.btns, iconImg: D.IMG.sicon, cloud: top.ctx === 'cloud', generic: top.ctx !== 'cloud', backTap: tp('back'), socialTap: tp('social') };
+    const vi = { introMsg: this.gcap().intro, showCredit: this.gcap().free, btnsImg: D.IMG.btns, iconImg: D.IMG.sicon, cloud: false, generic: true, backTap: tp('back'), socialTap: tp('social') };
 
     /* paywall */
     const pro = S.pwTab === 'pro', col = pro ? 3 : 2, target = pro ? '100 GB' : '10 GB', who = pro ? 'PRO' : 'Standard';
@@ -1360,10 +1361,10 @@ class Component extends DCLogic {
     const ct = S.ctab || 'edit';
     const colItems = stOk.map((p) => ({ img: D.IMG[p.img] })).concat(media.map((m) => ({ img: m.img }))).slice(0, 4);
     const nT = colItems.length;
-    const byTab = { ai: stOk.filter((p) => p.type.indexOf('AI') === 0).map(mrow), edit: stOk.filter((p) => p.type.indexOf('AI') !== 0).map((p) => Object.assign(mrow(p), { type: '' })), media: media };
+    const byTab = { video: [], image: [], audio: [], ai: stOk.filter((p) => p.type.indexOf('AI') === 0).map(mrow), edit: stOk.filter((p) => p.type.indexOf('AI') !== 0).map((p) => Object.assign(mrow(p), { type: '' })), media: media };
     const inCloud = byTab[ct];
-    u.tiles = colItems; u.hasT = nT > 0; u.noT = nT === 0; u.tcls = 'n' + nT;
-    const ctabs = [['edit', 'Project'], ['ai', 'AI Tasks'], ['media', 'Media files']].map((t) => ({ label: t[1] + (byTab[t[0]].length ? ' (' + byTab[t[0]].length + ')' : ''), cls: ct === t[0] ? 'on' : '', tap: tp('ctab', t[0]) }));
+    u.tiles = colItems; u.hasT = nT > 0 && c.signed; u.noT = nT === 0 || !c.signed; u.tcls = 'n' + nT;
+    const ctabs = [['edit', 'Project'], ['ai', 'AI Agent'], ['video', 'Video'], ['image', 'Image'], ['audio', 'Audio'], ['media', 'Media files']].map((t) => ({ label: t[1] + (byTab[t[0]].length ? ' (' + byTab[t[0]].length + ')' : ''), cls: ct === t[0] ? 'on' : '', tap: tp('ctab', t[0]) }));
     const vc = {
       plusTap: tp('cl-plus'), setTap: tp('go', 'csettings'), guest: !c.signed, signed: c.signed, hasData: c.used > 0, noData: c.used === 0, tkn: String(this.taskCount(c)), hasTk: this.taskCount(c) > 0, backTap: tp('back'), signinTap: tp('signin', 'cloud'),
       l: l, ringStyle: 'background:conic-gradient(' + ccol + ' ' + pct + '%,#dde3ea 0)', pct: pct + '%', usedOf: fmt(c.used) + ' of ' + fmt(c.tot), msg: cmsg,
