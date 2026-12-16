@@ -419,8 +419,6 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .ucA-bd{position:absolute;right:3px;bottom:3px;width:18px;height:18px;border-radius:50%;background:#fff;color:#1fa6d6;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .ph .ucA-bd svg{width:11px;height:11px}.ph .ucA-tr{display:flex;align-items:center;gap:6px}
 .ph .ucA-chip{font-size:10.5px;font-weight:700;color:#1d86c4;background:#e1f3fb;border-radius:8px;padding:1px 8px;line-height:1.5}
-.ph .ucA.warning .ucA-chip,.ph .ucA.grace .ucA-chip{color:#a35f00;background:#ffe9c2}
-.ph .ucA.critical .ucA-chip,.ph .ucA.full .ucA-chip{color:#b3282d;background:#ffd5d3}
 
 
 /* Project count row (Select) */
@@ -441,8 +439,6 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .sb-b.dis{opacity:.4}
 /* Cloud space card (A) */
 .ph .ucA{background:#fff;border:1px solid #e3edf3;box-shadow:0 1px 3px rgba(20,60,90,.06);border-radius:14px;padding:10px 12px 10px 10px;margin:10px 0 14px}
-.ph .ucA.warning,.ph .ucA.grace{background:#fffaf0;border-color:#fbe1b4}
-.ph .ucA.critical,.ph .ucA.full{background:#fff5f4;border-color:#f8c9ca}
 .ph .ucA-b{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
 .ph .ucA-mid{flex:1;min-width:0}
 .ph .ucA-t{display:block;font-size:15px;font-weight:700}
@@ -571,6 +567,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .tk-m .tk-s{order:-2}
 .ph .tk-s.ok{color:#1fa971}
 @keyframes tkdots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.dots::after{content:'';display:inline-block;width:1.1em;text-align:left;animation:tkdots 1.2s steps(1,end) infinite}
 .ph .tk-s.ing::after{content:'';display:inline-block;width:1.1em;text-align:left;animation:tkdots 1.2s steps(1,end) infinite}
 
 .card.plain{overflow:visible}
@@ -636,7 +633,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .uc-leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
 .ph .uc-leg span span{font-size:inherit}
 .ph .uc-up{flex:none;height:30px;padding:0 14px;border-radius:15px;border:1px solid #d5d8e0;background:#fff;color:#1a1b22;font-size:13px;font-weight:600}
-.ph .uc-up.p{background:#1a1b22;border-color:#1a1b22;color:#fff}
+.ph .uc-up.p{background:linear-gradient(90deg,#4bd5ee,#22a9dc);border-color:transparent;color:#fff}
 .ph .uc-up span{font-size:inherit;color:inherit}
 .ph .tbadge{cursor:pointer}
 
@@ -928,7 +925,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 </div>
 </sc-if>
 
-<sc-if hint-placeholder-val="{{ false }}" value="{{ v.hasSnack }}"><div class="snack"><span>{{ v.snackText }}</span><button class="sn-v" onClick="{{ v.snackViewTap }}">View</button><button class="sn-x" onClick="{{ v.snackXTap }}" aria-label="Dismiss">✕</button></div></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ v.hasToast }}"><div class="toast">{{ v.toastText }}</div></sc-if>
+<sc-if hint-placeholder-val="{{ false }}" value="{{ v.hasSnack }}"><div class="snack"><span>{{ v.snackText }}<sc-if value="{{ v.snackDots }}"><span class="dots"></span></sc-if></span><button class="sn-v" onClick="{{ v.snackViewTap }}">View</button><button class="sn-x" onClick="{{ v.snackXTap }}" aria-label="Dismiss">✕</button></div></sc-if><sc-if hint-placeholder-val="{{ false }}" value="{{ v.hasToast }}"><div class="toast">{{ v.toastText }}<sc-if value="{{ v.toastDots }}"><span class="dots"></span></sc-if></div></sc-if>
 </div>
 
 </x-dc>
@@ -1185,7 +1182,7 @@ class Component extends DCLogic {
       }
       case 'psel-del-do': { const n = Object.keys(S.psel || {}).filter((k) => S.psel[k]).length; this.setState({ ov: null, selMode: false, psel: {} }); return this.toast(n + (n === 1 ? ' project deleted' : ' projects deleted')); }
       case 'cl-plus': { if (c.grace || c.lv === 'full') return this.act('up-blocked'); return this.setState({ ov: { k: 'menu', plus: true } }); }
-      case 'pick-open': return arg === 'media' ? this.setState({ ov: { k: 'mpick', tab: 'v', sel: [] } }) : this.setState({ ov: { k: 'pick', kind: arg, sel: {} } });
+      case 'pick-open': return (arg === 'media' || arg === 'mv' || arg === 'mi') ? this.setState({ ov: { k: 'mpick', tab: arg === 'mi' ? 'p' : 'v', sel: [] } }) : this.setState({ ov: { k: 'pick', kind: arg, sel: {} } });
       case 'mp-tab': return this.setState({ ov: Object.assign({}, S.ov, { tab: arg }) });
       case 'mp-tog': { const a = (S.ov.sel || []).slice(), i = a.indexOf(arg); if (i >= 0) a.splice(i, 1); else a.push(arg); return this.setState({ ov: Object.assign({}, S.ov, { sel: a }) }); }
       case 'mp-go': {
@@ -1202,7 +1199,7 @@ class Component extends DCLogic {
       case 'pick-go': {
         const ov0 = S.ov, ids = Object.keys(ov0.sel || {}).filter((k) => ov0.sel[k]);
         if (!ids.length) return null;
-        if (ov0.kind === 'proj') { const q = Object.assign({}, S.queued), r = Object.assign({}, S.removed), pd = Object.assign({}, S.pend); ids.forEach((id) => { q[id] = true; r[id] = false; pd[id] = true; }); this.setState({ queued: q, removed: r, pend: pd, ov: null }); return this.snack(); }
+        if (ov0.kind === 'proj' || ov0.kind === 'ai') { const q = Object.assign({}, S.queued), r = Object.assign({}, S.removed), pd = Object.assign({}, S.pend); ids.forEach((id) => { q[id] = true; r[id] = false; pd[id] = true; }); this.setState({ queued: q, removed: r, pend: pd, ov: null }); return this.snack(); }
         const items = MCAND.filter((m) => ids.indexOf(m.id) >= 0).map((m) => Object.assign({}, m, { done: false }));
         this.setState({ mediaUp: (S.mediaUp || []).concat(items), ov: null });
         this.toast('Uploading ' + items.length + (items.length === 1 ? ' item…' : ' items…'));
@@ -1221,7 +1218,7 @@ class Component extends DCLogic {
       case 'social': {
         const ctx = S.stack[S.stack.length - 1].ctx;
         this.clearTimers();
-        this.setState({ account: 'in', stack: this.popTop(), ov: ctx === 'cloud' ? { k: 'ready' } : null });
+        this.setState(Object.assign({ account: 'in', stack: this.popTop(), ov: ctx === 'cloud' ? { k: 'ready' } : null }, this.state.plan === 'free' ? { zeroBase: true, usedMB: Math.round(this.mbOf(this.state) * this.D.LV.empty) } : {}));
         if (ctx !== 'cloud') this.toast('Signed in');
         return;
       }
@@ -1294,10 +1291,10 @@ class Component extends DCLogic {
     const emptyMap = { ai: ['No AI Agent projects yet', 'Chat with AI Agent to make videos and photos. They’ll be saved here.'], video: ['No video projects yet', 'Videos you create will be saved here.'], image: ['No image projects yet', 'Images you create will be saved here.'], audio: ['No audio projects yet', 'Audio you create will be saved here.'] };
     const em = S.tab === 'project' ? ['No projects on this device yet', 'Download your projects from the cloud, or start a new one.'] : (emptyMap[S.tab] || emptyMap.ai);
     let u;
-    if (c.grace) u = { cls: 'grace', glyph: D.G.warn, n: fmt(c.used) + ' / ' + fmt(c.tot), barCls: 'warning', msg: 'Your plan ended. Cloud space is read-only until ' + D.GRACE + '.', link: 'Renew', tap: tp('go', 'cloud'), linkTap: tp('paywall-cloud') };
+    if (c.grace) u = { cls: 'grace', glyph: D.G.warn, n: fmt(c.used) + ' / ' + fmt(c.tot), barCls: 'warning', msg: 'Your plan ended. Renew to upload again.', link: 'Renew plan', tap: tp('go', 'cloud'), linkTap: tp('paywall-cloud') };
     else {
-      const msg = { normal: '', warning: pct + '% used. Free up space' + (S.plan !== 'pro' ? ' or' : '.'), critical: 'Almost full. New projects may not upload.', full: 'Cloud space is full. New projects stay on this device. AI projects keep their expiry date.' }[c.lv];
-      u = { cls: c.lv, glyph: c.lv === 'full' ? D.G.x : '', n: fmt(c.used) + ' / ' + fmt(c.tot), barCls: c.lv === 'normal' ? '' : c.lv, msg: msg, link: S.plan !== 'pro' && msg ? (c.lv === 'warning' ? 'upgrade' : 'Upgrade') : '', tap: tp('go', 'cloud'), linkTap: tp('paywall-cloud') };
+      const msg = { normal: '', warning: pct + '% used.', critical: 'Almost full.', full: S.plan !== 'pro' ? 'Cloud space is full. Upgrade to keep uploading.' : 'Cloud space is full. Free up space to keep uploading.' }[c.lv];
+      u = { cls: c.lv, glyph: c.lv === 'full' ? D.G.x : '', n: fmt(c.used) + ' / ' + fmt(c.tot), barCls: c.lv === 'normal' ? '' : c.lv, msg: msg, link: S.plan !== 'pro' && msg ? (c.lv === 'full' ? 'Upgrade plan' : 'Upgrade') : '', tap: tp('go', 'cloud'), linkTap: tp('paywall-cloud') };
     }
     u.hasMsg = !!u.msg; u.hasLink = !!u.link; u.barStyle = barStyle; u.plan = planName; u.used = fmt(c.used); u.tot = fmt(c.tot);
     if (!c.signed) { const g = this.gcap(); u.cls = ''; u.barCls = ''; u.barStyle = 'width:0%'; u.plan = 'Free'; u.used = '0 MB'; u.tot = g.cap; u.msg = g.msg; u.hasMsg = true; u.link = ''; u.hasLink = false; u.tap = tp('signin', 'cloud'); }
@@ -1350,8 +1347,8 @@ class Component extends DCLogic {
     /* cloud space */
     const l = c.grace ? 'grace' : c.lv;
     const ccol = { normal: '#49c6ef', warning: '#f2a21b', critical: '#e5484d', full: '#e5484d', grace: '#f2a21b' }[l];
-    const cmsg = c.grace ? 'Your plan ended. Cloud space is read-only until ' + D.GRACE + '. You can still download. Renew to upload again.' : { normal: fmt(c.left) + ' left', warning: fmt(c.left) + ' left. Free up space or upgrade.', critical: 'Only ' + fmt(c.left) + ' left. New projects may not upload.', full: 'Full. New projects stay on this device.' }[l];
-    const parts = [['AI projects', 0.58, '#c9ecf8', '#0b4a63'], ['Edit projects', 0.27, '#dcd8fb', '#3b3496'], ['Media files', 0.15, '#fbe6bf', '#7a4b00']];
+    const cmsg = c.grace ? 'Your plan ended. Cloud space is read-only until ' + D.GRACE + '. You can still download. Renew to upload again.' : { normal: fmt(c.left) + ' left', warning: fmt(c.left) + ' left. Free up space or upgrade.', critical: 'Only ' + fmt(c.left) + ' left. New projects may not upload.', full: 'Cloud space is full.' }[l];
+    const parts = [['Project', 0.27, '#dcd8fb', '#3b3496'], ['AI Agent', 0.58, '#c9ecf8', '#0b4a63'], ['Media files', 0.15, '#fbe6bf', '#7a4b00']];
     const cloudAll = S.device === 'new' ? D.P.filter((p) => D.NEWDEV.indexOf(p.id) >= 0 && !S.removed[p.id]) : list.filter((p) => !p.dl).concat((S.dups || []).filter((d) => d.cc));
     const stOk = cloudAll.filter((p) => ['synced', 'readonly', 'cloudonly'].indexOf(this.status(p, c).k) >= 0);
     const mrow = (p) => ({ img: D.IMG[p.img], title: p.title, type: p.type, sub: p.dur + (this.status(p, c).k === 'cloudonly' ? ' · Not on this device' : ''), size: fmt(p.mb), tap: tp('cloud-menu', p.id) });
@@ -1369,7 +1366,7 @@ class Component extends DCLogic {
       plusTap: tp('cl-plus'), setTap: tp('go', 'csettings'), guest: !c.signed, signed: c.signed, hasData: c.used > 0, noData: c.used === 0, tkn: String(this.taskCount(c)), hasTk: this.taskCount(c) > 0, backTap: tp('back'), signinTap: tp('signin', 'cloud'),
       l: l, ringStyle: 'background:conic-gradient(' + ccol + ' ' + pct + '%,#dde3ea 0)', pct: pct + '%', usedOf: fmt(c.used) + ' of ' + fmt(c.tot), msg: cmsg,
       chip: c.grace ? 'Plan ended' : D.PLAN[S.plan].n, chipCls: c.grace ? 'gray' : '', showUp: S.plan !== 'pro', msg2: c.grace || l === 'full' || S.plan === 'pro' ? ((c.used > 0 && (l !== 'normal' || c.grace)) ? cmsg : fmt(c.left) + ' available') : (c.used > 0 ? 'Free up space or upgrade.' : fmt(c.left) + ' available'), upInMsg: S.plan !== 'pro' && c.used > 0 && (l !== 'normal' || c.grace), upInBot: S.plan !== 'pro' && !(c.used > 0 && (l !== 'normal' || c.grace)), upLabel: c.grace ? 'Renew' : 'Upgrade', upTap: tp('paywall-cloud'),
-      parts: parts.map((p, i) => ({ segStyle: 'width:' + (p[1] * c.used / c.tot * 100) + '%;background:' + ['#7fd3f0', '#b2a9f2', '#f6c35f'][i], dot: 'background:' + ['#7fd3f0', '#b2a9f2', '#f6c35f'][i], short: ['AI', 'Video edit', 'Media'][i], name: p[0], size: fmt(c.used * p[1]) })),
+      parts: parts.map((p, i) => ({ segStyle: 'width:' + (p[1] * c.used / c.tot * 100) + '%;background:' + ['#b2a9f2', '#7fd3f0', '#f6c35f'][i], dot: 'background:' + ['#b2a9f2', '#7fd3f0', '#f6c35f'][i], short: ['Project', 'AI Agent', 'Media files'][i], name: p[0], size: fmt(c.used * p[1]) })),
       usedNum: fmt(c.used), totNum: fmt(c.tot), hasMsg: c.used > 0 && (l !== 'normal' || c.grace), leftTxt: fmt(c.left) + ' available', upCls: (c.grace || l === 'full') ? 'p' : '',
       inCloud: inCloud, noneInCloud: inCloud.length === 0, ctabs: ctabs, mediaNote: ct === 'media' && media.length > 0 ? media.length + (media.length === 1 ? ' media file' : ' media files') + ' in your cloud. Available on any device.' : '',
       tasksTap: tp('go', 'tasks'), freeTap: tp('free-up'),
@@ -1411,10 +1408,11 @@ class Component extends DCLogic {
     if (ov.k === 'pick') {
       const sl = ov.sel || {}, MC = [{ id: 'm1', title: 'IMG_2063.jpg', sub: 'Photo', img: 'sea', mb: 6 }, { id: 'm2', title: 'VID_0411.mp4', sub: 'Video · 0:15', img: 'dusk', mb: 38 }, { id: 'm3', title: 'IMG_2071.jpg', sub: 'Photo', img: 'forest', mb: 5 }, { id: 'm4', title: 'VID_0415.mp4', sub: 'Video · 0:09', img: 'warm', mb: 24 }, { id: 'm5', title: 'IMG_2080.jpg', sub: 'Photo', img: 'couple', mb: 4 }];
       let cand;
-      if (ov.kind === 'proj') cand = this.list().filter((p) => this.status(p, c).k === 'local').map((p) => ({ id: p.id, title: p.title, sub: p.type + ' · ' + p.dur, img: p.img, mb: p.mb }));
+      if (ov.kind === 'audio') cand = [];
+      else if (ov.kind === 'proj' || ov.kind === 'ai') cand = this.list().filter((p) => this.status(p, c).k === 'local' && ((p.type !== 'Video Edit') === (ov.kind === 'ai'))).map((p) => ({ id: p.id, title: p.title, sub: p.type + ' · ' + p.dur, img: p.img, mb: p.mb }));
       else cand = MC.filter((m) => !(S.mediaUp || []).some((u) => u.id === m.id));
       const n = cand.filter((m) => sl[m.id]).length, mbs = cand.filter((m) => sl[m.id]).reduce((a, m) => a + m.mb, 0);
-      vo.pick = { t: ov.kind === 'proj' ? 'Upload projects' : 'Upload media', sub: n ? n + ' selected · ' + fmt(mbs) : (cand.length ? 'Select what to upload' : ''), rows: cand.map((m) => ({ img: D.IMG[m.img], title: m.title, sub: m.sub, size: fmt(m.mb), on: !!sl[m.id], cls: sl[m.id] ? 'on' : '', tap: tp('pick-tog', m.id) })), empty: cand.length === 0, emptyMsg: ov.kind === 'proj' ? 'All your projects are already in the cloud.' : 'No more photos or videos to upload.', cta: n ? 'Upload (' + n + ')' : 'Upload', cls: n ? '' : 'dis', go: n ? tp('pick-go') : tp('noop') };
+      vo.pick = { t: ov.kind === 'proj' ? 'Upload projects' : ov.kind === 'ai' ? 'Upload AI Agent projects' : ov.kind === 'audio' ? 'Upload audio' : 'Upload media', sub: n ? n + ' selected · ' + fmt(mbs) : (cand.length ? 'Select what to upload' : ''), rows: cand.map((m) => ({ img: D.IMG[m.img], title: m.title, sub: m.sub, size: fmt(m.mb), on: !!sl[m.id], cls: sl[m.id] ? 'on' : '', tap: tp('pick-tog', m.id) })), empty: cand.length === 0, emptyMsg: ov.kind === 'proj' ? 'All your projects are already in the cloud.' : ov.kind === 'ai' ? 'All your AI Agent projects are already in the cloud.' : ov.kind === 'audio' ? 'No audio to upload yet.' : 'No more photos or videos to upload.', cta: n ? 'Upload (' + n + ')' : 'Upload', cls: n ? '' : 'dis', go: n ? tp('pick-go') : tp('noop') };
     }
     vo.mp = { noop: tp('noop'), tabs: [], tiles: [], tray: [], hasTray: false, count: '', cls: 'dis', go: tp('noop') };
     if (ov.k === 'mpick') {
@@ -1422,7 +1420,7 @@ class Component extends DCLogic {
       vo.mp = { noop: tp('noop'), tabs: [['v', 'Videos'], ['p', 'Photos'], ['l', 'Live Photos']].map((t) => ({ label: t[1], cls: tab === t[0] ? 'on' : '', tap: tp('mp-tab', t[0]) })), tiles: all.filter((m) => m.k === tab).map((m) => { const i = sel.indexOf(m.id); return { img: D.IMG[m.img], dur: m.dur || '', hasDur: !!m.dur, on: i >= 0, num: i >= 0 ? String(i + 1) : '', cls: i >= 0 ? 'on' : '', tap: tp('mp-tog', m.id) }; }), tray: sel.map((id) => { const m = all.find((x) => x.id === id); return m ? { img: D.IMG[m.img], tap: tp('mp-tog', id) } : null; }).filter(Boolean), hasTray: n > 0, count: n ? n + (n === 1 ? ' item' : ' items') + ' selected' : 'Select photos or videos', cls: n ? '' : 'dis', go: n ? tp('mp-go') : tp('noop') };
     }
     if (ov.k === 'menu' && ov.plus) {
-      vo.menu = { title: 'Upload to cloud', rows: [{ t: 'Upload project', sub: '', hasSub: false, cls: '', tap: tp('pick-open', 'proj') }, { t: 'Upload media', sub: '', hasSub: false, cls: '', tap: tp('pick-open', 'media') }] };
+      vo.menu = { title: 'Upload to cloud', rows: [['Project', 'proj'], ['AI Agent', 'ai'], ['Video', 'mv'], ['Image', 'mi'], ['Audio', 'audio'], ['Media files', 'media']].map((r) => ({ t: r[0], sub: '', hasSub: false, cls: '', tap: tp('pick-open', r[1]) })) };
     } else if (ov.k === 'menu' && ov.cloud) {
       const crow = (t, sub, key, cls) => ({ t: t, sub: sub, hasSub: !!sub, cls: cls || '', tap: tp(key, ov.id) });
       if (ov.media) vo.menu = { title: ov.id, rows: [crow('Rename', '', 'menu-toast'), crow('Delete from cloud', '', 'menu-toast', 'crit')] };
@@ -1486,7 +1484,7 @@ const vt = { backTap: tp('back'), up: tkt === 'up', tabs: [['up', 'Upload'], ['d
       restore: id === 'restore', tasks: id === 'tasks', projects: id === 'projects', settings: id === 'settings', signin: id === 'signin', paywall: id === 'paywall', cloud: id === 'cloud', csettings: id === 'csettings', editor: id === 'editor', exporting: id === 'exporting', result: id === 'result',
       tabbar: id === 'projects' || id === 'settings', tbProj: id === 'projects' ? 'on' : '', tbProjOn: id === 'projects', tbProjOff: id !== 'projects', tbSet: id === 'settings' ? 'on' : '', tbSetOn: id === 'settings', tbSetOff: id !== 'settings',
       tabTap: tp('toast', 'Not part of this prototype'), tabProjTap: tp('tab', 'projects'), tabSetTap: tp('tab', 'settings'),
-      hasToast: !!S.toast, toastText: S.toast || '', hasSnack: !!S.snack && (id === 'projects' || id === 'cloud'), snackText: S.snack ? (S.snack.k === 'up' ? 'Uploading ' + S.snack.n + (S.snack.n === 1 ? ' item…' : ' items…') : 'Upload complete') : '', snackViewTap: tp('snack-view'), snackXTap: tp('snack-x')
+      hasToast: !!S.toast, toastText: (S.toast || '').replace(/…$/, ''), toastDots: /…$/.test(S.toast || ''), hasSnack: !!S.snack && (id === 'projects' || id === 'cloud'), snackText: S.snack ? (S.snack.k === 'up' ? 'Uploading ' + S.snack.n + (S.snack.n === 1 ? ' item' : ' items') : 'Upload complete') : '', snackDots: !!S.snack && S.snack.k === 'up', snackViewTap: tp('snack-view'), snackXTap: tp('snack-x')
     };
     return { vt: vt, vz: vz, v: v, vp: vp, vs: vs, vi: vi, vw: vw, vc: vc, ve: ve, vx: vx, vr: vr, vo: vo };
   }
