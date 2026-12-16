@@ -534,10 +534,12 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .tb-svg svg{display:block;width:100%;height:100%}
 .mini .rmv,.tk-r .rmv{flex:none;margin-left:6px;height:24px;padding:0 10px;border-radius:12px;border:1px solid #d5d9e0;background:#fff;color:#3a3b44;font-size:11px;font-weight:500}
 
-.ctabs{display:flex;justify-content:flex-start;padding:0 16px 0 2px;border-bottom:1px solid #eceef2;margin:0 -16px 10px 0;height:36px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.ctabs::-webkit-scrollbar{display:none}
-.ctab{white-space:nowrap;flex:none;padding:0 14px;font-size:13px;color:#4a4c58;position:relative;text-align:center;background:none;border:0}
+.ctabs{display:flex;justify-content:flex-start;padding:0 16px 0 0;border-bottom:1px solid #eceef2;margin:0 -16px 10px 0;height:36px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.ctabs::-webkit-scrollbar{display:none}
+.ctab{white-space:nowrap;flex:none;padding:0 7px;font-size:13px;color:#4a4c58;position:relative;text-align:center;background:none;border:0}
 .ctab.on{color:var(--accent-icon);font-weight:600}
-.ctab.on::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;background:var(--accent);border-radius:2px}
+.ctab:first-child{padding-left:0}
+.ctab.on::after{content:"";position:absolute;left:7px;right:7px;bottom:0;height:2px;background:var(--accent);border-radius:2px}
+.ctab:first-child.on::after{left:0}
 .cnote{font-size:12px;line-height:16px;color:#676779;margin:0 0 8px}
 .ph .rz-note .lnk{border:0;background:none;padding:0;margin:0;font:inherit;font-weight:600;color:var(--accent-icon)}
 .pw .hero2{height:350px}
@@ -836,11 +838,11 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.signed }}">
 <div class="scroll cs">
 <div class="ucard {{ vc.l }}"><div class="uc-top"><div class="uc-n"><b>{{ vc.usedNum }}</b><span> / {{ vc.totNum }}</span></div></div><div class="cbar"><sc-for hint-placeholder-count="3" list="{{ vc.parts }}" as="p"><i style="{{ p.segStyle }}"></i></sc-for></div><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.hasData }}"><div class="uc-bot"><div class="uc-leg"><sc-for hint-placeholder-count="3" list="{{ vc.parts }}" as="p"><span><i style="{{ p.dot }}"></i>{{ p.short }} {{ p.size }}</span></sc-for></div></div></sc-if><div class="uc-mrow"><p class="uc-msg">{{ vc.msg2 }}</p><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.showUp }}"><button class="uc-up {{ vc.upCls }}" onClick="{{ vc.upTap }}">{{ vc.upLabel }}</button></sc-if></div></div>
-<sc-if hint-placeholder-val="{{ false }}" value="{{ vc.noData }}"><div class="h3" data-cl="1">In your cloud</div><div class="ctabs"><sc-for hint-placeholder-count="3" list="{{ vc.ctabs }}" as="t"><button class="ctab {{ t.cls }}" onClick="{{ t.tap }}">{{ t.label }}</button></sc-for></div><div class="empty" style="padding-top:56px"><h3>Nothing in your cloud yet</h3><p>Tap + to upload projects or media.</p></div></sc-if>
+<sc-if hint-placeholder-val="{{ false }}" value="{{ vc.noData }}"><div class="h3" data-cl="1">In your cloud</div><div class="ctabs"><sc-for hint-placeholder-count="3" list="{{ vc.ctabs }}" as="t"><button class="ctab {{ t.cls }}" onClick="{{ t.tap }}">{{ t.label }}</button></sc-for></div><div class="empty" style="padding-top:56px"><h3>{{ vc.noneT }}</h3><p>{{ vc.noneS }}</p></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.hasData }}"><div class="h3" data-cl="1">In your cloud</div>
 <div class="ctabs"><sc-for hint-placeholder-count="3" list="{{ vc.ctabs }}" as="t"><button class="ctab {{ t.cls }}" onClick="{{ t.tap }}">{{ t.label }}</button></sc-for></div>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.mediaNote }}"><p class="cnote">{{ vc.mediaNote }}</p></sc-if>
-<div class="card plain"><sc-for hint-placeholder-count="3" list="{{ vc.inCloud }}" as="m"><div class="mini"><div class="thumb"><img src="{{ m.img }}" alt=""></div><div class="mcol"><sc-if hint-placeholder-val="{{ false }}" value="{{ m.type }}"><span class="mm"><i class="tag">{{ m.type }}</i></span></sc-if><b>{{ m.title }}</b><span class="mr">{{ m.sub }}<u class="bar-s">|</u>{{ m.size }}</span></div><button class="cbtn" onClick="{{ m.tap }}" aria-label="More options"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button></div></sc-for><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.noneInCloud }}"><div class="mini"><span>Nothing in the cloud yet</span></div></sc-if></div>
+<div class="card plain"><sc-for hint-placeholder-count="3" list="{{ vc.inCloud }}" as="m"><div class="mini"><div class="thumb"><img src="{{ m.img }}" alt=""></div><div class="mcol"><sc-if hint-placeholder-val="{{ false }}" value="{{ m.type }}"><span class="mm"><i class="tag">{{ m.type }}</i></span></sc-if><b>{{ m.title }}</b><span class="mr">{{ m.sub }}<u class="bar-s">|</u>{{ m.size }}</span></div><button class="cbtn" onClick="{{ m.tap }}" aria-label="More options"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button></div></sc-for><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.noneInCloud }}"><div class="empty" style="padding-top:40px"><h3>{{ vc.noneT }}</h3><p>{{ vc.noneS }}</p></div></sc-if></div>
 </sc-if>
 <button class="cfab" onClick="{{ vc.plusTap }}" aria-label="Upload" style="position: absolute; left: 304px; top: 646px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
 
@@ -962,10 +964,10 @@ class Component extends DCLogic {
         G: { ok: 'M9.6 15.2l1.9 1.9 3.4-3.7', up: 'M12 18v-5m0 0l-2 2m2-2l2 2', down: 'M12 13v5m0 0l-2-2m2 2l2-2', warn: 'M12 13v2.6M12 17.7v.1', x: 'M10.2 13.2l3.6 3.6M13.8 13.2l-3.6 3.6', pause: 'M10.4 13.2v3.8M13.6 13.2v3.8', none: '' },
         IMG: { homei: './assets/home.png', pwhero: './assets/pwhero.png', probg: './assets/probg.png', baby: './assets/baby.png', couple: './assets/couple.png', family: './assets/family.png', hero: './assets/hero.jpg', warm: './assets/warm.jpg', forest: './assets/forest.jpg', dusk: './assets/dusk.jpg', result: './assets/result.jpg', media: './assets/media.png', btns: './assets/btns.svg', sicon: './assets/sicon.svg', edfig: './assets/edfig.png', sea: './assets/sea.jpg', editor: './assets/editor.jpg' },
         P: [
-          { id: 'p1', title: "Little Anya's First Steps", type: 'AI Auto Clip', dur: '0:35', mb: 42, img: 'hero', cloud: 'synced', exp: '2026/12/30' },
-          { id: 'p2', title: 'Chill Vibes', type: 'AI Auto Clip', dur: '1:05', mb: 86, img: 'baby', cloud: 'local', exp: '2026/12/22' },
+          { id: 'p1', title: 'Make a Santa visit video for my family group chat', type: 'AI Agent', dur: '0:35', mb: 42, img: 'hero', cloud: 'synced', exp: '2026/12/30' },
+          { id: 'p2', title: 'Turn my concert clip into a Kpop ending fairy edit', type: 'AI Agent', dur: '1:05', mb: 86, img: 'baby', cloud: 'local', exp: '2026/12/22' },
           { id: 'p3', title: 'Sunday Brunch Diary', type: 'Video Edit', dur: '2:14', mb: 210, img: 'couple', cloud: 'uploading', prog: 62 },
-          { id: 'p4', title: 'Moonlight Drive', type: 'AI MV', dur: '1:05', mb: 94, img: 'family', cloud: 'synced', exp: '2026/12/28' },
+          { id: 'p4', title: 'Noodle craze foodie reel for the ramen shop opening', type: 'AI Agent', dur: '1:05', mb: 94, img: 'family', cloud: 'synced', exp: '2026/12/28' },
           { id: 'p5', title: 'Studio Session', type: 'Video Edit', dur: '0:48', mb: 73, img: 'result', cloud: 'synced' },
           { id: 'p6', title: 'Weekend Trip Recap', type: 'Video Edit', dur: '3:02', mb: 305, img: 'sea', cloud: 'failed' },
           { id: 'p7', title: 'Autumn Forest Walk', type: 'Video Edit', dur: '1:48', mb: 128, img: 'forest', cloud: 'synced', exp: '2026/12/26' },
@@ -1225,7 +1227,7 @@ class Component extends DCLogic {
       }
       case 'up-blocked': return this.calc().grace
         ? this.dlg('Your plan has ended', 'Renew to upload. Your projects stay safe on this device.', [{ t: 'Renew', p: 1, key: 'paywall-cloud' }, { t: 'Not now', key: 'close' }])
-        : this.dlg('Your cloud storage is full', 'Upgrade to upload this project, or free up space.', [{ t: 'Upgrade', p: 1, key: 'paywall-cloud' }, { t: 'Free up space', key: 'free-up' }]);
+        : this.dlg('Your cloud storage is full', 'Upgrade to upload this project.', [{ t: 'Upgrade', p: 1, key: 'paywall-cloud' }, { t: 'Cancel', key: 'noop' }]);
       case 'toast': return this.toast(arg);
       case 'tab': return (arg === 'projects' || arg === 'settings') ? this.reset(arg) : this.toast('Not part of this prototype');
       case 'sub': return this.setState({ tab: arg });
@@ -1250,7 +1252,7 @@ class Component extends DCLogic {
       case 'open-proj': {
         const p = this.pj(arg), st = this.status(p, c);
         if (st.k === 'cloudonly') return this.setState({ ov: { k: 'restore', all: false, id: arg } });
-        if (st.k === 'nospace') return this.dlg('Cloud space is full', 'This project was not uploaded. Free up space or upgrade to back it up.', [{ t: 'Upgrade', p: 1, key: 'paywall-cloud' }, { t: 'Free up space', key: 'free-up' }]);
+        if (st.k === 'nospace') return this.dlg('Cloud space is full', 'This project was not uploaded. Upgrade to back it up.', [{ t: 'Upgrade', p: 1, key: 'paywall-cloud' }, { t: 'Cancel', key: 'noop' }]);
         return this.go('editor');
       }
       case 'retry': { const r = Object.assign({}, S.retried), pd = Object.assign({}, S.pend); r[arg] = true; pd[arg] = true; this.setState({ retried: r, pend: pd }); return this.snack(); }
@@ -1384,7 +1386,7 @@ class Component extends DCLogic {
       chip: c.grace ? 'Plan ended' : D.PLAN[S.plan].n, chipCls: c.grace ? 'gray' : '', showUp: S.plan !== 'pro', msg2: c.grace || l === 'full' || S.plan === 'pro' ? ((c.used > 0 && (l !== 'normal' || c.grace)) ? cmsg : fmt(c.left) + ' available') : (c.used > 0 ? 'Free up space or upgrade.' : fmt(c.left) + ' available'), upInMsg: S.plan !== 'pro' && c.used > 0 && (l !== 'normal' || c.grace), upInBot: S.plan !== 'pro' && !(c.used > 0 && (l !== 'normal' || c.grace)), upLabel: c.grace ? 'Renew' : 'Upgrade', upTap: tp('paywall-cloud'),
       parts: parts.map((p, i) => ({ segStyle: 'width:' + (p[1] * c.used / c.tot * 100) + '%;background:' + ['#b2a9f2', '#7fd3f0', '#f6c35f'][i], dot: 'background:' + ['#b2a9f2', '#7fd3f0', '#f6c35f'][i], short: ['Project', 'AI Agent', 'Media files'][i], name: p[0], size: fmt(c.used * p[1]) })),
       usedNum: fmt(c.used), totNum: fmt(c.tot), hasMsg: c.used > 0 && (l !== 'normal' || c.grace), leftTxt: fmt(c.left) + ' available', upCls: (c.grace || l === 'full') ? 'p' : '',
-      inCloud: inCloud, noneInCloud: inCloud.length === 0, ctabs: ctabs, mediaNote: ct === 'media' && media.length > 0 ? media.length + (media.length === 1 ? ' media file' : ' media files') + ' in your cloud. Available on any device.' : '',
+      inCloud: inCloud, noneInCloud: inCloud.length === 0, noneT: ct === 'ai' ? 'No AI Agent projects yet' : 'Nothing in your cloud yet', noneS: ct === 'ai' ? 'Chat with AI Agent to make videos and photos. They\'ll be saved here.' : 'Tap + to upload projects or media.', ctabs: ctabs, mediaNote: ct === 'media' && media.length > 0 ? media.length + (media.length === 1 ? ' media file' : ' media files') + ' in your cloud. Available on any device.' : '',
       tasksTap: tp('go', 'tasks'), freeTap: tp('free-up'),
       autoOn: S.autoUpload && !c.grace, autoCls: (S.autoUpload && !c.grace ? 'on ' : '') + (c.grace ? 'off' : ''), autoTap: tp('tgl', 'autoUpload'), autoUOn: S.autoUpdate && !c.grace, autoUCls: (S.autoUpdate && !c.grace ? 'on ' : '') + (c.grace ? 'off' : ''), autoUTap: tp('tgl', 'autoUpdate'),
       wifiOn: S.wifiOnly, wifiCls: S.wifiOnly ? 'on' : '', wifiTap: tp('tgl', 'wifiOnly')
