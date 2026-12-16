@@ -534,7 +534,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .tb-svg svg{display:block;width:100%;height:100%}
 .mini .rmv,.tk-r .rmv{flex:none;margin-left:6px;height:24px;padding:0 10px;border-radius:12px;border:1px solid #d5d9e0;background:#fff;color:#3a3b44;font-size:11px;font-weight:500}
 
-.ctabs{display:flex;justify-content:flex-start;padding:0 0 0 2px;border-bottom:1px solid #eceef2;margin:0 0 10px;height:36px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent);mask-image:linear-gradient(to right,#000 90%,transparent)}.ctabs::-webkit-scrollbar{display:none}
+.ctabs{display:flex;justify-content:flex-start;padding:0 16px 0 2px;border-bottom:1px solid #eceef2;margin:0 -16px 10px 0;height:36px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.ctabs::-webkit-scrollbar{display:none}
 .ctab{white-space:nowrap;flex:none;padding:0 14px;font-size:13px;color:#4a4c58;position:relative;text-align:center;background:none;border:0}
 .ctab.on{color:var(--accent-icon);font-weight:600}
 .ctab.on::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;background:var(--accent);border-radius:2px}
@@ -591,6 +591,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .stack i em{font-size:11.5px}
 .ph .cs .pcells .cell .c-main b,.ph .cs .pcells .cell .c-main b span{font-size:16px}
 .ph .rz-sum{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ph .pk-all{display:block;margin:0 0 6px auto;padding:4px 2px;font-size:14px;font-weight:600;color:#1d86c4;background:none;border:0}
 .ph .rz-sum>div{min-width:0}
 .ph .selall{flex:none;height:28px;padding:0 12px;border-radius:14px;border:1px solid #d5d8e0;background:#fff;color:#1a1b22;font-size:13px;font-weight:600}
 .ph .rz-sum{padding:6px 2px 14px}
@@ -608,7 +609,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .mini .mr span{font-size:inherit}
 .ph .cs .ringc{padding:18px;margin-bottom:10px}
 .ph .cs .h3{margin:32px 0 16px}
-.ph .cs .ctabs{margin:0 0 6px}
+.ph .cs .ctabs{margin:0 -16px 6px 0}
 .ph .cs .cnote{margin:10px 0 4px}
 .ph .cs .card.plain .mini{padding-top:16px;padding-bottom:16px;gap:14px}
 .ph .cs .pcells .cell{padding-top:16px;padding-bottom:16px;min-height:56px}
@@ -650,6 +651,20 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .uc-msg{color:#5b6270}.ph .ucard.full .uc-msg{color:#b3402f}.ph .ucard.grace .uc-msg{color:#8a5a00}
 .ph .cs .pcells .cell .c-main b,.ph .cs .pcells .cell .c-main b span{font-size:15px}
 .ph .cs .tgl{width:40px;height:24px;border-radius:12px}
+.ph .cs:has(.ucard) .uc-n b{font-size:26px}
+.ph .cs:has(.ucard) .uc-n span{font-size:16px}
+.ph .cs:has(.ucard) .uc-msg{font-size:15px;line-height:21px}
+.ph .cs:has(.ucard) .uc-leg{font-size:13px;flex-wrap:wrap;white-space:normal}
+.ph .cs:has(.ucard) .uc-up{font-size:14px;height:34px;border-radius:17px}
+.ph .cs:has(.ucard) .h3{font-size:18px}
+.ph .cs:has(.ucard) .ctab{font-size:15px}
+.ph .cs:has(.ucard) .cnote{font-size:14px;line-height:20px}
+.ph .cs:has(.ucard) .mcol b{font-size:17px}
+.ph .cs:has(.ucard) .mr{font-size:14px}
+.ph .cs:has(.ucard) .mini .mm .tag,.ph .cs:has(.ucard) .tag{font-size:12px;line-height:18px}
+.ph .cs:has(.ucard) .mini b{font-size:16px}
+.ph .cs:has(.ucard) .empty h3{font-size:18px}
+.ph .cs:has(.ucard) .empty p{font-size:14px;max-width:260px}
 .ph .cs .tgl::after{width:20px;height:20px}
 .ph .cs .tgl.on::after{transform:translateX(16px)}
 .ph .tbadge.acc svg{animation:spin .9s linear infinite}
@@ -913,7 +928,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kRestoring }}"><div class="sheet"><div class="ico-b"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div><h3>Downloading…</h3><p class="c">Keep the app open.</p><div class="bar" style="margin-top:16px"><i style="{{ vo.restoring }}"></i></div></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kReady }}"><div class="sheet"><div class="ico-b"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><path d="M9.6 15.2l1.9 1.9 3.4-3.7"/></svg></div><h3>Your cloud space is ready</h3><p class="c">{{ vo.readyMsg }} Back up projects any time from Export or Projects.</p><button class="big" onClick="{{ vo.close }}">Got it</button></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kMpick }}"><div class="mp"><div class="mp-sb">9:41</div><div class="mp-s"><div class="mp-h"><button class="mp-x" onClick="{{ vo.close }}" aria-label="Close"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><button class="mp-t" onClick="{{ vo.mp.noop }}">Recents<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><span class="mp-cam"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l-1.2 2H5.5A2.5 2.5 0 0 0 3 9.5v7A2.5 2.5 0 0 0 5.5 19h13a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 18.5 7h-2.3L15 5z" fill="currentColor"></path><circle cx="12" cy="13" r="3.4" fill="#fff"></circle></svg></span></div><div class="mp-tabs"><sc-for hint-placeholder-count="3" list="{{ vo.mp.tabs }}" as="t"><button class="mp-tab {{ t.cls }}" onClick="{{ t.tap }}">{{ t.label }}</button></sc-for></div><div class="mp-g"><sc-for hint-placeholder-count="9" list="{{ vo.mp.tiles }}" as="g"><button class="mp-c {{ g.cls }}" role="checkbox" aria-checked="{{ g.on }}" onClick="{{ g.tap }}"><img src="{{ g.img }}" alt=""><sc-if hint-placeholder-val="{{ false }}" value="{{ g.hasDur }}"><span class="mp-d">{{ g.dur }}</span></sc-if><span class="mp-b">{{ g.num }}</span></button></sc-for></div><div class="mp-tr"><sc-if hint-placeholder-val="{{ false }}" value="{{ vo.mp.hasTray }}"><div class="mp-th"><sc-for hint-placeholder-count="3" list="{{ vo.mp.tray }}" as="t"><button class="mp-ti" onClick="{{ t.tap }}" aria-label="Remove"><img src="{{ t.img }}" alt=""><i><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></i></button></sc-for></div></sc-if><div class="mp-f"><span>{{ vo.mp.count }}</span><button class="mp-go {{ vo.mp.cls }}" onClick="{{ vo.mp.go }}">Upload</button></div></div></div></div></sc-if>
-<sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kPick }}"><div class="sheet"><h3>{{ vo.pick.t }}</h3><p class="c">{{ vo.pick.sub }}</p><div class="pickl"><sc-for hint-placeholder-count="3" list="{{ vo.pick.rows }}" as="r"><button class="row2" role="checkbox" aria-checked="{{ r.on }}" onClick="{{ r.tap }}"><div class="thumb" style="width:36px;height:44px;border-radius:6px"><img src="{{ r.img }}" alt=""></div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">{{ r.title }}</div><small>{{ r.sub }}</small></div><span style="font-size:13px;color:#676779">{{ r.size }}</span><i class="rad {{ r.cls }}"></i></button></sc-for></div><sc-if hint-placeholder-val="{{ false }}" value="{{ vo.pick.empty }}"><p class="c">{{ vo.pick.emptyMsg }}</p></sc-if><button class="big {{ vo.pick.cls }}" onClick="{{ vo.pick.go }}">{{ vo.pick.cta }}</button></div></sc-if>
+<sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kPick }}"><div class="sheet"><h3>{{ vo.pick.t }}</h3><p class="c">{{ vo.pick.sub }}</p><sc-if value="{{ vo.pick.hasAll }}"><button class="pk-all" onClick="{{ vo.pick.allTap }}">{{ vo.pick.allLabel }}</button></sc-if><div class="pickl"><sc-for hint-placeholder-count="3" list="{{ vo.pick.rows }}" as="r"><button class="row2" role="checkbox" aria-checked="{{ r.on }}" onClick="{{ r.tap }}"><div class="thumb" style="width:36px;height:44px;border-radius:6px"><img src="{{ r.img }}" alt=""></div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">{{ r.title }}</div><small>{{ r.sub }}</small></div><span style="font-size:13px;color:#676779">{{ r.size }}</span><i class="rad {{ r.cls }}"></i></button></sc-for></div><sc-if hint-placeholder-val="{{ false }}" value="{{ vo.pick.empty }}"><p class="c">{{ vo.pick.emptyMsg }}</p></sc-if><button class="big {{ vo.pick.cls }}" onClick="{{ vo.pick.go }}">{{ vo.pick.cta }}</button></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kDlg }}"><div class="dlg" role="dialog"><h3>{{ vo.dlg.t }}</h3><p>{{ vo.dlg.b }}</p><div class="acts"><sc-for hint-placeholder-count="3" list="{{ vo.dlg.acts }}" as="a"><button class="{{ a.cls }}" onClick="{{ a.tap }}">{{ a.t }}</button></sc-for></div></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kExp }}"><div class="sheet dk"><button class="sx" onClick="{{ vo.close }}" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3>Settings</h3>
 <div class="lb">Project Name</div><div class="fld">Placeholder</div>
@@ -933,7 +948,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { account: 'in', plan: 'free', gbase: 'standard', usedMB: 374, device: 'this', autoUpload: false, autoUpdate: false, wifiOnly: true, exportCloud: true, res: '720p', fps: '30', bit: 'Standard', watermark: true, appearance: 'light', ctab: 'edit', tkTab: 'up', rtask: null, tab: 'project', pwTab: 'standard', restored: {}, rsel: {}, removed: {}, queued: {}, retried: {}, stack: [{ id: 'projects' }], ov: null, toast: null, up: { k: 'off', p: 0 }, exp: 0 };
+    this.state = { account: 'in', plan: 'free', gbase: 'standard', usedMB: 374, device: 'this', autoUpload: false, autoUpdate: false, wifiOnly: true, exportCloud: true, res: '720p', fps: '30', bit: 'Standard', watermark: true, appearance: 'light', ctab: 'edit', tkTab: 'up', rtask: null, tab: 'project', pwTab: 'pro', restored: {}, rsel: {}, removed: {}, queued: {}, retried: {}, stack: [{ id: 'projects' }], ov: null, toast: null, up: { k: 'off', p: 0 }, exp: 0 };
     this._t = [];
     this._pp = {};
   }
@@ -1195,6 +1210,7 @@ class Component extends DCLogic {
         this._mt = setTimeout(() => { const cur = this.state.mediaUp || [], add = cur.filter((m) => !m.done).reduce((a, m) => a + m.mb, 0); this.setState({ mediaUp: cur.map((m) => Object.assign({}, m, { done: true })), usedMB: Math.min(this.mbOf(this.state), this.state.usedMB + add) }); this.toast(items.length === 1 ? '1 item uploaded' : items.length + ' items uploaded'); }, 4000);
         return null;
       }
+      case 'pick-all': { const o0 = S.ov, ids = (this._pickIds || []), sl = {}; if (arg === 'all') ids.forEach((i) => { sl[i] = true; }); return this.setState({ ov: Object.assign({}, o0, { sel: sl }) }); }
       case 'pick-tog': { const sl = Object.assign({}, S.ov.sel); sl[arg] = !sl[arg]; return this.setState({ ov: Object.assign({}, S.ov, { sel: sl }) }); }
       case 'pick-go': {
         const ov0 = S.ov, ids = Object.keys(ov0.sel || {}).filter((k) => ov0.sel[k]);
@@ -1227,7 +1243,7 @@ class Component extends DCLogic {
       case 'paywall-cloud': return this.go('paywall', { ctx: 'cloud' });
       case 'pwtab': return this.setState({ pwTab: arg });
       case 'buy': {
-        const pro = S.pwTab === 'pro';
+        const pro = S.pwTab !== 'standard';
         this.setState({ plan: pro ? 'pro' : 'standard', stack: this.popTop(), ov: null });
         return this.toast('Subscribed to ' + (pro ? 'PRO' : 'Standard') + ' (prototype)');
       }
@@ -1331,7 +1347,7 @@ class Component extends DCLogic {
     const vi = { introMsg: this.gcap().intro, showCredit: this.gcap().free, btnsImg: D.IMG.btns, iconImg: D.IMG.sicon, cloud: false, generic: true, backTap: tp('back'), socialTap: tp('social') };
 
     /* paywall */
-    const pro = S.pwTab === 'pro', col = pro ? 3 : 2, target = pro ? '100 GB' : '10 GB', who = pro ? 'PRO' : 'Standard';
+    const pro = S.pwTab !== 'standard', col = pro ? 3 : 2, target = pro ? '100 GB' : '10 GB', who = pro ? 'PRO' : 'Standard';
     const prow = [['', 'Free', 'Standard', 'PRO'], ['Free Credits/year', '0', '720', '1,800'], ['Discount on Credits', '', '40% off', '40% off'], ['Cloud space', '512 MB', '10 GB', '100 GB', 1], ['Basic Tools', '✓', '✓', '✓'], ['Advanced Beautify Tools', '', '✓', '✓'], ['Advanced Edit Tools', '', '✓', '✓'], ['Filter', '200+', '600+', '600+'], ['Effects', '50+', '200+', '200+'], ['Stickers', '50+', '200+', '200+'], ['No Watermarks', '', '✓', '✓'], ['4K Exports', '', '✓', '✓']];
     let ctx = { cls: '', glyph: '', text: '' }, hasCtx = false;
     if (c.grace) { ctx = { cls: 'warn', glyph: D.G.warn, text: 'Your plan ended. Renew to keep uploading. Cloud space is read-only until ' + D.GRACE + '.' }; hasCtx = true; }
@@ -1347,7 +1363,7 @@ class Component extends DCLogic {
     /* cloud space */
     const l = c.grace ? 'grace' : c.lv;
     const ccol = { normal: '#49c6ef', warning: '#f2a21b', critical: '#e5484d', full: '#e5484d', grace: '#f2a21b' }[l];
-    const cmsg = c.grace ? 'Your plan ended. Cloud space is read-only until ' + D.GRACE + '. You can still download. Renew to upload again.' : { normal: fmt(c.left) + ' left', warning: fmt(c.left) + ' left. Free up space or upgrade.', critical: 'Only ' + fmt(c.left) + ' left. New projects may not upload.', full: 'Cloud space is full.' }[l];
+    const cmsg = c.grace ? 'Your plan ended. Cloud space is read-only until ' + D.GRACE + '. You can still download. Renew to upload again.' : { normal: fmt(c.left) + ' left', warning: fmt(c.left) + ' left. Free up space or upgrade.', critical: 'Only ' + fmt(c.left) + ' left. New projects may not upload.', full: S.plan !== 'pro' ? 'Cloud space is full. Upgrade to keep uploading.' : 'Cloud space is full. Free up space to keep uploading.' }[l];
     const parts = [['Project', 0.27, '#dcd8fb', '#3b3496'], ['AI Agent', 0.58, '#c9ecf8', '#0b4a63'], ['Media files', 0.15, '#fbe6bf', '#7a4b00']];
     const cloudAll = S.device === 'new' ? D.P.filter((p) => D.NEWDEV.indexOf(p.id) >= 0 && !S.removed[p.id]) : list.filter((p) => !p.dl).concat((S.dups || []).filter((d) => d.cc));
     const stOk = cloudAll.filter((p) => ['synced', 'readonly', 'cloudonly'].indexOf(this.status(p, c).k) >= 0);
@@ -1412,7 +1428,8 @@ class Component extends DCLogic {
       else if (ov.kind === 'proj' || ov.kind === 'ai') cand = this.list().filter((p) => this.status(p, c).k === 'local' && ((p.type !== 'Video Edit') === (ov.kind === 'ai'))).map((p) => ({ id: p.id, title: p.title, sub: p.type + ' · ' + p.dur, img: p.img, mb: p.mb }));
       else cand = MC.filter((m) => !(S.mediaUp || []).some((u) => u.id === m.id));
       const n = cand.filter((m) => sl[m.id]).length, mbs = cand.filter((m) => sl[m.id]).reduce((a, m) => a + m.mb, 0);
-      vo.pick = { t: ov.kind === 'proj' ? 'Upload projects' : ov.kind === 'ai' ? 'Upload AI Agent projects' : ov.kind === 'audio' ? 'Upload audio' : 'Upload media', sub: n ? n + ' selected · ' + fmt(mbs) : (cand.length ? 'Select what to upload' : ''), rows: cand.map((m) => ({ img: D.IMG[m.img], title: m.title, sub: m.sub, size: fmt(m.mb), on: !!sl[m.id], cls: sl[m.id] ? 'on' : '', tap: tp('pick-tog', m.id) })), empty: cand.length === 0, emptyMsg: ov.kind === 'proj' ? 'All your projects are already in the cloud.' : ov.kind === 'ai' ? 'All your AI Agent projects are already in the cloud.' : ov.kind === 'audio' ? 'No audio to upload yet.' : 'No more photos or videos to upload.', cta: n ? 'Upload (' + n + ')' : 'Upload', cls: n ? '' : 'dis', go: n ? tp('pick-go') : tp('noop') };
+      vo.pick = { t: ov.kind === 'proj' ? 'Upload projects' : ov.kind === 'ai' ? 'Upload AI Agent projects' : ov.kind === 'audio' ? 'Upload audio' : 'Upload media', sub: n ? n + ' selected · ' + fmt(mbs) : (cand.length ? 'Select what to upload' : ''), rows: cand.map((m) => ({ img: D.IMG[m.img], title: m.title, sub: m.sub, size: fmt(m.mb), on: !!sl[m.id], cls: sl[m.id] ? 'on' : '', tap: tp('pick-tog', m.id) })), empty: cand.length === 0, emptyMsg: ov.kind === 'proj' ? 'All your projects are already in the cloud.' : ov.kind === 'ai' ? 'All your AI Agent projects are already in the cloud.' : ov.kind === 'audio' ? 'No audio to upload yet.' : 'No more photos or videos to upload.', cta: n ? 'Upload (' + n + ')' : 'Upload', cls: n ? '' : 'dis', go: n ? tp('pick-go') : tp('noop'), hasAll: cand.length > 1, allLabel: (n === cand.length && n > 0) ? 'Deselect all' : 'Select all', allTap: tp('pick-all', (n === cand.length && n > 0) ? 'none' : 'all') };
+    this._pickIds = cand.map((m) => m.id);
     }
     vo.mp = { noop: tp('noop'), tabs: [], tiles: [], tray: [], hasTray: false, count: '', cls: 'dis', go: tp('noop') };
     if (ov.k === 'mpick') {
