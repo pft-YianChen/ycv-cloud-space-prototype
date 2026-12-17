@@ -535,11 +535,13 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .mini .rmv,.tk-r .rmv{flex:none;margin-left:6px;height:24px;padding:0 10px;border-radius:12px;border:1px solid #d5d9e0;background:#fff;color:#3a3b44;font-size:11px;font-weight:500}
 
 .ctabs{display:flex;justify-content:flex-start;padding:0 16px 0 0;border-bottom:1px solid #eceef2;margin:0 -16px 10px 0;height:36px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.ctabs::-webkit-scrollbar{display:none}
-.ctab{white-space:nowrap;flex:none;padding:0 7px;font-size:13px;color:#4a4c58;position:relative;text-align:center;background:none;border:0}
+.ctab{white-space:nowrap;flex:none;padding:0 14px;font-size:13px;color:#4a4c58;position:relative;text-align:center;background:none;border:0}
 .ctab.on{color:var(--accent-icon);font-weight:600}
-.ctab:first-child{padding-left:0}
-.ctab.on::after{content:"";position:absolute;left:7px;right:7px;bottom:0;height:2px;background:var(--accent);border-radius:2px}
-.ctab:first-child.on::after{left:0}
+.ctabs .ctab{padding:0 7px}
+.ctabs .ctab:first-child{padding-left:0}
+.ctab.on::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;background:var(--accent);border-radius:2px}
+.ctabs .ctab.on::after{left:7px;right:7px}
+.ctabs .ctab:first-child.on::after{left:0}
 .cnote{font-size:12px;line-height:16px;color:#676779;margin:0 0 8px}
 .ph .rz-note .lnk{border:0;background:none;padding:0;margin:0;font:inherit;font-weight:600;color:var(--accent-icon)}
 .pw .hero2{height:350px}
@@ -1484,7 +1486,7 @@ class Component extends DCLogic {
     const selMB = sel.reduce((a, i) => a + this.pj(i).mb, 0);
     const tkt = S.tkTab || 'up';
     const cc = this.calc(), TKM = { uploading: ['Uploading', 'acc ing', 'Pause', 'Paused'], upaused: ['Paused', '', 'Resume', 'Resumed'], failed: ['Upload failed', 'warn', 'Retry', 'Retrying upload'], paused: ['Paused', '', 'Upload now', 'Upgrade to resume'], nospace: ['Cloud full', 'warn', 'Free up space', 'Cloud is full'] };
-    const tkRows = D.P.map((p) => ({ p: p, k: this.status(p, cc).k })).filter((x) => TKM[x.k]).map((x) => { const a = TKM[x.k], p = x.p; const up = x.k === 'uploading' || x.k === 'upaused', pz = x.k === 'upaused'; return { img: D.IMG[p.img], title: p.title, sub: pz ? 'Paused' : a[0], cls: pz ? '' : a[1], prog: false, pw: 'width:0%', size: fmt(p.mb), act: pz ? 'Resume' : a[2], tap: x.k === 'failed' ? tp('retry', p.id) : (up ? tp('up-pause', p.id) : tp('toast', a[3])) }; });
+    const tkRows = D.P.map((p) => ({ p: p, k: this.status(p, cc).k })).filter((x) => TKM[x.k]).map((x) => { const a = TKM[x.k], p = x.p; const up = x.k === 'uploading' || x.k === 'upaused', pz = x.k === 'upaused'; return { img: D.IMG[p.img], title: p.title, sub: pz ? 'Paused' : a[0], cls: pz ? '' : a[1], prog: false, pw: 'width:0%', size: fmt(p.mb), act: pz ? 'Resume' : (x.k === 'nospace' && S.plan !== 'pro' ? 'Upgrade' : a[2]), tap: x.k === 'failed' ? tp('retry', p.id) : (up ? tp('up-pause', p.id) : (x.k === 'nospace' ? (S.plan !== 'pro' ? tp('paywall-cloud') : tp('free-up')) : tp('toast', a[3]))) }; });
         (S.mediaUp || []).filter((m) => !m.done).forEach((m) => tkRows.push({ img: D.IMG[m.img], title: m.title, sub: 'Uploading', cls: 'acc ing', prog: false, pw: 'width:0%', size: fmt(m.mb), act: 'Pause', tap: tp('toast', 'Paused') }));
     const rtk = S.rtask;
     const rtRows = rtk ? rtk.ids.map((id, i) => { const p = this.pj(id), dn = rtk.done, pc = dn ? 100 : Math.max(0, Math.min(100, Math.round(rtk.p * (1 - i * 0.22)))); return { img: D.IMG[p.img], title: p.title, sub: dn ? 'Downloaded' : (S.dlPaused ? 'Paused' : 'Downloading'), cls: dn ? 'ok' : (S.dlPaused ? '' : 'acc ing'), prog: false, pw: 'width:' + pc + '%', size: fmt(p.mb), act: dn ? 'Open' : (S.dlPaused ? 'Resume' : 'Pause'), tap: dn ? tp('open-proj', id) : tp('dl-pause') }; }) : [];
