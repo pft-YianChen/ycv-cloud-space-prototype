@@ -19,8 +19,8 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .sb{position:absolute;top:0;left:0;right:0;height:44px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px 34px;font-size:15px;font-weight:600;z-index:6;pointer-events:none;color:var(--text)}
 .sb.w{color:#fff}
 .sbi{display:flex;gap:5px;align-items:center}
-.hd{position:absolute;top:56px;left:0;right:0;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;z-index:5}
-.hd h1{font-size:16px;font-weight:600}
+.hd{position:absolute;top:62px;left:0;right:0;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;z-index:5}
+.hd h1{font-size:20px;font-weight:600}
 .hd-btn,.hd-sp{width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
 .tkw{position:relative}
 .hd-r{display:flex;align-items:center;gap:0}
@@ -288,6 +288,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .dlg{position:absolute;left:36px;right:36px;top:50%;transform:translateY(-50%);z-index:22;background:#fff;color:var(--text);border-radius:18px;padding:20px 18px 14px;text-align:center;animation:fade .18s}
 .dlg h3{font-size:17px;margin-bottom:8px}
 .dlg p{font-size:13.5px;line-height:1.5;color:#555766}
+.dlg .rn-in{display:block;width:100%;height:42px;box-sizing:border-box;margin-top:14px;padding:0 12px;border:1px solid #d3d7de;border-radius:12px;font-size:15px;color:var(--text);background:#fff;outline:none}.dlg .rn-in:focus{border-color:var(--accent)}
 .dlg .acts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .dlg .acts button{height:42px;border-radius:21px;font-weight:600;font-size:14.5px;background:#eef1f4;color:#3a3c48;text-align:center}
 .dlg .acts button.p{background:linear-gradient(90deg,#4bd5ee,#22a9dc);color:#fff}
@@ -547,7 +548,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .pw .hero2{height:350px}
 .pws{top:338px;border-radius:0}
 
-.ph .tk-tabs{position:absolute;top:92px;left:0;right:0;display:flex;padding:0 6px;border-bottom:1px solid #eceef2;height:36px;background:#fff;z-index:4}
+.ph .tk-tabs{position:absolute;top:92px;left:0;right:0;display:flex;justify-content:center;padding:0 6px;border-bottom:1px solid #eceef2;height:36px;background:#fff;z-index:4}
 .ph .tk{top:128px;bottom:0;padding:14px 16px 24px}
 .ph .tk-r{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .ph .tk-r .thumb{flex:none;width:72px;height:72px;border-radius:12px;overflow:hidden;background:#d5d9e0}
@@ -933,6 +934,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kReady }}"><div class="sheet"><div class="ico-b"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path><path d="M9.6 15.2l1.9 1.9 3.4-3.7"></path></svg></div><h3>Your cloud space is ready</h3><p class="c">{{ vo.readyMsg }} Back up projects any time from Export or Projects.</p><button class="big" onClick="{{ vo.close }}">Got it</button></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kMpick }}"><div class="mp"><div class="mp-sb">9:41</div><div class="mp-s"><div class="mp-h"><button class="mp-x" onClick="{{ vo.close }}" aria-label="Close"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><button class="mp-t" onClick="{{ vo.mp.noop }}">Recents<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><span class="mp-cam"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l-1.2 2H5.5A2.5 2.5 0 0 0 3 9.5v7A2.5 2.5 0 0 0 5.5 19h13a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 18.5 7h-2.3L15 5z" fill="currentColor"></path><circle cx="12" cy="13" r="3.4" fill="#fff"></circle></svg></span></div><div class="mp-tabs"><sc-for hint-placeholder-count="3" list="{{ vo.mp.tabs }}" as="t"><button class="mp-tab {{ t.cls }}" onClick="{{ t.tap }}">{{ t.label }}</button></sc-for></div><div class="mp-g"><sc-for hint-placeholder-count="9" list="{{ vo.mp.tiles }}" as="g"><button class="mp-c {{ g.cls }}" role="checkbox" aria-checked="{{ g.on }}" onClick="{{ g.tap }}"><img src="{{ g.img }}" alt=""><sc-if hint-placeholder-val="{{ false }}" value="{{ g.hasDur }}"><span class="mp-d">{{ g.dur }}</span></sc-if><span class="mp-b">{{ g.num }}</span></button></sc-for></div><div class="mp-tr"><sc-if hint-placeholder-val="{{ false }}" value="{{ vo.mp.hasTray }}"><div class="mp-th"><sc-for hint-placeholder-count="3" list="{{ vo.mp.tray }}" as="t"><button class="mp-ti" onClick="{{ t.tap }}" aria-label="Remove"><img src="{{ t.img }}" alt=""><i><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></i></button></sc-for></div></sc-if><div class="mp-f"><span>{{ vo.mp.count }}</span><button class="mp-go {{ vo.mp.cls }}" onClick="{{ vo.mp.go }}">Upload</button></div></div></div></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kPick }}"><div class="sheet"><h3>{{ vo.pick.t }}</h3><p class="c">{{ vo.pick.sub }}</p><sc-if value="{{ vo.pick.hasAll }}"><button class="pk-all" onClick="{{ vo.pick.allTap }}">{{ vo.pick.allLabel }}</button></sc-if><div class="pickl"><sc-for hint-placeholder-count="3" list="{{ vo.pick.rows }}" as="r"><button class="row2" role="checkbox" aria-checked="{{ r.on }}" onClick="{{ r.tap }}"><div class="thumb" style="width:36px;height:44px;border-radius:6px"><img src="{{ r.img }}" alt=""></div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">{{ r.title }}</div><small>{{ r.sub }}</small></div><span style="font-size:13px;color:#676779">{{ r.size }}</span><i class="rad {{ r.cls }}"></i></button></sc-for></div><sc-if hint-placeholder-val="{{ false }}" value="{{ vo.pick.empty }}"><p class="c">{{ vo.pick.emptyMsg }}</p></sc-if><button class="big {{ vo.pick.cls }}" onClick="{{ vo.pick.go }}">{{ vo.pick.cta }}</button></div></sc-if>
+<sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kRename }}"><div class="dlg" role="dialog"><h3>Rename</h3><input class="rn-in" type="text" maxlength="60" value="{{ vo.rn.val }}" onInput="{{ vo.rn.input }}" aria-label="Name"><div class="acts"><button class="p" onClick="{{ vo.rn.save }}">Save</button><button onClick="{{ vo.close }}">Cancel</button></div></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kDlg }}"><div class="dlg" role="dialog"><h3>{{ vo.dlg.t }}</h3><p>{{ vo.dlg.b }}</p><div class="acts"><sc-for hint-placeholder-count="3" list="{{ vo.dlg.acts }}" as="a"><button class="{{ a.cls }}" onClick="{{ a.tap }}">{{ a.t }}</button></sc-for></div></div></sc-if>
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vo.kExp }}"><div class="sheet dk"><button class="sx" onClick="{{ vo.close }}" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><h3>Settings</h3>
 <div class="lb">Project Name</div><div class="fld">Placeholder</div>
@@ -997,6 +999,7 @@ class Component extends DCLogic {
   mbOf(S) { return S.plan === 'grace' ? this.D.PLAN[S.gbase || 'standard'].mb : this.D.PLAN[S.plan].mb; }
   gcap() { const S = this.state, pl = this.D.PLAN[S.plan], free = S.plan === 'free', cap = this.fmt(pl.mb); return { free: free, cap: cap, msg: free ? 'Sign in to get 512 MB of free cloud space' : 'Sign in to use your ' + cap + ' of cloud space', intro: free ? 'Get 512 MB of free cloud space and pick up where you left off on any device.' : 'Use your ' + cap + ' of cloud space and pick up where you left off on any device.', ready: free ? 'You now have 512 MB of free space.' : 'You now have ' + cap + ' of cloud space.' }; }
   pj(id) { return this.D.P.find((p) => p.id === id) || (this.state.dups || []).find((p) => p.id === id); }
+  vlist() { const l = this.list(), t = this.state.tab; return t === 'ai' ? l.filter((p) => p.type.indexOf('AI') === 0) : t === 'project' ? l.filter((p) => p.type.indexOf('AI') !== 0) : []; }
   list() { const S = this.state, dl = (S.dups || []).filter((d) => d.dl && S.restored[d.id]).reverse(); return dl.concat(S.device === 'new' ? this.D.P.filter((p) => this.D.NEWDEV.indexOf(p.id) >= 0 && S.restored[p.id]) : this.D.P.slice()); }
 
   status(p, c) {
@@ -1180,9 +1183,9 @@ class Component extends DCLogic {
       case 'psel-cancel': return this.setState({ selMode: false, psel: {} });
       case 'psel-dl': { const n = Object.keys(S.psel || {}).filter((k) => S.psel[k]).length; return this.toast(n ? (n === 1 ? '1 video saved to Photos' : n + ' videos saved to Photos') : 'Select at least one project'); }
       case 'psel-tog': { const o = Object.assign({}, S.psel || {}); o[arg] = !o[arg]; return this.setState({ psel: o }); }
-      case 'psel-all': { const o = {}; if (arg === 'all') this.list().forEach((p) => { o[p.id] = true; }); return this.setState({ psel: o }); }
+      case 'psel-all': { const o = {}; if (arg === 'all') this.vlist().forEach((p) => { o[p.id] = true; }); return this.setState({ psel: o }); }
       case 'psel-up': {
-        const ids = this.list().filter((p) => (S.psel || {})[p.id]).map((p) => p.id);
+        const ids = this.vlist().filter((p) => (S.psel || {})[p.id]).map((p) => p.id);
         if (!ids.length) return this.toast('Select at least one project');
         if (!c.signed) return this.go('signin', { ctx: 'cloud' });
         if (c.grace || c.lv === 'full') return this.act('up-blocked');
@@ -1229,7 +1232,7 @@ class Component extends DCLogic {
       }
       case 'up-blocked': return this.calc().grace
         ? this.dlg('Your plan has ended', 'Renew to upload. Your projects stay safe on this device.', [{ t: 'Renew', p: 1, key: 'paywall-cloud' }, { t: 'Not now', key: 'close' }])
-        : this.dlg('Your cloud storage is full', 'Upgrade to upload this project.', [{ t: 'Upgrade', p: 1, key: 'paywall-cloud' }, { t: 'Cancel', key: 'noop' }]);
+        : this.dlg('Your cloud storage is full', 'Upgrade to upload this project.', [{ t: 'Upgrade', p: 1, key: 'paywall-cloud' }, { t: 'Cancel', key: 'close' }]);
       case 'toast': return this.toast(arg);
       case 'tab': return (arg === 'projects' || arg === 'settings') ? this.reset(arg) : this.toast('Not part of this prototype');
       case 'sub': return this.setState({ tab: arg });
@@ -1254,7 +1257,8 @@ class Component extends DCLogic {
       case 'open-proj': {
         const p = this.pj(arg), st = this.status(p, c);
         if (st.k === 'cloudonly') return this.setState({ ov: { k: 'restore', all: false, id: arg } });
-        if (st.k === 'nospace') return this.dlg('Cloud space is full', 'This project was not uploaded. Upgrade to back it up.', [{ t: 'Upgrade', p: 1, key: 'paywall-cloud' }, { t: 'Cancel', key: 'noop' }]);
+        if (st.k === 'nospace') return this.dlg('Cloud space is full', 'This project was not uploaded. Upgrade to back it up.', [{ t: 'Upgrade', p: 1, key: 'paywall-cloud' }, { t: 'Cancel', key: 'close' }]);
+        if (p.type.indexOf('AI') === 0) { this.setState({ ov: null }); return this.toast('Go to AI Agent chat'); }
         return this.go('editor');
       }
       case 'retry': { const r = Object.assign({}, S.retried), pd = Object.assign({}, S.pend); r[arg] = true; pd[arg] = true; this.setState({ retried: r, pend: pd }); return this.snack(); }
@@ -1266,6 +1270,8 @@ class Component extends DCLogic {
       case 'cloud-menu': return this.setState({ ov: { k: 'menu', cloud: true, id: arg, media: !this.pj(arg) } });
       case 'cloud-save': { const p = this.pj(arg); if (this.status(p, c).k === 'cloudonly') return this.doRestore(arg); const dd = (S.dups || []).slice(), nid = 'dl' + (dd.length + 1); dd.push(Object.assign({}, p, { id: nid, src: p.src || arg, dl: true, cc: false, cloud: 'synced' })); this.setState({ dups: dd, ov: null }); return this.startRestoreTask([nid]); }
       case 'menu-signin': return this.go('signin', { ctx: 'cloud' });
+      case 'menu-rename': { const o = S.ov || {}, nm0 = o.media ? ((S.names || {})[arg] || arg) : ((this.pj(arg) || {}).title || ''); this._rn = nm0; return this.setState({ ov: { k: 'rename', id: arg, media: !!o.media } }); }
+      case 'rename-do': { const o = S.ov || {}, v = (this._rn || '').trim(); if (!v) return this.toast('Name can’t be empty'); const nn = Object.assign({}, S.names || {}); nn[o.id] = v; this.setState({ names: nn, ov: null }); return this.toast('Renamed'); }
       case 'menu-toast': this.setState({ ov: null }); return this.toast('Not part of this prototype');
       case 'menu-upload': { const q = Object.assign({}, S.queued), r = Object.assign({}, S.removed), pd = Object.assign({}, S.pend); q[arg] = true; r[arg] = false; pd[arg] = true; this.setState({ queued: q, removed: r, pend: pd, ov: null }); return this.snack(); }
       case 'menu-remove': { const p = this.pj(arg); if (this.status(p, c).k === 'cloudonly') return this.dlg('Delete from cloud?', 'This project is only in the cloud. Deleting it frees ' + this.fmt(p.mb) + ' and cannot be undone.', [{ t: 'Delete from cloud', p: 1, key: 'do-remove', arg: arg }, { t: 'Cancel', key: 'close' }]); return this.dlg('Delete from cloud?', 'It stays on this device only' + (p.type !== 'Video Edit' ? ' and expires on ' + p.exp : '') + '. You can upload it again any time.', [{ t: 'Delete from cloud', p: 1, key: 'do-remove', arg: arg }, { t: 'Cancel', key: 'close' }]); }
@@ -1298,6 +1304,7 @@ class Component extends DCLogic {
 
   renderVals() {
     const S = this.state, D = this.D, c = this.calc(), fmt = (m) => this.fmt(m);
+    const NM = S.names || {}; D.P.concat(S.dups || []).forEach((p) => { if (p._t0 === undefined) p._t0 = p.title; p.title = NM[p.id] || p._t0; });
     const top = S.stack[S.stack.length - 1], id = top.id;
     const tp = (k, a) => this.t(() => this.act(k, a));
     const pct = Math.round(c.ratio * 100);
@@ -1306,7 +1313,7 @@ class Component extends DCLogic {
     const ov = S.ov || {};
 
     /* projects */
-    const list = this.list();
+    const list = this.list(), vl = this.vlist();
     const subs = [['project', 'Project'], ['ai', 'AI Agent'], ['video', 'Video'], ['image', 'Image'], ['audio', 'Audio']].map((a) => ({ t: a[1], cls: S.tab === a[0] ? 'on' : '', tap: tp('sub', a[0]) }));
     const emptyMap = { ai: ['No AI Agent projects yet', 'Chat with AI Agent to make videos and photos. They’ll be saved here.'], video: ['No video projects yet', 'Videos you create will be saved here.'], image: ['No image projects yet', 'Images you create will be saved here.'], audio: ['No audio projects yet', 'Audio you create will be saved here.'] };
     const em = S.tab === 'project' ? ['No projects on this device yet', 'Download your projects from the cloud, or start a new one.'] : (emptyMap[S.tab] || emptyMap.ai);
@@ -1320,15 +1327,15 @@ class Component extends DCLogic {
     if (!c.signed) { const g = this.gcap(); u.cls = ''; u.barCls = ''; u.barStyle = 'width:0%'; u.plan = 'Free'; u.used = '0 MB'; u.tot = g.cap; u.msg = g.msg; u.hasMsg = true; u.link = ''; u.hasLink = false; u.tap = tp('signin', 'cloud'); }
     const newPending = S.device === 'new' && !D.NEWDEV.every((i) => S.restored[i]);
     const isProj = id === 'projects';
-    const selMode = !!S.selMode && S.tab === 'project' && list.length > 0, psel = S.psel || {}, selN = list.filter((p) => psel[p.id]).length, allOn = list.length > 0 && selN === list.length, showSelect = S.tab === 'project' && list.length > 0 && !selMode;
+    const selMode = !!S.selMode && S.tab === 'project' && vl.length > 0, psel = S.psel || {}, selN = vl.filter((p) => psel[p.id]).length, allOn = vl.length > 0 && selN === vl.length, showSelect = S.tab === 'project' && vl.length > 0 && !selMode;
     const vp = {
       subs: subs, u: u,
-      selMode: selMode, notSel: !selMode, showSelect: showSelect, noAct: !selMode && !showSelect, showCount: S.tab === 'project' && list.length > 0, countText: selMode ? selN + ' selected' : list.length + (list.length === 1 ? ' project' : ' projects'), selOpen: tp('psel-open'), selCancel: tp('psel-cancel'), selAllTap: tp('psel-all', allOn ? 'none' : 'all'), allLabel: allOn ? 'Deselect all' : 'Select all', allCls: allOn ? 'on' : '', upCls: selN ? '' : 'dis', selUpTap: tp('psel-up'), selDelTap: tp('psel-del'), selDlTap: tp('psel-dl'),
+      selMode: selMode, notSel: !selMode, showSelect: showSelect, noAct: !selMode && !showSelect, showCount: (S.tab === 'project' || S.tab === 'ai') && vl.length > 0, countText: selMode ? selN + ' selected' : vl.length + (vl.length === 1 ? ' project' : ' projects'), selOpen: tp('psel-open'), selCancel: tp('psel-cancel'), selAllTap: tp('psel-all', allOn ? 'none' : 'all'), allLabel: allOn ? 'Deselect all' : 'Select all', allCls: allOn ? 'on' : '', upCls: selN ? '' : 'dis', selUpTap: tp('psel-up'), selDelTap: tp('psel-del'), selDlTap: tp('psel-dl'),
       promoGuest: false, promoMsg: this.gcap().msg + '.', promoNew: c.signed && newPending, showUsage: (!c.signed || !newPending) && !selMode,
-      isProject: S.tab === 'project' && list.length > 0, isEmpty: S.tab !== 'project' || list.length === 0, empty: { t: em[0], p: em[1] },
-      hero: list.length ? this.rowVm(list[0], c) : { img: '', title: '', dur: '', size: '', date: '', noText: true, st: { badge: false, hasText: false, tone: '' }, open: tp('toast', ''), badgeTap: tp('toast', ''), menu: tp('toast', '') }, rows: list.map((p) => this.rowVm(p, c)),
+      isProject: vl.length > 0, isEmpty: vl.length === 0, empty: { t: em[0], p: em[1] },
+      hero: vl.length ? this.rowVm(vl[0], c) : { img: '', title: '', dur: '', size: '', date: '', noText: true, st: { badge: false, hasText: false, tone: '' }, open: tp('toast', ''), badgeTap: tp('toast', ''), menu: tp('toast', '') }, rows: vl.map((p) => this.rowVm(p, c)),
       signinTap: tp('signin', 'cloud'), restoreAllTap: tp('restore-all'), newTap: tp('newproj'),
-      fab: isProj && S.tab === 'project' && list.length > 0 && !selMode
+      fab: isProj && S.tab === 'project' && vl.length > 0 && !selMode
     };
 
     /* settings */
@@ -1373,8 +1380,8 @@ class Component extends DCLogic {
     const stOk = cloudAll.filter((p) => ['synced', 'readonly', 'cloudonly'].indexOf(this.status(p, c).k) >= 0);
     const mrow = (p) => ({ img: D.IMG[p.img], title: p.title, type: p.type, sub: p.dur + (this.status(p, c).k === 'cloudonly' ? ' · Not on this device' : ''), size: fmt(p.mb), tap: tp('cloud-menu', p.id) });
     const mw = [['IMG_2041.jpg', 'Photo', 'sea', 0.34], ['VID_0318.mp4', 'Video · 0:12', 'dusk', 0.30], ['IMG_2057.jpg', 'Photo', 'forest', 0.20], ['VID_0402.mp4', 'Video · 0:08', 'warm', 0.16]];
-    const mup = (S.mediaUp || []).filter((m) => m.done).map((m) => ({ img: D.IMG[m.img], title: m.title, type: '', sub: m.sub, size: fmt(m.mb), tap: tp('cloud-menu', m.title) }));
-    const media = mup.concat(c.used > 0 && !S.zeroBase ? mw.map((m) => ({ img: D.IMG[m[2]], title: m[0], type: '', sub: m[1], size: fmt(c.used * 0.15 * m[3]), tap: tp('cloud-menu', m[0]) })) : []);
+    const mup = (S.mediaUp || []).filter((m) => m.done).map((m) => ({ img: D.IMG[m.img], title: NM[m.title] || m.title, type: '', sub: m.sub, size: fmt(m.mb), tap: tp('cloud-menu', m.title) }));
+    const media = mup.concat(c.used > 0 && !S.zeroBase ? mw.map((m) => ({ img: D.IMG[m[2]], title: NM[m[0]] || m[0], type: '', sub: m[1], size: fmt(c.used * 0.15 * m[3]), tap: tp('cloud-menu', m[0]) })) : []);
     const ct = S.ctab || 'edit';
     const colItems = stOk.map((p) => ({ img: D.IMG[p.img] })).concat(media.map((m) => ({ img: m.img }))).slice(0, 4);
     const nT = colItems.length;
@@ -1422,7 +1429,7 @@ class Component extends DCLogic {
     };
 
     /* overlays */
-    const vo = { readyMsg: this.gcap().ready, on: !!S.ov, close: tp('close'), kMenu: ov.k === 'menu', kFree: ov.k === 'free', kRestore: ov.k === 'restore', kRestoring: ov.k === 'restoring', kReady: ov.k === 'ready', kDlg: ov.k === 'dlg', kPick: ov.k === 'pick', kMpick: ov.k === 'mpick', kExp: ov.k === 'export' };
+    const vo = { readyMsg: this.gcap().ready, on: !!S.ov, close: tp('close'), kMenu: ov.k === 'menu', kRename: ov.k === 'rename', kFree: ov.k === 'free', kRestore: ov.k === 'restore', kRestoring: ov.k === 'restoring', kReady: ov.k === 'ready', kDlg: ov.k === 'dlg', kPick: ov.k === 'pick', kMpick: ov.k === 'mpick', kExp: ov.k === 'export' };
     vo.menu = { title: '', rows: [] };
     vo.pick = { t: '', sub: '', rows: [], empty: false, emptyMsg: '', cta: '', cls: '', go: tp('noop') };
     if (ov.k === 'pick') {
@@ -1444,8 +1451,8 @@ class Component extends DCLogic {
       vo.menu = { title: 'Upload to cloud', rows: [['Project', 'proj'], ['AI Agent', 'ai'], ['Video', 'mv'], ['Image', 'mi'], ['Audio', 'audio'], ['Media files', 'media']].map((r) => ({ t: r[0], sub: '', hasSub: false, cls: '', tap: tp('pick-open', r[1]) })) };
     } else if (ov.k === 'menu' && ov.cloud) {
       const crow = (t, sub, key, cls) => ({ t: t, sub: sub, hasSub: !!sub, cls: cls || '', tap: tp(key, ov.id) });
-      if (ov.media) vo.menu = { title: ov.id, rows: [crow('Rename', '', 'menu-toast'), crow('Delete from cloud', '', 'menu-toast', 'crit')] };
-      else { const p = this.pj(ov.id), onDev = this.status(p, c).k !== 'cloudonly'; vo.menu = { title: p.title.length > 30 ? p.title.slice(0, 30) + '…' : p.title, rows: [crow('Download to this device', '', 'cloud-save'), crow('Rename', '', 'menu-toast'), crow('Delete from cloud', '', 'menu-remove', 'crit')] }; }
+      if (ov.media) vo.menu = { title: NM[ov.id] || ov.id, rows: [crow('Rename', '', 'menu-rename'), crow('Delete from cloud', '', 'menu-toast', 'crit')] };
+      else { const p = this.pj(ov.id), onDev = this.status(p, c).k !== 'cloudonly'; vo.menu = { title: p.title.length > 30 ? p.title.slice(0, 30) + '…' : p.title, rows: [crow('Download to this device', '', 'cloud-save'), crow('Rename', '', 'menu-rename'), crow('Delete from cloud', '', 'menu-remove', 'crit')] }; }
     } else if (ov.k === 'menu') {
       const p = this.pj(ov.id), st = this.status(p, c), ai = p.type !== 'Video Edit';
       const row = (t, sub, key, cls) => ({ t: t, sub: sub, hasSub: !!sub, cls: cls || '', tap: tp(key, ov.id) });
@@ -1455,7 +1462,7 @@ class Component extends DCLogic {
       else if (st.k === 'local' && c.lv === 'full') rows.push(row('Upload to cloud', '', 'up-blocked'));
       else if (st.k === 'local' && c.canUp) rows.push(row('Upload to cloud', '', 'menu-upload'));
       else if (st.k === 'synced') rows.push(row('Upload to cloud', '', 'menu-reupload'));
-      rows.push(row('Rename', '', 'menu-toast'), row('Delete', '', 'menu-toast', 'crit'));
+      rows.push(row('Rename', '', 'menu-rename'), row('Delete', '', 'menu-toast', 'crit'));
       vo.menu = { title: p.title.length > 30 ? p.title.slice(0, 30) + '…' : p.title, rows: rows };
     }
     const big = list.filter((p) => this.status(p, c).k === 'synced').sort((a, b) => b.mb - a.mb);
@@ -1463,6 +1470,7 @@ class Component extends DCLogic {
     const rp = ov.k === 'restore' && !ov.all ? this.pj(ov.id) : null;
     vo.restore = { t: ov.all ? 'Download all projects?' : 'Download this project?', b: ov.all ? '3 projects (about 209 MB) will be downloaded from your cloud space, including their media.' : (rp ? rp.title + ' · ' + fmt(rp.mb) + '. It will be downloaded to this device with its media.' : ''), go: tp('do-restore', ov.all ? 'all' : ov.id) };
     vo.restoring = 'width:' + Math.min(ov.p || 0, 100) + '%';
+    vo.rn = { val: this._rn || '', input: (e) => { this._rn = e && e.target ? e.target.value : ''; this.setState({ rnv: this._rn }); }, save: tp('rename-do') };
     const dg = ov.k === 'dlg' ? ov : { t: '', b: '', acts: [] };
     vo.dlg = { t: dg.t, b: dg.b, acts: dg.acts.map((a) => ({ t: a.t, cls: a.p ? 'p' : '', tap: tp(a.key, a.arg) })) };
     const o = (g, val, label, crowned) => ({ t: label, cls: S[g] === val ? 'on' : '', cw: !!crowned, tap: tp('opt', g + ':' + val + ':' + (crowned ? 1 : 0)) });
