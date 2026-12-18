@@ -1242,8 +1242,8 @@ class Component extends DCLogic {
       case 'social': {
         const ctx = S.stack[S.stack.length - 1].ctx;
         this.clearTimers();
-        this.setState(Object.assign({ account: 'in', stack: this.popTop(), ov: ctx === 'cloud' ? { k: 'ready' } : null }, this.state.plan === 'free' ? { zeroBase: true, usedMB: Math.round(this.mbOf(this.state) * this.D.LV.empty) } : {}));
-        if (ctx !== 'cloud') this.toast('Signed in');
+        this.setState(Object.assign({ account: 'in', stack: this.popTop(), ov: null }, this.state.plan === 'free' ? { zeroBase: true, usedMB: Math.round(this.mbOf(this.state) * this.D.LV.empty) } : {}));
+        this.toast(ctx === 'cloud' ? 'Signed in. Your cloud space is ready.' : 'Signed in');
         return;
       }
       case 'signout': this.setState({ account: 'guest' }); return this.toast('Signed out');
