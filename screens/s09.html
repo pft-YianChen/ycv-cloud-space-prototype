@@ -1162,7 +1162,7 @@ class Component extends DCLogic {
         const r = Object.assign({}, this.state.restored);
         rt.ids.forEach((id) => { r[id] = true; });
         this.setState({ restored: r, rtask: { ids: rt.ids, p: 100, done: true } });
-        this.toast(rt.ids.length + (rt.ids.length === 1 ? ' project downloaded' : ' projects downloaded'));
+        this.toast(rt.ids.every((id) => (this.pj(id) || {}).fromAi) ? 'Saved to this device' : rt.ids.length + (rt.ids.length === 1 ? ' project downloaded' : ' projects downloaded'));
       } else this.setState({ rtask: { ids: rt.ids, p: p, done: false } });
     }, 120);
   }
@@ -1292,7 +1292,7 @@ class Component extends DCLogic {
       case 'do-restore': return arg === 'sel' ? this.startRestoreTask() : this.doRestore(arg);
       case 'proj-menu': return this.setState({ ov: { k: 'menu', id: arg } });
       case 'cloud-menu': return this.setState({ ov: { k: 'menu', cloud: true, id: arg, media: !this.pj(arg) } });
-      case 'cloud-save': { const p = this.pj(arg); if (this.status(p, c).k === 'cloudonly') return this.doRestore(arg); const dd = (S.dups || []).slice(), nid = 'dl' + (dd.length + 1); dd.push(Object.assign({}, p, { id: nid, src: p.src || arg, dl: true, cc: false, cloud: 'synced' })); this.setState({ dups: dd, ov: null }); return this.startRestoreTask([nid]); }
+      case 'cloud-save': { const p = this.pj(arg); if (this.status(p, c).k === 'cloudonly') return this.doRestore(arg); const dd = (S.dups || []).slice(), nid = 'dl' + (dd.length + 1); dd.push(Object.assign({}, p, { id: nid, src: p.src || arg, dl: true, cc: false, cloud: 'synced', type: p.type.indexOf('AI') === 0 ? 'Video Edit' : p.type, fromAi: p.type.indexOf('AI') === 0 })); this.setState({ dups: dd, ov: null }); return this.startRestoreTask([nid]); }
       case 'menu-signin': return this.go('signin', { ctx: 'cloud' });
       case 'menu-rename': { const o = S.ov || {}, nm0 = o.media ? ((S.names || {})[arg] || arg) : ((this.pj(arg) || {}).title || ''); this._rn = nm0; return this.setState({ ov: { k: 'rename', id: arg, media: !!o.media } }); }
       case 'rename-do': { const o = S.ov || {}, v = (this._rn || '').trim(); if (!v) return this.toast('Name can’t be empty'); const nn = Object.assign({}, S.names || {}); nn[o.id] = v; this.setState({ names: nn, ov: null }); return this.toast('Renamed'); }
