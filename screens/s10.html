@@ -24,7 +24,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .hd-btn,.hd-sp{width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
 .tkw{position:relative}
 .hd-r{display:flex;align-items:center;gap:0}
-.cfab{position:absolute;right:16px;bottom:36px;width:56px;height:56px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:#4bc3dd;box-shadow:0 2px 8px rgba(0,0,0,.22);z-index:6}
+.cfab.off{background:#c9ced6;box-shadow:none;opacity:.6;pointer-events:none}.cfab{position:absolute;right:16px;bottom:36px;width:56px;height:56px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:#4bc3dd;box-shadow:0 2px 8px rgba(0,0,0,.22);z-index:6}
 .tkb{position:absolute;top:1px;right:-1px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#e5484d;color:#fff;font:700 10px/16px system-ui,-apple-system,sans-serif;font-style:normal;text-align:center;box-sizing:border-box}
 .dark .hd-btn,.dark .hd h1{color:#fff}
 .scroll{position:absolute;left:0;right:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
@@ -849,7 +849,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 <sc-if hint-placeholder-val="{{ false }}" value="{{ vc.mediaNote }}"><p class="cnote">{{ vc.mediaNote }}</p></sc-if>
 <div class="card plain"><sc-for hint-placeholder-count="3" list="{{ vc.inCloud }}" as="m"><div class="mini"><div class="thumb"><img src="{{ m.img }}" alt=""></div><div class="mcol"><sc-if hint-placeholder-val="{{ false }}" value="{{ m.type }}"><span class="mm"><i class="tag">{{ m.type }}</i></span></sc-if><b>{{ m.title }}</b><span class="mr">{{ m.sub }}<u class="bar-s">|</u>{{ m.size }}</span></div><button class="cbtn" onClick="{{ m.tap }}" aria-label="More options"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button></div></sc-for><sc-if hint-placeholder-val="{{ false }}" value="{{ vc.noneInCloud }}"><div class="empty" style="padding-top:40px"><h3>{{ vc.noneT }}</h3><p>{{ vc.noneS }}</p></div></sc-if></div>
 </sc-if>
-<button class="cfab" onClick="{{ vc.plusTap }}" aria-label="Upload" style="position: absolute; left: 304px; top: 646px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+<button class="cfab {{ vc.plusCls }}" onClick="{{ vc.plusTap }}" aria-label="Upload" style="position: absolute; left: 304px; top: 646px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
 
 </sc-if>
 </section>
@@ -1392,7 +1392,7 @@ class Component extends DCLogic {
     u.tiles = colItems; u.hasT = nT > 0 && c.signed; u.noT = nT === 0 || !c.signed; u.tcls = 'n' + nT;
     const ctabs = [['edit', 'Project'], ['ai', 'AI Agent'], ['video', 'Video'], ['image', 'Image'], ['audio', 'Audio'], ['media', 'Media files']].map((t) => ({ label: t[1] + (byTab[t[0]].length ? ' (' + byTab[t[0]].length + ')' : ''), cls: ct === t[0] ? 'on' : '', tap: tp('ctab', t[0]) }));
     const vc = {
-      plusTap: tp('cl-plus'), setTap: tp('go', 'csettings'), guest: !c.signed, signed: c.signed, hasData: c.used > 0, noData: c.used === 0, tkn: String(this.taskCount(c)), hasTk: this.taskCount(c) > 0, backTap: tp('back'), signinTap: tp('signin', 'cloud'),
+      plusCls: S.plan === 'pro' && c.lv === 'full' ? 'off' : '', plusTap: S.plan === 'pro' && c.lv === 'full' ? tp('noop') : tp('cl-plus'), setTap: tp('go', 'csettings'), guest: !c.signed, signed: c.signed, hasData: c.used > 0, noData: c.used === 0, tkn: String(this.taskCount(c)), hasTk: this.taskCount(c) > 0, backTap: tp('back'), signinTap: tp('signin', 'cloud'),
       l: l, ringStyle: 'background:conic-gradient(' + ccol + ' ' + pct + '%,#dde3ea 0)', pct: pct + '%', usedOf: fmt(c.used) + ' of ' + fmt(c.tot), msg: cmsg,
       chip: c.grace ? 'Plan ended' : D.PLAN[S.plan].n, chipCls: c.grace ? 'gray' : '', showUp: S.plan !== 'pro', msg2: c.grace || l === 'full' || S.plan === 'pro' ? ((c.used > 0 && (l !== 'normal' || c.grace)) ? cmsg : fmt(c.left) + ' available') : (c.used > 0 ? 'Free up space or upgrade.' : fmt(c.left) + ' available'), upInMsg: S.plan !== 'pro' && c.used > 0 && (l !== 'normal' || c.grace), upInBot: S.plan !== 'pro' && !(c.used > 0 && (l !== 'normal' || c.grace)), upLabel: c.grace ? 'Renew' : 'Upgrade', upTap: tp('paywall-cloud'),
       parts: parts.map((p, i) => ({ segStyle: 'width:' + (p[1] * c.used / c.tot * 100) + '%;background:' + ['#b2a9f2', '#7fd3f0', '#f6c35f'][i], dot: 'background:' + ['#b2a9f2', '#7fd3f0', '#f6c35f'][i], short: ['Project', 'AI Agent', 'Media files'][i], name: p[0], size: fmt(c.used * p[1]) })),
