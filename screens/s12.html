@@ -674,6 +674,7 @@ html,body{margin:0;width:390px;height:844px;overflow:hidden;overscroll-behavior:
 .ph .cs .tgl::after{width:20px;height:20px}
 .ph .cs .tgl.on::after{transform:translateX(16px)}
 .ph .tbadge.acc svg{animation:spin .9s linear infinite}
+.ph .ucA-msg{white-space:nowrap}.ph .ucA-msg .lnk{white-space:nowrap;margin-left:4px}
 
 .snack{position:absolute;left:16px;right:16px;bottom:96px;z-index:40;background:rgba(40,42,48,.96);color:#fff;border-radius:12px;padding:0 8px 0 16px;height:48px;display:flex;align-items:center;gap:6px;animation:fade .15s}
 .snack span{flex:1;font-size:14px;color:#fff}
@@ -1319,10 +1320,10 @@ class Component extends DCLogic {
     const emptyMap = { ai: ['No AI Agent projects yet', 'Chat with AI Agent to make videos and photos. They’ll be saved here.'], video: ['No video projects yet', 'Videos you create will be saved here.'], image: ['No image projects yet', 'Images you create will be saved here.'], audio: ['No audio projects yet', 'Audio you create will be saved here.'] };
     const em = S.tab === 'project' ? ['No projects on this device yet', 'Download your projects from the cloud, or start a new one.'] : (emptyMap[S.tab] || emptyMap.ai);
     let u;
-    if (c.grace) u = { cls: 'grace', glyph: D.G.warn, n: fmt(c.used) + ' / ' + fmt(c.tot), barCls: 'warning', msg: 'Your plan ended. Renew to upload again.', link: 'Renew plan', tap: tp('go', 'cloud'), linkTap: tp('paywall-cloud') };
+    if (c.grace) u = { cls: 'grace', glyph: D.G.warn, n: fmt(c.used) + ' / ' + fmt(c.tot), barCls: 'warning', msg: 'Your plan ended. Renew to upload again.', link: 'Renew', tap: tp('go', 'cloud'), linkTap: tp('paywall-cloud') };
     else {
       const msg = { normal: '', warning: pct + '% used.', critical: 'Almost full.', full: S.plan !== 'pro' ? 'Cloud space is full. Upgrade to keep uploading.' : 'Cloud space is full. Free up space to keep uploading.' }[c.lv];
-      u = { cls: c.lv, glyph: c.lv === 'full' ? D.G.x : '', n: fmt(c.used) + ' / ' + fmt(c.tot), barCls: c.lv === 'normal' ? '' : c.lv, msg: msg, link: S.plan !== 'pro' && msg ? (c.lv === 'full' ? 'Upgrade plan' : 'Upgrade') : '', tap: tp('go', 'cloud'), linkTap: tp('paywall-cloud') };
+      u = { cls: c.lv, glyph: c.lv === 'full' ? D.G.x : '', n: fmt(c.used) + ' / ' + fmt(c.tot), barCls: c.lv === 'normal' ? '' : c.lv, msg: msg, link: S.plan !== 'pro' && msg ? 'Upgrade' : '', tap: tp('go', 'cloud'), linkTap: tp('paywall-cloud') };
     }
     u.hasMsg = !!u.msg; u.hasLink = !!u.link; u.barStyle = barStyle; u.plan = planName; u.used = fmt(c.used); u.tot = fmt(c.tot);
     if (!c.signed) { const g = this.gcap(); u.cls = ''; u.barCls = ''; u.barStyle = 'width:0%'; u.plan = 'Free'; u.used = '0 MB'; u.tot = g.cap; u.msg = g.msg; u.hasMsg = true; u.link = ''; u.hasLink = false; u.tap = tp('signin', 'cloud'); }
@@ -1375,7 +1376,7 @@ class Component extends DCLogic {
     /* cloud space */
     const l = c.grace ? 'grace' : c.lv;
     const ccol = { normal: '#49c6ef', warning: '#f2a21b', critical: '#e5484d', full: '#e5484d', grace: '#f2a21b' }[l];
-    const cmsg = c.grace ? 'Your plan ended. Cloud space is read-only until ' + D.GRACE + '. You can still download. Renew to upload again.' : { normal: fmt(c.left) + ' left', warning: fmt(c.left) + ' left. Free up space or upgrade.', critical: 'Only ' + fmt(c.left) + ' left. New projects may not upload.', full: S.plan !== 'pro' ? 'Cloud space is full. Upgrade to keep uploading.' : 'Cloud space is full. Free up space to keep uploading.' }[l];
+    const cmsg = c.grace ? 'Your plan ended. Cloud space is read-only until ' + D.GRACE + '. You can still download. Renew to upload again.' : { normal: fmt(c.left) + ' left', warning: fmt(c.left) + ' left. Free up space or upgrade.', critical: 'Only ' + fmt(c.left) + ' left. New projects may not upload.', full: S.plan !== 'pro' ? 'Cloud space is full.' : 'Cloud space is full. Free up space to keep uploading.' }[l];
     const parts = [['Project', 0.27, '#dcd8fb', '#3b3496'], ['AI Agent', 0.58, '#c9ecf8', '#0b4a63'], ['Media files', 0.15, '#fbe6bf', '#7a4b00']];
     const cloudAll = S.device === 'new' ? D.P.filter((p) => D.NEWDEV.indexOf(p.id) >= 0 && !S.removed[p.id]) : list.filter((p) => !p.dl).concat((S.dups || []).filter((d) => d.cc));
     const stOk = cloudAll.filter((p) => ['synced', 'readonly', 'cloudonly'].indexOf(this.status(p, c).k) >= 0);
