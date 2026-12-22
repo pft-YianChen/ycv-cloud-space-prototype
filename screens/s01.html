@@ -1388,7 +1388,7 @@ class Component extends DCLogic {
     const vp = {
       subs: subs, u: u, mf: mf, aiOn: aiOn, aiRows: aiRows,
       selMode: selMode, notSel: !selMode, showSelect: showSelect, noAct: !selMode && !showSelect, showCount: S.tab === 'project' && vl.length > 0, countText: selMode ? selN + ' selected' : vl.length + (vl.length === 1 ? ' project' : ' projects'), selOpen: tp('psel-open'), selCancel: tp('psel-cancel'), selAllTap: tp('psel-all', allOn ? 'none' : 'all'), allLabel: allOn ? 'Deselect all' : 'Select all', allCls: allOn ? 'on' : '', upCls: selN ? '' : 'dis', selUpTap: tp('psel-up'), selDelTap: tp('psel-del'), selDlTap: tp('psel-dl'), selDlOn: S.tab === 'project' || S.tab === 'video' || S.tab === 'image',
-      promoGuest: false, promoMsg: this.gcap().msg + '.', promoNew: c.signed && newPending, showUsage: (!c.signed || !newPending) && !selMode, upHide: '', mfFab: mfOn && !selMode && (S.tab === 'video' || S.tab === 'image' || S.tab === 'audio'),
+      promoGuest: false, promoMsg: this.gcap().msg + '.', promoNew: c.signed && newPending, showUsage: (!c.signed || !newPending) && !selMode, upHide: '', mfFab: !selMode && (aiOn || (mfOn && (S.tab === 'video' || S.tab === 'image' || S.tab === 'audio'))),
       isProject: vl.length > 0 && S.tab !== 'ai', isEmpty: vl.length === 0 && !mfOn, empty: { t: em[0], p: em[1] },
       hero: vl.length ? this.rowVm(vl[0], c) : { img: '', title: '', dur: '', size: '', date: '', noText: true, st: { badge: false, hasText: false, tone: '' }, open: tp('toast', ''), badgeTap: tp('toast', ''), menu: tp('toast', '') }, rows: vl.map((p) => this.rowVm(p, c)),
       signinTap: tp('signin', 'cloud'), restoreAllTap: tp('restore-all'), newTap: tp('newproj'),
